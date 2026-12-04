@@ -1,7 +1,7 @@
 ---
 title: "Table"
 icon: "square-c"
-description: "<a href=\"https://github.com/pixeltable/pixeltable/blob/main/pixeltable/catalog/table.py#L35\" id=\"viewSource\" target=\"_blank\" rel=\"noopener noreferrer\"><img src=\"https://img.shields.io/badge/View%20Source%20on%20Github-blue?logo=github&labelColor=gray\" alt=\"View Source on GitHub\" style={{ display: 'inline', margin: '0px' }} noZoom /></a>"
+description: "<a href=\"https://github.com/pixeltable/pixeltable/blob/main/pixeltable/catalog/table.py#L38\" id=\"viewSource\" target=\"_blank\" rel=\"noopener noreferrer\"><img src=\"https://img.shields.io/badge/View%20Source%20on%20Github-blue?logo=github&labelColor=gray\" alt=\"View Source on GitHub\" style={{ display: 'inline', margin: '0px' }} noZoom /></a>"
 ---
 # <span style={{ 'color': 'gray' }}>class</span>&nbsp; pixeltable.Table
 
@@ -426,6 +426,7 @@ tbl.alter_computed_column(scaled=tbl.n * 4, recompute=False)
 ```python Signature
 batch_update(
     rows: Iterable[dict[str, Any]],
+    *,
     cascade: bool = True,
     if_not_exists: Literal['error', 'ignore', 'insert'] = 'error',
     return_rows: bool = False
@@ -934,6 +935,7 @@ insert(
     source_format: Literal['csv', 'excel', 'parquet', 'json'] | None = None,
     schema_overrides: dict[str, ts.ColumnType] | None = None,
     on_error: Literal['abort', 'ignore'] = 'abort',
+    if_exists: Literal['error', 'ignore'] = 'error',
     print_stats: bool = False,
     return_rows: bool = False,
     **kwargs: Any
@@ -943,6 +945,7 @@ insert(
 insert(
     *,
     on_error: Literal['abort', 'ignore'] = 'abort',
+    if_exists: Literal['error', 'ignore'] = 'error',
     print_stats: bool = False,
     return_rows: bool = False,
     **kwargs: Any
@@ -1008,6 +1011,14 @@ tbl.insert(col1=1, col2='egg')
     - If `on_error='ignore'`, then execution will continue and the rows will be inserted. Any cells
         with errors will have a `None` value for that cell, with information about the error stored in the
         corresponding `tbl.col_name.errortype` and `tbl.col_name.errormsg` fields.
+- **`if_exists`** (`Literal['error', 'ignore']`, default: `'error'`): Determines the behavior for a row whose primary key is already in the table:
+    - `'error'`: Raise an error.
+    - `'ignore'`: Skip the row and leave the existing row unchanged. A skipped row's computed columns are
+        not evaluated, and `UpdateStatus.row_count_stats.skipped_rows` counts the skipped rows. If several
+        rows share a new key, the first one is inserted. The table needs a primary key.
+
+    To update the existing rows instead, use [`batch_update()`](./table#method-batch_update) with
+    `if_not_exists='insert'`.
 - **`print_stats`** (`bool`, default: `False`): If `True`, print statistics about the cost of computed columns.
 - **`return_rows`** (`bool`, default: `False`): If `True`, populate `UpdateStatus.rows` with one dict per inserted row, mapping column names
     to their stored or computed values. If `False` (default), `UpdateStatus.rows` is `None`.
@@ -1038,6 +1049,13 @@ Insert rows from a CSV file:
 tbl.insert('path/to/file.csv')
 ```
 
+Insert the rows of a CSV file whose primary key is not yet in the table; running the same call again
+inserts nothing:
+
+```python
+tbl.insert('path/to/file.csv', if_exists='ignore')
+```
+
 Insert Pydantic model instances into a table with two `pxt.Int` columns `a` and `b`:
 
 ```python
@@ -1055,14 +1073,14 @@ tbl.insert(models)
 
 ```python Signature
 join(
-    other: Table,
+    other: Table | TableModelMeta,
     *,
     on: exprs.Expr | None = None,
     how: JoinType.LiteralType = 'inner'
 ) -> Query
 ```
 
-Join this table with another table.
+Join this table with another table, or with a model that is bound to one.
 
 
 ## <span style={{ 'color': 'gray' }}>method</span>&nbsp; limit()

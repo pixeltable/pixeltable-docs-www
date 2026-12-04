@@ -21,6 +21,141 @@ For the latest release information, visit our [GitHub Releases page](https://git
 
 ---
 
+### v0.7.26
+
+**Released:** November 24, 2026  
+**Author:** [@aaron-siegel](https://github.com/aaron-siegel)  
+**View on GitHub:** [v0.7.26](https://github.com/pixeltable/pixeltable/releases/tag/v0.7.26)
+
+#### What's Changed
+* [PXT-1796] Exclude uploadfile columns from route.inputs in service list by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1982](https://github.com/pixeltable/pixeltable/pull/1982)
+* [PXT-1819] Create RateLimitInfo for resources that appear in later responses by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1984](https://github.com/pixeltable/pixeltable/pull/1984)
+* [PXT-1814] Raise RequestError when similarity() is called without modality argument by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1985](https://github.com/pixeltable/pixeltable/pull/1985)
+* [PXT-1810] Add Date to min/max type_substitutions by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1981](https://github.com/pixeltable/pixeltable/pull/1981)
+* PXT-1809: Allow now() and other row-independent expressions in aggregate queries by [@mkornacker](https://github.com/mkornacker) in [#1966](https://github.com/pixeltable/pixeltable/pull/1966)
+* Lift Python-version markers from dev dependencies; run pip-install-tests on 3.14 by [@aaron-siegel](https://github.com/aaron-siegel) in [#1978](https://github.com/pixeltable/pixeltable/pull/1978)
+* Point test_a_proxy_that_cannot_be_reached_is_named at port 1, not a released port by [@aaron-siegel](https://github.com/aaron-siegel) in [#1999](https://github.com/pixeltable/pixeltable/pull/1999)
+* Read a refused request's body before the daemon answers by [@aaron-siegel](https://github.com/aaron-siegel) in [#2000](https://github.com/pixeltable/pixeltable/pull/2000)
+* PXT-1808: Fix group_by() splitting groups when aggregation runs in Python; raise on order_by() without a SQL translation by [@mkornacker](https://github.com/mkornacker) in [#1964](https://github.com/pixeltable/pixeltable/pull/1964)
+* [PXT-1813] Convert str literals compared with a UUID column by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1995](https://github.com/pixeltable/pixeltable/pull/1995)
+* [PXT-1709] Accept a bound model in join() by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#2012](https://github.com/pixeltable/pixeltable/pull/2012)
+* Run CI on macOS 26 and Ubuntu 26.04 runners by [@aaron-siegel](https://github.com/aaron-siegel) in [#2001](https://github.com/pixeltable/pixeltable/pull/2001)
+* Pin pytest\<9.2 so --dist loadgroup honors xdist_group again by [@claude](https://github.com/claude)[bot] in [#2015](https://github.com/pixeltable/pixeltable/pull/2015)
+* [PXT-1773] Preserve sample_clause when select() follows sample() by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1986](https://github.com/pixeltable/pixeltable/pull/1986)
+* [PXT-1787] Reject unsupported tool parameter types in pxt.tool()/pxt.tools() by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1994](https://github.com/pixeltable/pixeltable/pull/1994)
+* [PXT-1455] Fix off-by-one in String.slice(stop=n) on the SQL path by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#2002](https://github.com/pixeltable/pixeltable/pull/2002)
+* [PXT-1381] Let import_parquet() read a directory without a .parquet suffix by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#2003](https://github.com/pixeltable/pixeltable/pull/2003)
+* [PXT-1774] Respect asc= when ordering by an l2 similarity by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#2006](https://github.com/pixeltable/pixeltable/pull/2006)
+* [PXT-1578] Accept a str path in export_parquet(); import a nullable SQL primary key as non-nullable by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#2004](https://github.com/pixeltable/pixeltable/pull/2004)
+* [PXT-1780] Raise a RequestError for a computed column that calls a [@pxt](https://github.com/pxt).query over a model by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#2010](https://github.com/pixeltable/pixeltable/pull/2010)
+* [PXT-1744] Validate required columns for rows inserted by batch_update(if_not_exists='insert') by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#2011](https://github.com/pixeltable/pixeltable/pull/2011)
+* [PXT-1820] Fix error messages that point to the wrong fix by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1996](https://github.com/pixeltable/pixeltable/pull/1996)
+* [PXT-1806] Fix spurious SCHEMA_CHANGE_IN_PROGRESS on an operational table when autovacuum holds the table by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#2007](https://github.com/pixeltable/pixeltable/pull/2007)
+* [PXT-1793] Validate columns in pxt recompute --dry-run by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1993](https://github.com/pixeltable/pixeltable/pull/1993)
+* [PXT-1789] Accept a model in retrieval_udf(), bound or not by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#2009](https://github.com/pixeltable/pixeltable/pull/2009)
+* [PXT-1680] Reject moving a directory into itself or its subtree in the catalog by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#2008](https://github.com/pixeltable/pixeltable/pull/2008)
+* [PXT-1783] Fix AssertionError for SQL-computed Json methods on a stored Json column by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1997](https://github.com/pixeltable/pixeltable/pull/1997)
+* Take str | os.PathLike in the io export functions; accept a str path in export_lancedb() by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#2017](https://github.com/pixeltable/pixeltable/pull/2017)
+* [PXT-1731] Raise proper error when mistune package is missing on Markdown document failure by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#2005](https://github.com/pixeltable/pixeltable/pull/2005)
+* [PXT-1036] Reject reserved names in iterator outputs by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#2013](https://github.com/pixeltable/pixeltable/pull/2013)
+* PXT-1812: Support timedelta arithmetic on Timestamp and Date expressions by [@mkornacker](https://github.com/mkornacker) in [#1961](https://github.com/pixeltable/pixeltable/pull/1961)
+* Modal integration: UDF servers deployed by cloud control plane by [@mkornacker](https://github.com/mkornacker) in [#1970](https://github.com/pixeltable/pixeltable/pull/1970)
+* [PXT-1257] Accept a Path source in create_table(), insert() and the io import functions by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#2021](https://github.com/pixeltable/pixeltable/pull/2021)
+* Replace the retired fal-ai/fast-sdxl model in the fal test, docstring and notebook by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#2035](https://github.com/pixeltable/pixeltable/pull/2035)
+* [PXT-1797] Use the Gemini Developer API when a Gemini API key is configured by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#2027](https://github.com/pixeltable/pixeltable/pull/2027)
+* [PXT-1428] Truncate exception text and input values in row error messages by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#2030](https://github.com/pixeltable/pixeltable/pull/2030)
+* [PXT-1555] Clamp top_k to the label count in Hugging Face classification UDFs by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#2025](https://github.com/pixeltable/pixeltable/pull/2025)
+* Link the pip-install-tests and stress-tests badges to main's runs by [@aaron-siegel](https://github.com/aaron-siegel) in [#2019](https://github.com/pixeltable/pixeltable/pull/2019)
+* [PXT-1239] Make document_splitter honor image_dpi for PDF page images by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#2028](https://github.com/pixeltable/pixeltable/pull/2028)
+* Keep component view local values when the base changes view membership by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1938](https://github.com/pixeltable/pixeltable/pull/1938)
+* fix(io): reject lossy float-to-int coercion in import_pandas by [@pcbeingused333](https://github.com/pcbeingused333) in [#1922](https://github.com/pixeltable/pixeltable/pull/1922)
+* Fail the run when --dist loadgroup splits an xdist group across workers by [@aaron-siegel](https://github.com/aaron-siegel) in [#2016](https://github.com/pixeltable/pixeltable/pull/2016)
+* Add OpenLLM integration by [@apewithllm](https://github.com/apewithllm) in [#1837](https://github.com/pixeltable/pixeltable/pull/1837)
+* [PXT-1832] Add if_exists to export_parquet() by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#2029](https://github.com/pixeltable/pixeltable/pull/2029)
+* [PXT-1798] Store WAV replies from gemini.generate_speech() as is by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#2026](https://github.com/pixeltable/pixeltable/pull/2026)
+* [PXT-1399] Document PDF separator support in document_splitter by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#2031](https://github.com/pixeltable/pixeltable/pull/2031)
+* [PXT-1737] Validate video_splitter segment_times and mode by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#2032](https://github.com/pixeltable/pixeltable/pull/2032)
+* Fix merge queue flakiness: restore Config after the db submission tests by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#2039](https://github.com/pixeltable/pixeltable/pull/2039)
+* Add trigonometric functions, degrees/radians and sign() to functions.math by [@officialasishkumar](https://github.com/officialasishkumar) in [#2023](https://github.com/pixeltable/pixeltable/pull/2023)
+* Cut the peak memory of the heaviest scheduled-run tests by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#2037](https://github.com/pixeltable/pixeltable/pull/2037)
+* Fix import_pandas() mangling missing values in object and nullable columns by [@sohailshk](https://github.com/sohailshk) in [#1963](https://github.com/pixeltable/pixeltable/pull/1963)
+* Ship agent guides with each release; add pxt guide and pxt lint by [@mkornacker](https://github.com/mkornacker) in [#2041](https://github.com/pixeltable/pixeltable/pull/2041)
+
+#### New Contributors
+* [@claude](https://github.com/claude)[bot] made their first contribution in [#2015](https://github.com/pixeltable/pixeltable/pull/2015)
+* [@apewithllm](https://github.com/apewithllm) made their first contribution in [#1837](https://github.com/pixeltable/pixeltable/pull/1837)
+* [@officialasishkumar](https://github.com/officialasishkumar) made their first contribution in [#2023](https://github.com/pixeltable/pixeltable/pull/2023)
+
+**Full Changelog**: https://github.com/pixeltable/pixeltable/compare/v0.7.25...v0.7.26
+
+---
+
+### v0.7.25
+
+**Released:** November 18, 2026  
+**Author:** [@aaron-siegel](https://github.com/aaron-siegel)  
+**View on GitHub:** [v0.7.25](https://github.com/pixeltable/pixeltable/releases/tag/v0.7.25)
+
+#### What's Changed
+* docs: make the README hero the homepage's slider, readable in any theme by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1920](https://github.com/pixeltable/pixeltable/pull/1920)
+* Fix Iceberg replace cleanup after catalog swap failure by [@Master-Norna](https://github.com/Master-Norna) in [#1889](https://github.com/pixeltable/pixeltable/pull/1889)
+* docs: replace retired Claude 3.x model IDs in docstrings, sample apps and tooling by [@pcbeingused333](https://github.com/pcbeingused333) in [#1924](https://github.com/pixeltable/pixeltable/pull/1924)
+* Investigate scheduled CI failures with the existing Claude review Action by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1928](https://github.com/pixeltable/pixeltable/pull/1928)
+* Fix import block spacing in CI planner tests by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1936](https://github.com/pixeltable/pixeltable/pull/1936)
+* [1.0] Remove deprecated Required type marker by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1918](https://github.com/pixeltable/pixeltable/pull/1918)
+* Set GOOGLE_GENAI_API_VERSION=beta in the Gemini notebooks (google-genai 3.0 defaults to v1) by [@aaron-siegel](https://github.com/aaron-siegel) in [#1927](https://github.com/pixeltable/pixeltable/pull/1927)
+* Modal integration for local tables by [@mkornacker](https://github.com/mkornacker) in [#1910](https://github.com/pixeltable/pixeltable/pull/1910)
+* [PXT-1767] Fix the notebooks++ and T4 failures in the weekly test run by [@aaron-siegel](https://github.com/aaron-siegel) in [#1934](https://github.com/pixeltable/pixeltable/pull/1934)
+* Correctly report an upsert's base table inserts by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1937](https://github.com/pixeltable/pixeltable/pull/1937)
+* docs: link SigNoz's Pixeltable observability page by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1921](https://github.com/pixeltable/pixeltable/pull/1921)
+* PXT-1768: Poll VLM Run generations as agent executions with the vlmrun SDK by [@aaron-siegel](https://github.com/aaron-siegel) in [#1935](https://github.com/pixeltable/pixeltable/pull/1935)
+* Dump every pytest process's stacks before the CI test step times out by [@aaron-siegel](https://github.com/aaron-siegel) in [#1941](https://github.com/pixeltable/pixeltable/pull/1941)
+* [1.0] Remove deprecated iterator wrappers and ComponentIterator by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1919](https://github.com/pixeltable/pixeltable/pull/1919)
+* [1.0] Rename abbreviated row count fields by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1916](https://github.com/pixeltable/pixeltable/pull/1916)
+* [1.0] Make public API exports explicit by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1917](https://github.com/pixeltable/pixeltable/pull/1917)
+* Functional enhancements for coding agents by [@mkornacker](https://github.com/mkornacker) in [#1855](https://github.com/pixeltable/pixeltable/pull/1855)
+* Fail fast in the merge queue so validate reports the first failure by [@aaron-siegel](https://github.com/aaron-siegel) in [#1949](https://github.com/pixeltable/pixeltable/pull/1949)
+* Don't fail CI jobs when a log upload fails by [@aaron-siegel](https://github.com/aaron-siegel) in [#1948](https://github.com/pixeltable/pixeltable/pull/1948)
+* Raise faulthandler_timeout to 30 minutes to stop macOS worker hangs by [@aaron-siegel](https://github.com/aaron-siegel) in [#1952](https://github.com/pixeltable/pixeltable/pull/1952)
+* Keep a file cache re-download warning from failing every later operation by [@aaron-siegel](https://github.com/aaron-siegel) in [#1943](https://github.com/pixeltable/pixeltable/pull/1943)
+* Assert `pxt ls /`'s exit code in the pxt_daemon fixture instead of a 0.3 s health probe by [@aaron-siegel](https://github.com/aaron-siegel) in [#1946](https://github.com/pixeltable/pixeltable/pull/1946)
+* [PXT-1739] Fix the add_column(if_exists=...) race that failed random-ops by [@aaron-siegel](https://github.com/aaron-siegel) in [#1945](https://github.com/pixeltable/pixeltable/pull/1945)
+* Write the default config atomically and require init_env for tests that reach Env by [@aaron-siegel](https://github.com/aaron-siegel) in [#1955](https://github.com/pixeltable/pixeltable/pull/1955)
+* Dump the Postgres server's state before the CI test step times out by [@aaron-siegel](https://github.com/aaron-siegel) in [#1954](https://github.com/pixeltable/pixeltable/pull/1954)
+* Fix diffusers pipeline placement on CUDA in text_to_image and image_to_image by [@aaron-siegel](https://github.com/aaron-siegel) in [#1953](https://github.com/pixeltable/pixeltable/pull/1953)
+* Let the CI-fix job run when a bot pushed last, and fail loudly by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1947](https://github.com/pixeltable/pixeltable/pull/1947)
+* Make int % in SQL follow Python's sign convention by [@sohailshk](https://github.com/sohailshk) in [#1950](https://github.com/pixeltable/pixeltable/pull/1950)
+* Add built-in web search and fetching through Parallel MCP by [@georgeatparallel](https://github.com/georgeatparallel) in [#1793](https://github.com/pixeltable/pixeltable/pull/1793)
+* Replace the remote_api/expensive/very_expensive test tiers by [@aaron-siegel](https://github.com/aaron-siegel) in [#1900](https://github.com/pixeltable/pixeltable/pull/1900)
+* [PXT-1811] Make to_int() truncate consistently and reject astype(pxt.Int) on a Float by [@mkornacker](https://github.com/mkornacker) in [#1959](https://github.com/pixeltable/pixeltable/pull/1959)
+* [PXT-1765] Fix create_all() for a view on an iterator view with a compound iterator argument by [@mkornacker](https://github.com/mkornacker) in [#1958](https://github.com/pixeltable/pixeltable/pull/1958)
+* Rename the nightly workflow to pip-install-tests by [@aaron-siegel](https://github.com/aaron-siegel) in [#1969](https://github.com/pixeltable/pixeltable/pull/1969)
+* Show which process holds each Postgres backend's socket when CI hangs by [@aaron-siegel](https://github.com/aaron-siegel) in [#1968](https://github.com/pixeltable/pixeltable/pull/1968)
+* Run every ffmpeg invocation with -nostdin and stdin=DEVNULL by [@aaron-siegel](https://github.com/aaron-siegel) in [#1972](https://github.com/pixeltable/pixeltable/pull/1972)
+* [PXT-1457] Fix AssertionError on comparisons with computed columns by [@mkornacker](https://github.com/mkornacker) in [#1962](https://github.com/pixeltable/pixeltable/pull/1962)
+* Raise the proxy daemon's keep-alive to 60 s so a stall can't reset the next request by [@aaron-siegel](https://github.com/aaron-siegel) in [#1974](https://github.com/pixeltable/pixeltable/pull/1974)
+* Dump a hung test's child processes at faulthandler_timeout by [@aaron-siegel](https://github.com/aaron-siegel) in [#1975](https://github.com/pixeltable/pixeltable/pull/1975)
+* PXT-1733: Fix joins with where()/order_by() on columns that are not in select() by [@mkornacker](https://github.com/mkornacker) in [#1965](https://github.com/pixeltable/pixeltable/pull/1965)
+* Select notebook tests with the pytest test-tier markers by [@aaron-siegel](https://github.com/aaron-siegel) in [#1976](https://github.com/pixeltable/pixeltable/pull/1976)
+* Expand integer modulo regression coverage by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1971](https://github.com/pixeltable/pixeltable/pull/1971)
+* Stream conduit rows into a single insert plan by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1956](https://github.com/pixeltable/pixeltable/pull/1956)
+* Guard daemon kill-and-wait and its tests against pid reuse by [@aaron-siegel](https://github.com/aaron-siegel) in [#1951](https://github.com/pixeltable/pixeltable/pull/1951)
+* [PXT-1795] Fix FastAPIRouter docstring to reflect both use cases by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1983](https://github.com/pixeltable/pixeltable/pull/1983)
+* Don't fail closing the Parallel MCP client when its connection task ends cancelled (anyio 4.16) by [@aaron-siegel](https://github.com/aaron-siegel) in [#1988](https://github.com/pixeltable/pixeltable/pull/1988)
+* Wait for shared in-flight saves of a row whose files are all in flight by [@aaron-siegel](https://github.com/aaron-siegel) in [#1987](https://github.com/pixeltable/pixeltable/pull/1987)
+* Support SQLAlchemy 2.1, the newest OpenAI and Anthropic SDKs, google-genai 3.x and pytest 9.2 by [@aaron-siegel](https://github.com/aaron-siegel) in [#1989](https://github.com/pixeltable/pixeltable/pull/1989)
+* [PXT-1788] Fix embed function name in error messages by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1990](https://github.com/pixeltable/pixeltable/pull/1990)
+* Run only resource_intensive tests on pip-install-tests' large runner, and drop its torch bounds by [@aaron-siegel](https://github.com/aaron-siegel) in [#1979](https://github.com/pixeltable/pixeltable/pull/1979)
+
+#### New Contributors
+* [@Master-Norna](https://github.com/Master-Norna) made their first contribution in [#1889](https://github.com/pixeltable/pixeltable/pull/1889)
+* [@sohailshk](https://github.com/sohailshk) made their first contribution in [#1950](https://github.com/pixeltable/pixeltable/pull/1950)
+* [@georgeatparallel](https://github.com/georgeatparallel) made their first contribution in [#1793](https://github.com/pixeltable/pixeltable/pull/1793)
+
+**Full Changelog**: https://github.com/pixeltable/pixeltable/compare/v0.7.24...v0.7.25
+
+---
+
 ### v0.7.24
 
 **Released:** November 07, 2026  
@@ -1315,46 +1450,6 @@ For the latest release information, visit our [GitHub Releases page](https://git
 
 
 **Full Changelog**: https://github.com/pixeltable/pixeltable/compare/v0.5.14...v0.5.15
-
----
-
-### v0.5.14
-
-**Released:** January 24, 2026  
-**Author:** [@aaron-siegel](https://github.com/aaron-siegel)  
-**View on GitHub:** [v0.5.14](https://github.com/pixeltable/pixeltable/releases/tag/v0.5.14)
-
-#### What's Changed
-* Add RunwayML integration with UDFs for image and video generation by [@tiennguyentony](https://github.com/tiennguyentony) in [#1019](https://github.com/pixeltable/pixeltable/pull/1019)
-* Deployment and Use Cases Docs by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1043](https://github.com/pixeltable/pixeltable/pull/1043)
-* Transaction rollback by [@mkornacker](https://github.com/mkornacker) in [#1075](https://github.com/pixeltable/pixeltable/pull/1075)
-* [PXT-972] Bugfix: FrameIterator.set_pos() on videos with start_time \> 0 by [@aaron-siegel](https://github.com/aaron-siegel) in [#1082](https://github.com/pixeltable/pixeltable/pull/1082)
-* to_string() method on UUIDType by [@aaron-siegel](https://github.com/aaron-siegel) in [#1078](https://github.com/pixeltable/pixeltable/pull/1078)
-* CI and Makefile step to ensure notebooks have \>= 50% of their cells with outputs by [@aaron-siegel](https://github.com/aaron-siegel) in [#1073](https://github.com/pixeltable/pixeltable/pull/1073)
-* Regenerate all outputs for Reve integration notebook by [@apreshill](https://github.com/apreshill) in [#1071](https://github.com/pixeltable/pixeltable/pull/1071)
-* Apply ruff formatting to all notebooks by [@aaron-siegel](https://github.com/aaron-siegel) in [#1074](https://github.com/pixeltable/pixeltable/pull/1074)
-
-#### New Contributors
-* [@tiennguyentony](https://github.com/tiennguyentony) made their first contribution in [#1019](https://github.com/pixeltable/pixeltable/pull/1019)
-
-**Full Changelog**: https://github.com/pixeltable/pixeltable/compare/v0.5.13...v0.5.14
-
----
-
-### v0.5.13
-
-**Released:** January 22, 2026  
-**Author:** [@aaron-siegel](https://github.com/aaron-siegel)  
-**View on GitHub:** [v0.5.13](https://github.com/pixeltable/pixeltable/releases/tag/v0.5.13)
-
-#### What's Changed
-* rename reset_db fixture to uses_db by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1067](https://github.com/pixeltable/pixeltable/pull/1067)
-* Use '/' as path delimiter by [@amithadke](https://github.com/amithadke) in [#1055](https://github.com/pixeltable/pixeltable/pull/1055)
-* Temporarily disable progress reporting when verbosity \< 2 by [@aaron-siegel](https://github.com/aaron-siegel) in [#1079](https://github.com/pixeltable/pixeltable/pull/1079)
-* Follow up fixes for Path delimiter change by [@amithadke](https://github.com/amithadke) in [#1076](https://github.com/pixeltable/pixeltable/pull/1076)
-
-
-**Full Changelog**: https://github.com/pixeltable/pixeltable/compare/v0.5.12...v0.5.13
 
 ---
 

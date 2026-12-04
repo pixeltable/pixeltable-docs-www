@@ -232,9 +232,9 @@ You extract text from office documents using Pixeltable’s document type
 with Microsoft’s MarkItDown library. This converts PowerPoint, Word, and
 Excel files to structured text automatically.
 
-You use `DocumentSplitter` to split documents by headings, paragraphs,
-or token limits. Each split creates a view where each row represents a
-chunk of the document with its metadata.
+You use `document_splitter()` to split documents by headings,
+paragraphs, or token limits. Each split creates a view where each row
+represents a chunk of the document with its metadata.
 
 ### Setup
 
@@ -248,7 +248,7 @@ chunk of the document with its metadata.
 
 ```python
 import pixeltable as pxt
-from pixeltable.iterators.document import DocumentSplitter
+from pixeltable.functions.document import document_splitter
 
 # Create a fresh directory (drop existing if present)
 pxt.drop_dir('office_docs', force=True)
@@ -288,7 +288,7 @@ Inserted&nbsp;1&nbsp;row&nbsp;with&nbsp;0&nbsp;errors.
 
 ### Extract full document text
 
-You create a view with `DocumentSplitter` to extract text. Setting
+You create a view with `document_splitter()` to extract text. Setting
 `separators=''` extracts the full document without splitting.
 
 
@@ -297,7 +297,7 @@ You create a view with `DocumentSplitter` to extract text. Setting
 full_text = pxt.create_view(
     'office_docs/full_text',
     docs,
-    iterator=DocumentSplitter.create(
+    iterator=document_splitter(
         document=docs.doc,
         separators='',  # No splitting - extract full document
     ),
@@ -327,7 +327,7 @@ Each section under a heading becomes a separate chunk.
 by_heading = pxt.create_view(
     'office_docs/by_heading',
     docs,
-    iterator=DocumentSplitter.create(
+    iterator=document_splitter(
         document=docs.doc,
         separators='heading',
         metadata='heading',  # Preserve heading structure
@@ -358,7 +358,7 @@ You split documents by token count when feeding chunks to AI models. The
 by_tokens = pxt.create_view(
     'office_docs/by_tokens',
     docs,
-    iterator=DocumentSplitter.create(
+    iterator=document_splitter(
         document=docs.doc,
         separators='heading,token_limit',  # Split by heading first, then by tokens
         limit=512,  # Maximum tokens per chunk
@@ -417,7 +417,6 @@ by_tokens.where(by_tokens.text.contains('Python')).select(
 - `heading` - Hierarchical heading structure (e.g.,
   `{'h1': 'Introduction', 'h2': 'Overview'}`)
 - `title` - Document title
-- `sourceline` - Source line number (HTML and Markdown documents)
 
 **Token overlap:** The `overlap` parameter ensures chunks share context
 at boundaries. This prevents sentences from being split mid-thought when

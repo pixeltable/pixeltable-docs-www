@@ -47,7 +47,7 @@ __Requirements:__
 **Parameters:**
 
 - **`messages`** (`pxt.Json[(Json`): A list of messages comprising the conversation so far.
-- **`model`** (`Any`): ID of the model to use (e.g., `'anthropic/claude-3.5-sonnet'`, `'openai/gpt-4'`).
+- **`model`** (`Any`): ID of the model to use (e.g., `'anthropic/claude-sonnet-5.5'`, `'openai/gpt-4'`).
 - **`model_kwargs`** (`Any`): Additional OpenAI-compatible parameters.
 - **`tools`** (`Any`): List of tools available to the model.
 - **`tool_choice`** (`Any`): Controls which (if any) tool is called by the model.
@@ -66,7 +66,7 @@ Basic chat completion:
 messages = [{'role': 'user', 'content': tbl.prompt}]
 tbl.add_computed_column(
     response=chat_completions(
-        messages, model='anthropic/claude-3.5-sonnet'
+        messages, model='anthropic/claude-sonnet-5.5'
     )
 )
 ```
@@ -77,7 +77,7 @@ With provider routing:
 tbl.add_computed_column(
     response=chat_completions(
         messages,
-        model='anthropic/claude-3.5-sonnet',
+        model='anthropic/claude-sonnet-5.5',
         provider={'require_parameters': True, 'order': ['Anthropic']},
     )
 )

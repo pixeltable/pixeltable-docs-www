@@ -35,7 +35,7 @@ chat_completions(
     model_kwargs: pxt.Json | None = None,
     tools: pxt.Json[(Json, ...)] | None = None,
     tool_choice: pxt.Json | None = None
-) -> pxt.Json
+) -> ChatCompletion
 ```
 
 Creates a model response for the given chat conversation.
@@ -60,7 +60,7 @@ __Requirements:__
 
 **Returns:**
 
-- `pxt.Json`: A dictionary containing the response and other metadata.
+- `ChatCompletion`: The OpenAI `ChatCompletion` object as a dictionary.
 
 **Examples:**
 
@@ -75,6 +75,12 @@ messages = [
 tbl.add_computed_column(
     response=chat_completions(messages, model='gpt-4o-mini')
 )
+```
+
+Add a computed column with the generated text:
+
+```python
+tbl.add_computed_column(text=tbl.response.choices[0].message.content)
 ```
 
 You can also include images in the messages list by passing image data directly in the input dictionary, in
@@ -540,7 +546,7 @@ responses(
     model_kwargs: pxt.Json | None = None,
     tools: pxt.Json[(Json, ...)] | None = None,
     tool_choice: pxt.Json | None = None
-) -> pxt.Json
+) -> Response
 ```
 
 Creates a model response for the given input.
@@ -567,8 +573,8 @@ __Requirements:__
 
 **Returns:**
 
-- `pxt.Json`: A dictionary containing the response and other metadata. The response text is in the `output` list,
-  for a simple text reply at `output[0].content[0].text`.
+- `Response`: The OpenAI `Response` object as a dictionary. Its `output` list has every item, such as `'message'`,
+  `'reasoning'` and tool calls.
 
 **Examples:**
 
@@ -584,6 +590,12 @@ tbl.add_computed_column(
         model_kwargs={'instructions': 'You are a helpful assistant.'},
     )
 )
+```
+
+Add a computed column with the generated text:
+
+```python
+tbl.add_computed_column(text=tbl.response.output_text)
 ```
 
 You can also include images in the input list by passing image data directly, using the Responses API

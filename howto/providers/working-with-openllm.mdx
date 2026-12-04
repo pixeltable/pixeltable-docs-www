@@ -1,0 +1,186 @@
+---
+title: "Working with OpenLLM in Pixeltable"
+sidebarTitle: "OpenLLM"
+icon: "notebook"
+---
+<a href="https://kaggle.com/kernels/welcome?src=https://github.com/pixeltable/pixeltable/blob/release/docs/release/howto/providers/working-with-openllm.ipynb" id="openKaggle" target="_blank" rel="noopener noreferrer"><img src="https://kaggle.com/static/images/open-in-kaggle.svg" alt="Open in Kaggle" style={{ display: 'inline', margin: '0px' }} noZoom /></a>&nbsp;&nbsp;<a href="https://colab.research.google.com/github/pixeltable/pixeltable/blob/release/docs/release/howto/providers/working-with-openllm.ipynb" id="openColab" target="_blank" rel="noopener noreferrer"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab" style={{ display: 'inline', margin: '0px' }} noZoom /></a>&nbsp;&nbsp;<a href="https://raw.githubusercontent.com/pixeltable/pixeltable/refs/tags/release/docs/release/howto/providers/working-with-openllm.ipynb" id="downloadNotebook" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/%E2%AC%87-Download%20Notebook-blue" alt="Download Notebook" style={{ display: 'inline', margin: '0px' }} noZoom /></a>
+
+<Tip>This documentation page is also available as an interactive notebook. You can launch the notebook in
+Kaggle or Colab, or download it for use with an IDE or local Jupyter installation, by clicking one of the
+above links.</Tip>
+
+
+
+
+export const quartoRawHtml =
+[`
+<table class="dataframe" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr style="text-align: right;">
+<th data-quarto-table-cell-role="th">input</th>
+<th data-quarto-table-cell-role="th">response</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="vertical-align: middle;">What is the capital of France? Answer in one word.</td>
+<td style="vertical-align: middle;">Paris</td>
+</tr>
+<tr>
+<td style="vertical-align: middle;">Explain what a computed column is in one sentence.</td>
+<td style="vertical-align: middle;">A computed column is a database table column whose value is
+automatically calculated from an expression or other column values
+rather than stored directly.</td>
+</tr>
+</tbody>
+</table>
+`,`
+<table class="dataframe" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr style="text-align: right;">
+<th data-quarto-table-cell-role="th">input</th>
+<th data-quarto-table-cell-role="th">chat_response</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="vertical-align: middle;">What is the capital of France? Answer in one word.</td>
+<td style="vertical-align: middle;">Paris</td>
+</tr>
+<tr>
+<td style="vertical-align: middle;">Explain what a computed column is in one sentence.</td>
+<td style="vertical-align: middle;">A computed column is a database table column whose value is
+automatically calculated from an expression or other column values
+rather than stored directly.</td>
+</tr>
+</tbody>
+</table>
+`];
+
+Pixeltable’s OpenLLM integration lets you call the AI subscriptions,
+provider API keys, and local models you connect to OpenLLM through one
+OpenAI-compatible endpoint.
+
+### Prerequisites
+
+- The OpenLLM daemon running on your machine
+  (https://docs.openllm.sh/quickstart)
+
+### Important notes
+
+- Usage counts against the subscriptions and provider plans you connect
+  to OpenLLM.
+- Be mindful of sensitive data and consider security measures when
+  integrating with external services.
+
+OpenLLM uses the OpenAI SDK as its Python API, so we need to install it
+in addition to Pixeltable.
+
+
+```python
+%pip install -qU pixeltable openai
+```
+
+By default, Pixeltable calls the local OpenLLM daemon at
+`http://127.0.0.1:8787/v1`, which needs no API key. To use another
+endpoint, set `OPENLLM_BASE_URL`, and set `OPENLLM_API_KEY` if that
+endpoint requires authentication.
+
+Now let’s create a Pixeltable directory to hold the tables for our demo.
+
+
+```python
+import pixeltable as pxt
+
+# Remove the 'openllm_demo' directory and its contents, if it exists
+pxt.drop_dir('openllm_demo', force=True)
+pxt.create_dir('openllm_demo')
+```
+
+<pre style={{ 'margin': '-20px 20px 0px 20px', 'padding': '0px', 'background-color': 'transparent', 'color': 'black' }}>
+Connected&nbsp;to&nbsp;Pixeltable&nbsp;database&nbsp;at:&nbsp;postgresql+psycopg://postgres:***@/pixeltable?host=%2Fhome%2Fuser%2F.pixeltable%2Fpgdata
+Created&nbsp;directory&nbsp;&#x27;openllm_demo&#x27;.
+&lt;pixeltable.catalog.dir.Dir&nbsp;at&nbsp;0x136c1deb0&gt;
+</pre>
+
+## Responses
+
+Create a table with an input column, then add a computed column that
+calls OpenLLM through the Responses API. The `plus` model is a fallback
+alias: OpenLLM moves to the next model in the alias’s chain when a
+provider is rate-limited or unavailable. You can also use any model ID
+listed by the OpenLLM `models` endpoint.
+
+
+```python
+from pixeltable.functions import openllm
+
+t = pxt.create_table('openllm_demo/chat', {'input': pxt.String})
+
+msgs = [{'role': 'user', 'content': t.input}]
+t.add_computed_column(output=openllm.responses(msgs, model='plus'))
+```
+
+<pre style={{ 'margin': '-20px 20px 0px 20px', 'padding': '0px', 'background-color': 'transparent', 'color': 'black' }}>
+Created&nbsp;table&nbsp;&#x27;chat&#x27;.
+Added&nbsp;0&nbsp;column&nbsp;values&nbsp;with&nbsp;0&nbsp;errors&nbsp;in&nbsp;0.00&nbsp;s
+No&nbsp;rows&nbsp;affected.
+</pre>
+
+
+```python
+# Parse the response text into a new column
+t.add_computed_column(response=t.output.output[0].content[0].text)
+```
+
+<pre style={{ 'margin': '-20px 20px 0px 20px', 'padding': '0px', 'background-color': 'transparent', 'color': 'black' }}>
+Added&nbsp;0&nbsp;column&nbsp;values&nbsp;with&nbsp;0&nbsp;errors&nbsp;in&nbsp;0.00&nbsp;s
+No&nbsp;rows&nbsp;affected.
+</pre>
+
+
+```python
+t.insert(
+    [
+        {'input': 'What is the capital of France? Answer in one word.'},
+        {'input': 'Explain what a computed column is in one sentence.'},
+    ]
+)
+t.select(t.input, t.response).show()
+```
+
+<pre style={{ 'margin': '-20px 20px 0px 20px', 'padding': '0px', 'background-color': 'transparent', 'color': 'black' }}>
+Inserted&nbsp;2&nbsp;rows&nbsp;with&nbsp;0&nbsp;errors&nbsp;in&nbsp;2.89&nbsp;s&nbsp;(0.69&nbsp;rows/s)
+</pre>
+
+<div style={{ 'margin': '0px 20px 0px 20px' }} dangerouslySetInnerHTML={{ __html: quartoRawHtml[0] }} />
+
+## Chat completions
+
+`chat_completions()` takes messages in the OpenAI chat format, for code
+that already uses it.
+
+
+```python
+t.add_computed_column(
+    chat_output=openllm.chat_completions(messages=msgs, model='plus')
+)
+t.add_computed_column(
+    chat_response=t.chat_output.choices[0].message.content
+)
+t.select(t.input, t.chat_response).show()
+```
+
+<pre style={{ 'margin': '-20px 20px 0px 20px', 'padding': '0px', 'background-color': 'transparent', 'color': 'black' }}>
+Added&nbsp;2&nbsp;column&nbsp;values&nbsp;with&nbsp;0&nbsp;errors&nbsp;in&nbsp;2.42&nbsp;s&nbsp;(0.83&nbsp;rows/s)
+Added&nbsp;2&nbsp;column&nbsp;values&nbsp;with&nbsp;0&nbsp;errors&nbsp;in&nbsp;0.01&nbsp;s&nbsp;(276.66&nbsp;rows/s)
+</pre>
+
+<div style={{ 'margin': '0px 20px 0px 20px' }} dangerouslySetInnerHTML={{ __html: quartoRawHtml[1] }} />
+
+### Learn more
+
+To learn more about advanced techniques like RAG operations in
+Pixeltable, check out the [RAG Operations in
+Pixeltable](/howto/use-cases/rag-operations)
+tutorial.

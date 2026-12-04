@@ -270,6 +270,10 @@ max(val: pxt.Bool | None) -> pxt.Bool | None
 # Signature 5:
 @pxt.uda
 max(val: pxt.Timestamp | None) -> pxt.Timestamp | None
+
+# Signature 6:
+@pxt.uda
+max(val: pxt.Date | None) -> pxt.Date | None
 ```
 
 Aggregate function that computes the maximum value in a column or grouping.
@@ -364,6 +368,10 @@ min(val: pxt.Bool | None) -> pxt.Bool | None
 # Signature 5:
 @pxt.uda
 min(val: pxt.Timestamp | None) -> pxt.Timestamp | None
+
+# Signature 6:
+@pxt.uda
+min(val: pxt.Date | None) -> pxt.Date | None
 ```
 
 Aggregate function that computes the minimum value in a column or grouping.
@@ -432,6 +440,37 @@ assigning the name `'category_total'` to the new column:
 ```python
 tbl.group_by(tbl.category).select(
     tbl.category, category_total=pxt.functions.sum(tbl.value)
+).collect()
+```
+
+
+## <span style={{ 'color': 'gray' }}>udf</span>&nbsp; coalesce()
+
+```python Signature
+@pxt.udf
+coalesce(*values) -> pxt.Json | None
+```
+
+Return the first of the arguments that is not `None`, or `None` if all of them are; the result type is the common
+supertype of the argument types.
+
+For an `Int` and a `Float` argument, the result type is `Float`. It is nullable only if all arguments are.
+
+**Examples:**
+
+The reviewed label where there is one, else the model's label:
+
+```python
+t.add_computed_column(
+    label=pxtf.coalesce(t.reviewed_label, t.predicted_label)
+)
+```
+
+A default for a missing value:
+
+```python
+t.select(
+    display_name=pxtf.coalesce(t.nickname, t.name, 'unknown')
 ).collect()
 ```
 

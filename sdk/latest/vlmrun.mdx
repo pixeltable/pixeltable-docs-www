@@ -38,8 +38,8 @@ __Requirements:__
 - **`prompt`** (`pxt.String`): Text prompt describing what to annotate, such as `'Draw bounding boxes around all people'`.
 - **`image`** (`pxt.Image`): The image to annotate.
 - **`model`** (`pxt.String`): The model to use, such as `'vlmrun-orion-2:auto'`.
-- **`model_kwargs`** (`pxt.Json | None`): Additional parameters for the VLM Run chat completions API. This function sets
-    `response_format` and `toolsets` itself, so they cannot be passed.
+- **`model_kwargs`** (`pxt.Json | None`): Additional fields of the VLM Run agent execution config, such as `service_tier`. This
+    function sets `prompt` and `json_schema` itself, so they cannot be passed.
 
 **Returns:**
 
@@ -177,8 +177,8 @@ __Requirements:__
     `'Redact all personally identifiable information'`.
 - **`document`** (`pxt.Document`): The document to transform: a PDF, DOC or DOCX file.
 - **`model`** (`pxt.String`): The model to use, such as `'vlmrun-orion-2:auto'`.
-- **`model_kwargs`** (`pxt.Json | None`): Additional parameters for the VLM Run chat completions API. This function sets
-    `response_format` and `toolsets` itself, so they cannot be passed.
+- **`model_kwargs`** (`pxt.Json | None`): Additional fields of the VLM Run agent execution config, such as `service_tier`. This
+    function sets `prompt` and `json_schema` itself, so they cannot be passed.
 
 **Returns:**
 
@@ -225,8 +225,8 @@ __Requirements:__
 - **`prompt`** (`pxt.String`): Text prompt describing the image to generate or the edit to apply.
 - **`image`** (`pxt.Image | None`): The image to edit. If it is omitted, or null in a row, the image is generated from the prompt alone.
 - **`model`** (`pxt.String`): The model to use, such as `'vlmrun-orion-2:auto'`.
-- **`model_kwargs`** (`pxt.Json | None`): Additional parameters for the VLM Run chat completions API. This function sets
-    `response_format` and `toolsets` itself, so they cannot be passed.
+- **`model_kwargs`** (`pxt.Json | None`): Additional fields of the VLM Run agent execution config, such as `service_tier`. This
+    function sets `prompt` and `json_schema` itself, so they cannot be passed.
 
 **Returns:**
 
@@ -282,8 +282,8 @@ __Requirements:__
 - **`video`** (`pxt.Video | None`): A video to start from. If both `image` and `video` are omitted, or null in a row, the video is
     generated from the prompt alone.
 - **`model`** (`pxt.String`): The model to use, such as `'vlmrun-orion-2:auto'`.
-- **`model_kwargs`** (`pxt.Json | None`): Additional parameters for the VLM Run chat completions API. This function sets
-    `response_format` and `toolsets` itself, so they cannot be passed.
+- **`model_kwargs`** (`pxt.Json | None`): Additional fields of the VLM Run agent execution config, such as `service_tier`. This
+    function sets `prompt` and `json_schema` itself, so they cannot be passed.
 
 **Returns:**
 

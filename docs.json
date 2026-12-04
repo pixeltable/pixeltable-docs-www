@@ -94,6 +94,8 @@
                       "sdk/latest/configvar",
                       "sdk/latest/dircontents",
                       "sdk/latest/directorynode",
+                      "sdk/latest/functionlist",
+                      "sdk/latest/functionmetadata",
                       "sdk/latest/indexmetadata",
                       "sdk/latest/secret",
                       "sdk/latest/tablemetadata",
@@ -148,7 +150,9 @@
                       "sdk/latest/nebius",
                       "sdk/latest/ollama",
                       "sdk/latest/openai",
+                      "sdk/latest/openllm",
                       "sdk/latest/openrouter",
+                      "sdk/latest/parallel",
                       "sdk/latest/replicate",
                       "sdk/latest/runwayml",
                       "sdk/latest/together",
@@ -199,8 +203,140 @@
             ]
           },
           {
-            "dropdown": "v0.7.24",
+            "dropdown": "v0.7.26",
             "icon": "rocket",
+            "groups": [
+              {
+                "group": "SDK Reference",
+                "pages": [
+                  {
+                    "group": "Core API",
+                    "pages": [
+                      "sdk/v0.7.26/pixeltable",
+                      "sdk/v0.7.26/table",
+                      "sdk/v0.7.26/query",
+                      "sdk/v0.7.26/resultset",
+                      "sdk/v0.7.26/row",
+                      "sdk/v0.7.26/rowbatch",
+                      "sdk/v0.7.26/cellerror",
+                      "sdk/v0.7.26/resultcursor",
+                      "sdk/v0.7.26/expr",
+                      "sdk/v0.7.26/columnref",
+                      "sdk/v0.7.26/columnmetadata",
+                      "sdk/v0.7.26/configvar",
+                      "sdk/v0.7.26/dircontents",
+                      "sdk/v0.7.26/directorynode",
+                      "sdk/v0.7.26/functionlist",
+                      "sdk/v0.7.26/functionmetadata",
+                      "sdk/v0.7.26/indexmetadata",
+                      "sdk/v0.7.26/secret",
+                      "sdk/v0.7.26/tablemetadata",
+                      "sdk/v0.7.26/tablenode",
+                      "sdk/v0.7.26/treenode",
+                      "sdk/v0.7.26/updatestatus",
+                      "sdk/v0.7.26/uri",
+                      "sdk/v0.7.26/versionmetadata",
+                      "sdk/v0.7.26/columnspec"
+                    ]
+                  },
+                  {
+                    "group": "Built-in Functions and Operators",
+                    "pages": [
+                      "sdk/v0.7.26/functions",
+                      "sdk/v0.7.26/array",
+                      "sdk/v0.7.26/audio",
+                      "sdk/v0.7.26/date",
+                      "sdk/v0.7.26/document",
+                      "sdk/v0.7.26/image",
+                      "sdk/v0.7.26/json",
+                      "sdk/v0.7.26/math",
+                      "sdk/v0.7.26/net",
+                      "sdk/v0.7.26/string",
+                      "sdk/v0.7.26/timestamp",
+                      "sdk/v0.7.26/uuid",
+                      "sdk/v0.7.26/video",
+                      "sdk/v0.7.26/vision",
+                      "sdk/v0.7.26/codeccontextmetadata",
+                      "sdk/v0.7.26/containermetadata",
+                      "sdk/v0.7.26/streammetadata",
+                      "sdk/v0.7.26/sceneinfo",
+                      "sdk/v0.7.26/videosegment"
+                    ]
+                  },
+                  {
+                    "group": "AI Integrations",
+                    "pages": [
+                      "sdk/v0.7.26/anthropic",
+                      "sdk/v0.7.26/bedrock",
+                      "sdk/v0.7.26/bfl",
+                      "sdk/v0.7.26/deepseek",
+                      "sdk/v0.7.26/fabric",
+                      "sdk/v0.7.26/fal",
+                      "sdk/v0.7.26/fireworks",
+                      "sdk/v0.7.26/gemini",
+                      "sdk/v0.7.26/groq",
+                      "sdk/v0.7.26/huggingface",
+                      "sdk/v0.7.26/jina",
+                      "sdk/v0.7.26/llama_cpp",
+                      "sdk/v0.7.26/mistralai",
+                      "sdk/v0.7.26/nebius",
+                      "sdk/v0.7.26/ollama",
+                      "sdk/v0.7.26/openai",
+                      "sdk/v0.7.26/openllm",
+                      "sdk/v0.7.26/openrouter",
+                      "sdk/v0.7.26/parallel",
+                      "sdk/v0.7.26/replicate",
+                      "sdk/v0.7.26/runwayml",
+                      "sdk/v0.7.26/together",
+                      "sdk/v0.7.26/twelvelabs",
+                      "sdk/v0.7.26/vllm",
+                      "sdk/v0.7.26/vlmrun",
+                      "sdk/v0.7.26/vlmrun_gateway",
+                      "sdk/v0.7.26/voyageai",
+                      "sdk/v0.7.26/whisper",
+                      "sdk/v0.7.26/whisperx",
+                      "sdk/v0.7.26/yolox",
+                      "sdk/v0.7.26/embeddingresult",
+                      "sdk/v0.7.26/whispersegment",
+                      "sdk/v0.7.26/whispertranscription",
+                      "sdk/v0.7.26/whisperword"
+                    ]
+                  },
+                  {
+                    "group": "Serving",
+                    "pages": [
+                      "sdk/v0.7.26/serving",
+                      "sdk/v0.7.26/fastapirouter",
+                      "sdk/v0.7.26/sqlexport"
+                    ]
+                  },
+                  {
+                    "group": "Import/Export",
+                    "pages": [
+                      "sdk/v0.7.26/io"
+                    ]
+                  },
+                  {
+                    "group": "Observability",
+                    "pages": [
+                      "sdk/v0.7.26/telemetry",
+                      "sdk/v0.7.26/counter",
+                      "sdk/v0.7.26/histogram",
+                      "sdk/v0.7.26/pixeltable",
+                      "sdk/v0.7.26/pixeltableinstrumentor",
+                      {
+                        "group": "Application Instrumentation",
+                        "pages": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "dropdown": "v0.7.24",
+            "icon": "archive",
             "groups": [
               {
                 "group": "SDK Reference",
@@ -5848,7 +5984,9 @@
               "howto/providers/working-with-nebius",
               "howto/providers/working-with-ollama",
               "howto/providers/working-with-openai",
+              "howto/providers/working-with-openllm",
               "howto/providers/working-with-openrouter",
+              "howto/providers/working-with-parallel",
               "howto/providers/working-with-pydantic",
               "howto/providers/working-with-replicate",
               "howto/providers/working-with-runwayml",
