@@ -203,8 +203,140 @@
             ]
           },
           {
-            "dropdown": "v0.7.26",
+            "dropdown": "v0.7.27",
             "icon": "rocket",
+            "groups": [
+              {
+                "group": "SDK Reference",
+                "pages": [
+                  {
+                    "group": "Core API",
+                    "pages": [
+                      "sdk/v0.7.27/pixeltable",
+                      "sdk/v0.7.27/table",
+                      "sdk/v0.7.27/query",
+                      "sdk/v0.7.27/resultset",
+                      "sdk/v0.7.27/row",
+                      "sdk/v0.7.27/rowbatch",
+                      "sdk/v0.7.27/cellerror",
+                      "sdk/v0.7.27/resultcursor",
+                      "sdk/v0.7.27/expr",
+                      "sdk/v0.7.27/columnref",
+                      "sdk/v0.7.27/columnmetadata",
+                      "sdk/v0.7.27/configvar",
+                      "sdk/v0.7.27/dircontents",
+                      "sdk/v0.7.27/directorynode",
+                      "sdk/v0.7.27/functionlist",
+                      "sdk/v0.7.27/functionmetadata",
+                      "sdk/v0.7.27/indexmetadata",
+                      "sdk/v0.7.27/secret",
+                      "sdk/v0.7.27/tablemetadata",
+                      "sdk/v0.7.27/tablenode",
+                      "sdk/v0.7.27/treenode",
+                      "sdk/v0.7.27/updatestatus",
+                      "sdk/v0.7.27/uri",
+                      "sdk/v0.7.27/versionmetadata",
+                      "sdk/v0.7.27/columnspec"
+                    ]
+                  },
+                  {
+                    "group": "Built-in Functions and Operators",
+                    "pages": [
+                      "sdk/v0.7.27/functions",
+                      "sdk/v0.7.27/array",
+                      "sdk/v0.7.27/audio",
+                      "sdk/v0.7.27/date",
+                      "sdk/v0.7.27/document",
+                      "sdk/v0.7.27/image",
+                      "sdk/v0.7.27/json",
+                      "sdk/v0.7.27/math",
+                      "sdk/v0.7.27/net",
+                      "sdk/v0.7.27/string",
+                      "sdk/v0.7.27/timestamp",
+                      "sdk/v0.7.27/uuid",
+                      "sdk/v0.7.27/video",
+                      "sdk/v0.7.27/vision",
+                      "sdk/v0.7.27/codeccontextmetadata",
+                      "sdk/v0.7.27/containermetadata",
+                      "sdk/v0.7.27/streammetadata",
+                      "sdk/v0.7.27/sceneinfo",
+                      "sdk/v0.7.27/videosegment"
+                    ]
+                  },
+                  {
+                    "group": "AI Integrations",
+                    "pages": [
+                      "sdk/v0.7.27/anthropic",
+                      "sdk/v0.7.27/bedrock",
+                      "sdk/v0.7.27/bfl",
+                      "sdk/v0.7.27/deepseek",
+                      "sdk/v0.7.27/fabric",
+                      "sdk/v0.7.27/fal",
+                      "sdk/v0.7.27/fireworks",
+                      "sdk/v0.7.27/gemini",
+                      "sdk/v0.7.27/groq",
+                      "sdk/v0.7.27/huggingface",
+                      "sdk/v0.7.27/jina",
+                      "sdk/v0.7.27/llama_cpp",
+                      "sdk/v0.7.27/mistralai",
+                      "sdk/v0.7.27/nebius",
+                      "sdk/v0.7.27/ollama",
+                      "sdk/v0.7.27/openai",
+                      "sdk/v0.7.27/openllm",
+                      "sdk/v0.7.27/openrouter",
+                      "sdk/v0.7.27/parallel",
+                      "sdk/v0.7.27/replicate",
+                      "sdk/v0.7.27/runwayml",
+                      "sdk/v0.7.27/together",
+                      "sdk/v0.7.27/twelvelabs",
+                      "sdk/v0.7.27/vllm",
+                      "sdk/v0.7.27/vlmrun",
+                      "sdk/v0.7.27/vlmrun_gateway",
+                      "sdk/v0.7.27/voyageai",
+                      "sdk/v0.7.27/whisper",
+                      "sdk/v0.7.27/whisperx",
+                      "sdk/v0.7.27/yolox",
+                      "sdk/v0.7.27/embeddingresult",
+                      "sdk/v0.7.27/whispersegment",
+                      "sdk/v0.7.27/whispertranscription",
+                      "sdk/v0.7.27/whisperword"
+                    ]
+                  },
+                  {
+                    "group": "Serving",
+                    "pages": [
+                      "sdk/v0.7.27/serving",
+                      "sdk/v0.7.27/fastapirouter",
+                      "sdk/v0.7.27/sqlexport"
+                    ]
+                  },
+                  {
+                    "group": "Import/Export",
+                    "pages": [
+                      "sdk/v0.7.27/io"
+                    ]
+                  },
+                  {
+                    "group": "Observability",
+                    "pages": [
+                      "sdk/v0.7.27/telemetry",
+                      "sdk/v0.7.27/counter",
+                      "sdk/v0.7.27/histogram",
+                      "sdk/v0.7.27/pixeltable",
+                      "sdk/v0.7.27/pixeltableinstrumentor",
+                      {
+                        "group": "Application Instrumentation",
+                        "pages": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "dropdown": "v0.7.26",
+            "icon": "archive",
             "groups": [
               {
                 "group": "SDK Reference",

@@ -99,7 +99,7 @@ messages = [{'role': 'user', 'content': t.input}]
 t.add_computed_column(
     output=chat_completions(
         messages=messages,
-        model='accounts/fireworks/models/gpt-oss-120b',
+        model='accounts/fireworks/models/deepseek-v4p1-flash',
         model_kwargs={
             # Optional dict with parameters for the Fireworks API
             'max_tokens': 300,
