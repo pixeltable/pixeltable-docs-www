@@ -49,8 +49,8 @@ One row per extracted frame, with the following columns:
 
 - **`fps`** (`pxt.Float | None`): Number of frames to extract per second of video. This may be a fractional value, such as 0.5, and must be
     positive. If None, or greater than the video's frame rate, all frames are extracted.
-- **`num_frames`** (`pxt.Int | None`): Exact number of frames to extract. The frames will be spaced as evenly as possible. If
-    `num_frames` is greater than the number of frames in the video, all frames will be extracted.
+- **`num_frames`** (`pxt.Int | None`): Exact number of frames to extract; must be positive. The frames will be spaced as evenly as
+    possible. If `num_frames` is greater than the number of frames in the video, all frames will be extracted.
 - **`keyframes_only`** (`pxt.Bool`): If True, only extract keyframes.
 
 **Examples:**

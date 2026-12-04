@@ -21,6 +21,52 @@ For the latest release information, visit our [GitHub Releases page](https://git
 
 ---
 
+### v0.7.27
+
+**Released:** December 04, 2026  
+**Author:** [@aaron-siegel](https://github.com/aaron-siegel)  
+**View on GitHub:** [v0.7.27](https://github.com/pixeltable/pixeltable/releases/tag/v0.7.27)
+
+#### What's Changed
+* [PXT-1244] Run CPU-bound UDFs in parallel on a thread pool by [@christopherpestano](https://github.com/christopherpestano) in [#1487](https://github.com/pixeltable/pixeltable/pull/1487)
+* Run the large_model xdist group only on the large runner by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#2038](https://github.com/pixeltable/pixeltable/pull/2038)
+* [PXT-1604] Show what runs now in pxt usage text output by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#2051](https://github.com/pixeltable/pixeltable/pull/2051)
+* Replace the retired Fireworks model gpt-oss-120b with deepseek-v4p1-flash by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#2059](https://github.com/pixeltable/pixeltable/pull/2059)
+* Stop a failed EXPLAIN from aborting the statement's transaction by [@mkornacker](https://github.com/mkornacker) in [#2060](https://github.com/pixeltable/pixeltable/pull/2060)
+* [PXT-1481] Parse Bool, Date and Timestamp primary keys in pxt get by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#2046](https://github.com/pixeltable/pixeltable/pull/2046)
+* [PXT-1688] Redact config var values in /api/config and the health env snapshot by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#2045](https://github.com/pixeltable/pixeltable/pull/2045)
+* fix: redact bucket credentials in diagnostics by [@agustin18](https://github.com/agustin18) in [#1926](https://github.com/pixeltable/pixeltable/pull/1926)
+* Evict the cached pinned TableVersion on revert() by [@kushaldave002](https://github.com/kushaldave002) in [#1960](https://github.com/pixeltable/pixeltable/pull/1960)
+* fix: truncate fractional seconds in Timestamp.second SQL translation by [@pcbeingused33](https://github.com/pcbeingused33) in [#2056](https://github.com/pixeltable/pixeltable/pull/2056)
+* Helpful error messages by [@mkornacker](https://github.com/mkornacker) in [#2073](https://github.com/pixeltable/pixeltable/pull/2073)
+* fix: preserve the input in rpartition when the separator is absent by [@pcbeingused33](https://github.com/pcbeingused33) in [#2057](https://github.com/pixeltable/pixeltable/pull/2057)
+* Validate num_frames in frame_iterator() by [@sohailshk](https://github.com/sohailshk) in [#2078](https://github.com/pixeltable/pixeltable/pull/2078)
+* automatically label external prs by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#2091](https://github.com/pixeltable/pixeltable/pull/2091)
+* Relax the image-content assertion in TestOpenai.test_gpt_vision by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#2075](https://github.com/pixeltable/pixeltable/pull/2075)
+* Advisory check that performs risk assessment of a PR by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1980](https://github.com/pixeltable/pixeltable/pull/1980)
+* [PXT-1821] Reject null images consistently in the FiftyOne, COCO and PyTorch exporters by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#2024](https://github.com/pixeltable/pixeltable/pull/2024)
+* remove the cascade parameter from update, recompute, alter computed column ops by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#2090](https://github.com/pixeltable/pixeltable/pull/2090)
+* Multi-threaded coordinator improvements by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#2088](https://github.com/pixeltable/pixeltable/pull/2088)
+* [PXT-1594] Hide pxt localproxy from pxt -h; leave unrelated databases alone in delete by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#2048](https://github.com/pixeltable/pixeltable/pull/2048)
+* [PXT-1465] Let pxt service update start services without confirmation by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#2047](https://github.com/pixeltable/pixeltable/pull/2047)
+* Keep the element dtype of tensor columns in import_parquet() by [@sohailshk](https://github.com/sohailshk) in [#2092](https://github.com/pixeltable/pixeltable/pull/2092)
+* fix: keep null tool arguments as None instead of converting them by [@pcbeingused33](https://github.com/pcbeingused33) in [#2064](https://github.com/pixeltable/pixeltable/pull/2064)
+* fix: follow tools/list pagination in the MCP client by [@pcbeingused33](https://github.com/pcbeingused33) in [#2067](https://github.com/pixeltable/pixeltable/pull/2067)
+* Keep document_splitter token chunks from starting inside a multi-byte character by [@shlokbam](https://github.com/shlokbam) in [#2071](https://github.com/pixeltable/pixeltable/pull/2071)
+* [PXT-1575] Raise a clear error for local-only exports of hosted tables by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#2050](https://github.com/pixeltable/pixeltable/pull/2050)
+* Use only the matching MarkItDown converter for Office documents by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#2093](https://github.com/pixeltable/pixeltable/pull/2093)
+* fix(gemini): count thinking tokens in the output token metric by [@pcbeingused33](https://github.com/pcbeingused33) in [#2065](https://github.com/pixeltable/pixeltable/pull/2065)
+* Reach a hosted database through the Cloud gateway instead of the TCP tunnel by [@christopherpestano](https://github.com/christopherpestano) in [#1904](https://github.com/pixeltable/pixeltable/pull/1904)
+
+#### New Contributors
+* [@agustin18](https://github.com/agustin18) made their first contribution in [#1926](https://github.com/pixeltable/pixeltable/pull/1926)
+* [@kushaldave002](https://github.com/kushaldave002) made their first contribution in [#1960](https://github.com/pixeltable/pixeltable/pull/1960)
+* [@shlokbam](https://github.com/shlokbam) made their first contribution in [#2071](https://github.com/pixeltable/pixeltable/pull/2071)
+
+**Full Changelog**: https://github.com/pixeltable/pixeltable/compare/v0.7.26...v0.7.27
+
+---
+
 ### v0.7.26
 
 **Released:** November 24, 2026  
@@ -1432,24 +1478,6 @@ For the latest release information, visit our [GitHub Releases page](https://git
 
 
 **Full Changelog**: https://github.com/pixeltable/pixeltable/compare/v0.5.15...v0.5.16
-
----
-
-### v0.5.15
-
-**Released:** January 29, 2026  
-**Author:** [@aaron-siegel](https://github.com/aaron-siegel)  
-**View on GitHub:** [v0.5.15](https://github.com/pixeltable/pixeltable/releases/tag/v0.5.15)
-
-#### What's Changed
-* docs: update overview description and callout/footer styling by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1086](https://github.com/pixeltable/pixeltable/pull/1086)
-* Fix HF datasets rotten_tomatoes references in tests & notebook by [@aaron-siegel](https://github.com/aaron-siegel) in [#1089](https://github.com/pixeltable/pixeltable/pull/1089)
-* Gemini UDFs to use "rate limits" scheduler by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1092](https://github.com/pixeltable/pixeltable/pull/1092)
-* Allow dict/list config params to be specified as environment variables by [@aaron-siegel](https://github.com/aaron-siegel) in [#1091](https://github.com/pixeltable/pixeltable/pull/1091)
-* Minor Gemini UDF followup for safer get_retry_delay() by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1098](https://github.com/pixeltable/pixeltable/pull/1098)
-
-
-**Full Changelog**: https://github.com/pixeltable/pixeltable/compare/v0.5.14...v0.5.15
 
 ---
 
