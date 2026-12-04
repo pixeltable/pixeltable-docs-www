@@ -250,6 +250,32 @@ t.select(t.detections.bboxes.len()).collect()
 ```
 
 
+## <span style={{ 'color': 'gray' }}>udf</span>&nbsp; loads()
+
+```python Signature
+@pxt.udf
+loads(s: pxt.String) -> pxt.Json | None
+```
+
+Parse a JSON string. The string `'null'` gives `None`.
+
+Equivalent to [`json.loads()`](https://docs.python.org/3/library/json.html#json.loads).
+
+**Parameters:**
+
+- **`s`** (`pxt.String`): A JSON-formatted string.
+
+**Returns:**
+
+- `pxt.Json | None`: The parsed JSON value.
+
+**Examples:**
+
+```python
+t.add_computed_column(boxes=pxtf.json.loads(t.boxes_text))
+```
+
+
 ## <span style={{ 'color': 'gray' }}>udf</span>&nbsp; max()
 
 ```python Signature

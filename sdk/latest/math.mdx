@@ -30,6 +30,46 @@ Return the absolute value of the given number.
 Equivalent to Python [`builtins.abs()`](https://docs.python.org/3/library/functions.html#abs).
 
 
+## <span style={{ 'color': 'gray' }}>udf</span>&nbsp; acos()
+
+```python Signature
+@pxt.udf
+acos(self: pxt.Float) -> pxt.Float
+```
+
+Return the arc cosine of the given number, in radians. The result is in the range `[0, pi]`.
+
+Equivalent to Python [`math.acos()`](https://docs.python.org/3/library/math.html#math.acos).
+
+Raises an error if the input is outside the range `[-1, 1]`.
+
+
+## <span style={{ 'color': 'gray' }}>udf</span>&nbsp; asin()
+
+```python Signature
+@pxt.udf
+asin(self: pxt.Float) -> pxt.Float
+```
+
+Return the arc sine of the given number, in radians. The result is in the range `[-pi/2, pi/2]`.
+
+Equivalent to Python [`math.asin()`](https://docs.python.org/3/library/math.html#math.asin).
+
+Raises an error if the input is outside the range `[-1, 1]`.
+
+
+## <span style={{ 'color': 'gray' }}>udf</span>&nbsp; atan()
+
+```python Signature
+@pxt.udf
+atan(self: pxt.Float) -> pxt.Float
+```
+
+Return the arc tangent of the given number, in radians. The result is in the range `(-pi/2, pi/2)`.
+
+Equivalent to Python [`math.atan()`](https://docs.python.org/3/library/math.html#math.atan).
+
+
 ## <span style={{ 'color': 'gray' }}>udf</span>&nbsp; bitwise_and()
 
 ```python Signature
@@ -84,6 +124,48 @@ is finite, or `self` itself if `self` is infinite. (This is slightly different f
 Pixeltable generalizes the Python operator and is chosen to align with the SQL standard.)
 
 
+## <span style={{ 'color': 'gray' }}>udf</span>&nbsp; cos()
+
+```python Signature
+@pxt.udf
+cos(self: pxt.Float) -> pxt.Float
+```
+
+Return the cosine of `self`, an angle in radians.
+
+Equivalent to Python [`math.cos()`](https://docs.python.org/3/library/math.html#math.cos). Raises an error for
+infinity.
+
+For an angle in degrees, apply [`radians()`](./math#func-radians) first, as in
+`t.x.radians().cos()`.
+
+
+## <span style={{ 'color': 'gray' }}>udf</span>&nbsp; degrees()
+
+```python Signature
+@pxt.udf
+degrees(self: pxt.Float) -> pxt.Float
+```
+
+Convert an angle from radians to degrees.
+
+The inverse of [`radians()`](./math#func-radians).
+
+Equivalent to Python [`math.degrees()`](https://docs.python.org/3/library/math.html#math.degrees).
+
+
+## <span style={{ 'color': 'gray' }}>udf</span>&nbsp; exp()
+
+```python Signature
+@pxt.udf
+exp(self: pxt.Float) -> pxt.Float
+```
+
+Return `e` raised to the power of the given number.
+
+Equivalent to Python [`math.exp()`](https://docs.python.org/3/library/math.html#math.exp).
+
+
 ## <span style={{ 'color': 'gray' }}>udf</span>&nbsp; floor()
 
 ```python Signature
@@ -91,12 +173,36 @@ Pixeltable generalizes the Python operator and is chosen to align with the SQL s
 floor(self: pxt.Float) -> pxt.Float
 ```
 
-Return the ceiling of the given number.
+Return the floor of the given number.
 
-Equivalent to Python [`float(math.floor(self))`](https://docs.python.org/3/library/math.html#math.ceil) if `self`
+Equivalent to Python [`float(math.floor(self))`](https://docs.python.org/3/library/math.html#math.floor) if `self`
 is finite, or `self` itself if `self` is infinite. (This is slightly different from the default behavior of
 `math.floor(self)`, which always returns an `int` and raises an error if `self` is infinite. The behavior of
 Pixeltable generalizes the Python operator and is chosen to align with the SQL standard.)
+
+
+## <span style={{ 'color': 'gray' }}>udf</span>&nbsp; log()
+
+```python Signature
+@pxt.udf
+log(self: pxt.Float) -> pxt.Float
+```
+
+Return the natural logarithm of the given number.
+
+Equivalent to Python [`math.log()`](https://docs.python.org/3/library/math.html#math.log).
+
+
+## <span style={{ 'color': 'gray' }}>udf</span>&nbsp; log10()
+
+```python Signature
+@pxt.udf
+log10(self: pxt.Float) -> pxt.Float
+```
+
+Return the base-10 logarithm of the given number.
+
+Equivalent to Python [`math.log10()`](https://docs.python.org/3/library/math.html#math.log10).
 
 
 ## <span style={{ 'color': 'gray' }}>udf</span>&nbsp; pow()
@@ -109,6 +215,20 @@ pow(self: pxt.Float, other: pxt.Float) -> pxt.Float
 Raise `self` to the power of `other`.
 
 Equivalent to Python [`builtins.pow()`](https://docs.python.org/3/library/functions.html#pow).
+
+
+## <span style={{ 'color': 'gray' }}>udf</span>&nbsp; radians()
+
+```python Signature
+@pxt.udf
+radians(self: pxt.Float) -> pxt.Float
+```
+
+Convert an angle from degrees to radians.
+
+The inverse of [`degrees()`](./math#func-degrees).
+
+Equivalent to Python [`math.radians()`](https://docs.python.org/3/library/math.html#math.radians).
 
 
 ## <span style={{ 'color': 'gray' }}>udf</span>&nbsp; round()
@@ -126,4 +246,90 @@ Round a number to a given precision in decimal digits.
 Equivalent to Python [`builtins.round(self, digits or 0)`](https://docs.python.org/3/library/functions.html#round).
 Note that if `digits` is not specified, the behavior matches `builtins.round(self, 0)` rather than
 `builtins.round(self)`; this ensures that the return type is always `float` (as in SQL) rather than `int`.
+
+
+## <span style={{ 'color': 'gray' }}>udf</span>&nbsp; sign()
+
+```python Signature
+@pxt.udf
+sign(self: pxt.Float) -> pxt.Float
+```
+
+Return the sign of the given number: `-1.0` if it is negative, `1.0` if it is positive, and `0.0` if it is zero.
+
+Equivalent to [`numpy.sign()`](https://numpy.org/doc/stable/reference/generated/numpy.sign.html). NaN is returned
+unchanged.
+
+
+## <span style={{ 'color': 'gray' }}>udf</span>&nbsp; sin()
+
+```python Signature
+@pxt.udf
+sin(self: pxt.Float) -> pxt.Float
+```
+
+Return the sine of `self`, an angle in radians.
+
+Equivalent to Python [`math.sin()`](https://docs.python.org/3/library/math.html#math.sin). Raises an error for
+infinity.
+
+For an angle in degrees, apply [`radians()`](./math#func-radians) first, as in
+`t.x.radians().sin()`.
+
+
+## <span style={{ 'color': 'gray' }}>udf</span>&nbsp; sqrt()
+
+```python Signature
+@pxt.udf
+sqrt(self: pxt.Float) -> pxt.Float
+```
+
+Return the square root of the given number.
+
+Equivalent to Python [`math.sqrt()`](https://docs.python.org/3/library/math.html#math.sqrt).
+
+
+## <span style={{ 'color': 'gray' }}>udf</span>&nbsp; tan()
+
+```python Signature
+@pxt.udf
+tan(self: pxt.Float) -> pxt.Float
+```
+
+Return the tangent of `self`, an angle in radians.
+
+Equivalent to Python [`math.tan()`](https://docs.python.org/3/library/math.html#math.tan). Raises an error for
+infinity.
+
+For an angle in degrees, apply [`radians()`](./math#func-radians) first, as in
+`t.x.radians().tan()`.
+
+
+## <span style={{ 'color': 'gray' }}>udf</span>&nbsp; to_float()
+
+```python Signature
+@pxt.udf
+to_float(self: pxt.Int) -> pxt.Float
+```
+
+Convert an integer to a float.
+
+Equivalent to Python [`float(self)`](https://docs.python.org/3/library/functions.html#float).
+
+
+## <span style={{ 'color': 'gray' }}>udf</span>&nbsp; to_int()
+
+```python Signature
+@pxt.udf
+to_int(self: pxt.Float) -> pxt.Int
+```
+
+Convert a float to an integer by truncating toward zero.
+
+Equivalent to Python [`int(self)`](https://docs.python.org/3/library/functions.html#int). Raises an error for
+infinity, NaN, and values outside the range of `Int`.
+
+To round down, up or to the nearest integer instead, apply [`floor()`](./math#func-floor),
+[`ceil()`](./math#func-ceil) or [`round()`](./math#func-round) first, as in
+`t.x.floor().to_int()`.
 

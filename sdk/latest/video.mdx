@@ -115,10 +115,10 @@ fixed duration or a list of split points.
 - **`duration`** (`pxt.Float | None`): Video segment duration in seconds
 - **`overlap`** (`pxt.Float | None`): Overlap between consecutive segments in seconds. Only available for `mode='fast'`.
 - **`min_segment_duration`** (`pxt.Float | None`): Drop the last segment if it is smaller than min_segment_duration.
-- **`segment_times`** (`pxt.Json[(Float`): List of timestamps (in seconds) in video where segments should be split. Note that these are not
-    segment durations. If all segment times are less than the duration of the video, produces exactly
-    `len(segment_times) + 1` segments. An argument of `[]` will produce a single segment containing the
-    entire video.
+- **`segment_times`** (`pxt.Json[(Float`): List of non-negative timestamps (in seconds) in video where segments should be split. Note that
+    these are not segment durations. The list may be in any order but must not contain duplicates. If all
+    segment times are less than the duration of the video, produces exactly one more segment than there are
+    segment times. An argument of `[]` will produce a single segment containing the entire video.
 - **`mode`** (`Any`): Segmentation mode:
     - `'fast'`: Quick segmentation using stream copy (splits only at keyframes, approximate durations)
     - `'accurate'`: Precise segmentation with re-encoding (exact durations, slower)

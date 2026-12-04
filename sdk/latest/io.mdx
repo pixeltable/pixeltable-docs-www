@@ -14,7 +14,7 @@ Functions for importing and exporting Pixeltable data.
 ```python Signature
 export_csv(
     table_or_query: pxt.Table | pxt.Query,
-    file_path: str | Path,
+    file_path: str | os.PathLike,
     *,
     delimiter: str = ',',
     quoting: int = 0
@@ -36,7 +36,7 @@ Pixeltable column types are mapped to CSV values as follows:
 **Parameters:**
 
 - **`table_or_query`** (`pxt.Table | pxt.Query`): Table or Query to export.
-- **`file_path`** (`str | Path`): Path to the output CSV file.
+- **`file_path`** (`str | os.PathLike`): Path to the output CSV file.
 - **`delimiter`** (`str`, default: `','`): Field delimiter character. Default `','`.
 - **`quoting`** (`int`, default: `0`): CSV quoting style (a `csv.QUOTE_*` constant). Default `csv.QUOTE_MINIMAL`.
 
@@ -74,7 +74,9 @@ __Requirements:__
 - **`batch_size_bytes`** (`int`, default: `134217728`): Maximum size in bytes for each in-memory pyarrow batch.
 - **`if_exists`** (`Literal['error', 'replace', 'append']`, default: `'error'`): Determines the behavior if the table already exists. Must be one of the following:
     - `'error'`: raise an error
-    - `'replace'`: drop the existing table and create a new one
+    - `'replace'`: drop the existing table and create a new one. If the catalog swap fails, the new data
+      may be kept for recovery in a table named `<table_name>__pxt_tmp_<suffix>`. When the target is absent
+      or its status cannot be checked, the error message gives the exact temporary identifier to inspect.
     - `'append'`: append to the existing table (source schema must be compatible)
 - **`schema_overrides`** (`Mapping[str, pa.DataType] | None`): If specified, then for each (name, type) pair in `schema_overrides`, the column with
     name `name` will be given type `type`, instead of being inferred from the Pixeltable schema. The keys in
@@ -170,7 +172,7 @@ tutorial for a fully worked example.
 ```python Signature
 export_json(
     table_or_query: pxt.Table | pxt.Query,
-    file_path: str | Path
+    file_path: str | os.PathLike
 ) -> None
 ```
 
@@ -193,7 +195,7 @@ Pixeltable column types are mapped to JSON values as follows:
 **Parameters:**
 
 - **`table_or_query`** (`pxt.Table | pxt.Query`): Table or Query to export.
-- **`file_path`** (`str | Path`): Path to the output JSONL file.
+- **`file_path`** (`str | os.PathLike`): Path to the output JSONL file.
 
 
 ## <span style={{ 'color': 'gray' }}>func</span>&nbsp; export_lancedb()
@@ -201,7 +203,7 @@ Pixeltable column types are mapped to JSON values as follows:
 ```python Signature
 export_lancedb(
     table_or_query: pxt.Table | pxt.Query,
-    db_uri: Path,
+    db_uri: str | os.PathLike,
     table_name: str,
     batch_size_bytes: int = 134217728,
     if_exists: Literal['error', 'overwrite', 'append'] = 'error'
@@ -220,7 +222,7 @@ __Requirements:__
 **Parameters:**
 
 - **`table_or_query `** (`Any`): Table or Query to export.
-- **`db_uri`** (`Path`): Local Path to the LanceDB database.
+- **`db_uri`** (`str | os.PathLike`): Local path to the LanceDB database.
 - **`table_name `** (`Any`): Name of the table in the LanceDB database.
 - **`batch_size_bytes `** (`Any`): Maximum size in bytes for each batch.
 - **`if_exists`** (`Literal['error', 'overwrite', 'append']`, default: `'error'`): Determines the behavior if the table already exists. Must be one of the following:
@@ -234,9 +236,10 @@ __Requirements:__
 ```python Signature
 export_parquet(
     table_or_query: pxt.Table | pxt.Query,
-    parquet_path: Path,
+    parquet_path: str | os.PathLike,
     partition_size_bytes: int = 100000000,
     inline_images: bool = False,
+    if_exists: Literal['error', 'replace'] = 'error',
     _write_md: bool = False
 ) -> None
 ```
@@ -266,13 +269,18 @@ Pixeltable column types are mapped to Parquet types as follows:
 **Parameters:**
 
 - **`table_or_query `** (`Any`): Table or Query to export.
-- **`parquet_path `** (`Any`): Path to directory to write the parquet files to.
+- **`parquet_path `** (`Any`): Path to directory to write the parquet files to. Must not be a symbolic link.
 - **`partition_size_bytes `** (`Any`): The maximum target size for each chunk. Default 100_000_000 bytes.
 - **`inline_images `** (`Any`): If True, images are stored inline in the parquet file. This is useful
     for small images, to be imported as pytorch dataset. But can be inefficient
     for large images, and cannot be imported into pixeltable.
     If False, will raise an error if the Query has any image column.
     Default False.
+- **`if_exists`** (`Literal['error', 'replace']`, default: `'error'`): Determines the behavior if `parquet_path` already exists. Must be one of the following:
+    - `'error'`: raise an error
+    - `'replace'`: delete the existing directory and all of its contents and write the new export in its
+      place. The existing directory is removed only after the new export has been written successfully.
+      Raises an error if `parquet_path` is a file rather than a directory.
 
 
 ## <span style={{ 'color': 'gray' }}>func</span>&nbsp; export_sql()
@@ -415,7 +423,7 @@ HuggingFace feature types are mapped to Pixeltable column types as follows:
 ```python Signature
 import_json(
     tbl_path: str,
-    filepath_or_url: str,
+    filepath_or_url: str | os.PathLike,
     *,
     schema_overrides: dict[str, Any] | None = None,
     primary_key: str | list[str] | None = None,
@@ -432,7 +440,7 @@ The contents of `filepath_or_url` are read and parsed as JSON internally (using 
 **Parameters:**
 
 - **`tbl_path`** (`str`): The name of the table to create.
-- **`filepath_or_url`** (`str`): The path or URL of the JSON file.
+- **`filepath_or_url`** (`str | os.PathLike`): The path or URL of the JSON file.
 - **`schema_overrides`** (`dict[str, Any] | None`): If specified, then columns in `schema_overrides` will be given the specified types
     (see [`import_rows()`](./io#func-import_rows)).
 - **`primary_key`** (`str | list[str] | None`): The primary key of the table (see [`create_table()`](./pixeltable#func-create_table)).
@@ -488,7 +496,7 @@ the following procedure:
 import_parquet(
     table: str,
     *,
-    parquet_path: str,
+    parquet_path: str | os.PathLike,
     schema_overrides: dict[str, Any] | None = None,
     primary_key: str | list[str] | None = None,
     **kwargs: Any
@@ -501,7 +509,7 @@ Creates a new base table from a Parquet file or set of files. Requires pyarrow t
 **Parameters:**
 
 - **`table`** (`str`): Fully qualified name of the table to import the data into.
-- **`parquet_path`** (`str`): Path to an individual Parquet file or directory of Parquet files.
+- **`parquet_path`** (`str | os.PathLike`): Path to an individual Parquet file or directory of Parquet files.
 - **`schema_overrides`** (`dict[str, Any] | None`): If specified, then for each (name, type) pair in `schema_overrides`, the column with
     name `name` will be given type `type`, instead of being inferred from the Parquet dataset. The keys in
     `schema_overrides` should be the column names of the Parquet dataset (whether or not they are valid
@@ -586,7 +594,8 @@ Rows are streamed from the source via a server-side cursor and inserted in batch
     names; values accept any Pixeltable type spec recognized by `pxt.create_table` (eg, `pxt.Image`,
     `pxt.String | None`).
 - **`primary_key`** (`str | list[str] | None`): An optional column name or list of column names to use as the primary key(s) of the
-    table. Only applies when a new table is created; ignored when appending to an existing table.
+    table. These columns are imported as non-nullable, even if they are nullable in the source. Only
+    applies when a new table is created; ignored when appending to an existing table.
 - **`comment`** (`str | None`): An optional comment; its meaning is user-defined. Only applies when a new table is created;
     ignored when appending to an existing table.
 - **`custom_metadata`** (`typing.Any`): Optional user-defined metadata to associate with the table. Must be a valid

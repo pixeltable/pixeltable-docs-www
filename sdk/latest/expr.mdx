@@ -1,7 +1,7 @@
 ---
 title: "Expr"
 icon: "square-c"
-description: "<a href=\"https://github.com/pixeltable/pixeltable/blob/main/pixeltable/exprs/expr.py#L60\" id=\"viewSource\" target=\"_blank\" rel=\"noopener noreferrer\"><img src=\"https://img.shields.io/badge/View%20Source%20on%20Github-blue?logo=github&labelColor=gray\" alt=\"View Source on GitHub\" style={{ display: 'inline', margin: '0px' }} noZoom /></a>"
+description: "<a href=\"https://github.com/pixeltable/pixeltable/blob/main/pixeltable/exprs/expr.py#L61\" id=\"viewSource\" target=\"_blank\" rel=\"noopener noreferrer\"><img src=\"https://img.shields.io/badge/View%20Source%20on%20Github-blue?logo=github&labelColor=gray\" alt=\"View Source on GitHub\" style={{ display: 'inline', margin: '0px' }} noZoom /></a>"
 ---
 # <span style={{ 'color': 'gray' }}>class</span>&nbsp; pixeltable.exprs.Expr
 
@@ -13,6 +13,11 @@ UDF calls (`t.my_string.lower()`), and compound expressions (`t.col + 5`) are in
 
 Not thread-safe: Expr and subclasses contain execution state and are never thread-safe.
 
+String formatting:
+- `__format__()` raises
+- motivation: user code such as `f'Hello {t.name}'` would otherwise produce one constant string for every row
+- to put an expression into a message, use `{expr!s}` or `str(expr)`
+
 
 ## <span style={{ 'color': 'gray' }}>method</span>&nbsp; astype()
 
@@ -22,8 +27,16 @@ astype(new_type: ts.ColumnType | TypeForm) -> exprs.TypeCast
 
 Return a new expression that casts this expression to a different type.
 
-This represents a type _cast_, not a type _coercion_, so it will not mutate the underlying data; it simply
-changes the static type given by the expression.
+Some casts also convert the value:
+
+- Bool to Int or Float: `False` and `True` become 0 and 1.
+- Int to Float.
+- String to Timestamp or Date: an ISO 8601 string is parsed, and a timestamp without a time zone is in the
+  default time zone. For other formats, use [`timestamp.strptime()`](./timestamp#func-strptime)
+  or [`date.strptime()`](./date#func-strptime).
+- String to Image: the string is a file path or URL.
+
+A Float does not cast to Int; use [`to_int()`](./math#func-to_int) instead.
 
 **Parameters:**
 
@@ -39,7 +52,8 @@ t.json_col.astype(pxt.String)
 
 This will assume that all values in `t.json_col` are _actually_ strings, and it will result in an error
 at runtime if there are values in `t.json_col` that are not strings. It will _not_ convert those values to
-a string representation. (For that, use the [`dumps()`][pixeltable.functions.json.dumps] UDF instead.)
+a string representation. (For that, use the [`dumps()`][pixeltable.functions.json.dumps] UDF instead, and
+[`loads()`][pixeltable.functions.json.loads] to parse a JSON string.)
 
 
 ## <span style={{ 'color': 'gray' }}>method</span>&nbsp; isin()

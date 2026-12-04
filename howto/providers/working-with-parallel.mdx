@@ -1,0 +1,338 @@
+---
+title: "Working with Parallel in Pixeltable"
+sidebarTitle: "Parallel"
+icon: "notebook"
+---
+<a href="https://kaggle.com/kernels/welcome?src=https://github.com/pixeltable/pixeltable/blob/release/docs/release/howto/providers/working-with-parallel.ipynb" id="openKaggle" target="_blank" rel="noopener noreferrer"><img src="https://kaggle.com/static/images/open-in-kaggle.svg" alt="Open in Kaggle" style={{ display: 'inline', margin: '0px' }} noZoom /></a>&nbsp;&nbsp;<a href="https://colab.research.google.com/github/pixeltable/pixeltable/blob/release/docs/release/howto/providers/working-with-parallel.ipynb" id="openColab" target="_blank" rel="noopener noreferrer"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab" style={{ display: 'inline', margin: '0px' }} noZoom /></a>&nbsp;&nbsp;<a href="https://raw.githubusercontent.com/pixeltable/pixeltable/refs/tags/release/docs/release/howto/providers/working-with-parallel.ipynb" id="downloadNotebook" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/%E2%AC%87-Download%20Notebook-blue" alt="Download Notebook" style={{ display: 'inline', margin: '0px' }} noZoom /></a>
+
+<Tip>This documentation page is also available as an interactive notebook. You can launch the notebook in
+Kaggle or Colab, or download it for use with an IDE or local Jupyter installation, by clicking one of the
+above links.</Tip>
+
+
+
+
+export const quartoRawHtml =
+[`
+<table class="dataframe" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr style="text-align: right;">
+<th data-quarto-table-cell-role="th">question</th>
+<th data-quarto-table-cell-role="th">title</th>
+<th data-quarto-table-cell-role="th">url</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="vertical-align: middle;">What is the Pixeltable Python library for?</td>
+<td style="vertical-align: middle;">What is Pixeltable?</td>
+<td style="vertical-align: middle;">https://docs.pixeltable.com/</td>
+</tr>
+<tr>
+<td style="vertical-align: middle;">Which file formats can Pixeltable index?</td>
+<td style="vertical-align: middle;">Table</td>
+<td style="vertical-align: middle;">https://docs.pixeltable.com/sdk/latest/table</td>
+</tr>
+</tbody>
+</table>
+`,`
+<table class="dataframe" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr style="text-align: right;">
+<th data-quarto-table-cell-role="th">url</th>
+<th data-quarto-table-cell-role="th">errors</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="vertical-align: middle;">https://docs.pixeltable.com/</td>
+<td style="vertical-align: middle;">[]</td>
+</tr>
+<tr>
+<td style="vertical-align: middle;">https://docs.pixeltable.com/sdk/latest/table</td>
+<td style="vertical-align: middle;">[]</td>
+</tr>
+</tbody>
+</table>
+`];
+
+Pixeltable’s [Parallel](https://parallel.ai/) integration gives your
+tables and agents web search and page extraction, as computed columns
+that run once per row and are cached with the rest of your data.
+
+The UDFs work without a Parallel account: with no API key configured,
+they call Parallel’s free MCP endpoint, which serves searches in Fast
+mode under the service’s anonymous rate limits. With a key, they call
+the Search and Extract REST APIs, which also accept the settings shown
+further down.
+
+### Prerequisites
+
+- `pip install mcp`, which the free endpoint needs
+- Optionally, a Parallel account and API key
+  (https://platform.parallel.ai/)
+
+### Important notes
+
+- Parallel usage may incur costs based on your Parallel plan. Searches
+  in `basic` and `advanced` mode cost five times those in `fast` and
+  `turbo` mode.
+- Be mindful of sensitive data and consider security measures when
+  integrating with external services.
+
+
+```python
+%pip install -qU pixeltable mcp
+```
+
+Everything up to [Searching with your own
+account](#searching-with-your-own-account) runs without a Parallel API
+key, on the free endpoint, in Fast mode. That section needs one.
+
+
+```python
+import os
+
+if 'PARALLEL_API_KEY' in os.environ:
+    print('Using the Search and Extract APIs of your Parallel account.')
+else:
+    print('No PARALLEL_API_KEY: using the free endpoint, in Fast mode.')
+```
+
+<pre style={{ 'margin': '-20px 20px 0px 20px', 'padding': '0px', 'background-color': 'transparent', 'color': 'black' }}>
+No&nbsp;PARALLEL_API_KEY:&nbsp;using&nbsp;the&nbsp;free&nbsp;endpoint,&nbsp;in&nbsp;Fast&nbsp;mode.
+</pre>
+
+Now let’s create a Pixeltable directory to hold the tables for our demo.
+
+
+```python
+import pixeltable as pxt
+
+# Remove the 'parallel_demo' directory and its contents, if it exists
+pxt.drop_dir('parallel_demo', force=True)
+pxt.create_dir('parallel_demo')
+```
+
+<pre style={{ 'margin': '-20px 20px 0px 20px', 'padding': '0px', 'background-color': 'transparent', 'color': 'black' }}>
+Created&nbsp;directory&nbsp;&#x27;parallel_demo&#x27;.
+&lt;pixeltable.catalog.dir.Dir&nbsp;at&nbsp;0x7fddbe435c10&gt;
+</pre>
+
+## Searching the web
+
+`parallel.search()` takes the information a row needs and returns the
+sources that answer it, each with the passages relevant to the request.
+Pass `search_queries` to rank sources against keyword queries of your
+own; with none, the UDF sends the objective as the only query.
+
+Each row also carries a conversation ID, which the next section uses.
+
+
+```python
+import uuid
+from pixeltable.functions import parallel
+
+research_t = pxt.create_table(
+    'parallel_demo.research',
+    {'question': pxt.String, 'conversation': pxt.String},
+)
+research_t.add_computed_column(
+    sources=parallel.search(
+        research_t.question, session_id=research_t.conversation
+    )
+)
+```
+
+<pre style={{ 'margin': '-20px 20px 0px 20px', 'padding': '0px', 'background-color': 'transparent', 'color': 'black' }}>
+Created&nbsp;table&nbsp;&#x27;research&#x27;.
+Added&nbsp;0&nbsp;column&nbsp;values&nbsp;with&nbsp;0&nbsp;errors&nbsp;in&nbsp;0.01&nbsp;s
+No&nbsp;rows&nbsp;affected.
+</pre>
+
+
+```python
+research_t.insert(
+    [
+        {
+            'question': 'What is the Pixeltable Python library for?',
+            'conversation': uuid.uuid4().hex,
+        },
+        {
+            'question': 'Which file formats can Pixeltable index?',
+            'conversation': uuid.uuid4().hex,
+        },
+    ]
+)
+```
+
+<pre style={{ 'margin': '-20px 20px 0px 20px', 'padding': '0px', 'background-color': 'transparent', 'color': 'black' }}>
+Inserted&nbsp;2&nbsp;rows&nbsp;with&nbsp;0&nbsp;errors&nbsp;in&nbsp;1.46&nbsp;s&nbsp;(1.37&nbsp;rows/s)
+2&nbsp;rows&nbsp;inserted.
+</pre>
+
+The response is a dictionary, so a JSON path reaches into it from a
+query or another computed column. `results` is ordered by decreasing
+relevance.
+
+
+```python
+research_t.select(
+    research_t.question,
+    title=research_t.sources.results[0].title,
+    url=research_t.sources.results[0].url,
+).collect()
+```
+
+<div style={{ 'margin': '0px 20px 0px 20px' }} dangerouslySetInnerHTML={{ __html: quartoRawHtml[0] }} />
+
+## Extracting a page
+
+`parallel.extract()` reads one page. It takes the excerpts relevant to
+an objective, or the whole page as markdown with `full_content=True`.
+Chaining it onto the search above extracts the top source of each row.
+Parallel may read the page live; `allow_live_fetch=False` restricts the
+free endpoint to the copy in its index, which answers faster but can be
+older.
+
+`session_id` is the application’s own ID for one conversation: a UUID,
+or a hex string of at least 32 characters, generated once and reused
+across the related searches and extractions. Parallel correlates the
+calls under it, and meters the free endpoint by it. The `conversation`
+column holds one per row, so a row’s search and extraction go under the
+same ID.
+
+
+```python
+research_t.add_computed_column(
+    top_page=parallel.extract(
+        research_t.sources.results[0].url,
+        objective=research_t.question,
+        session_id=research_t.conversation,
+    )
+)
+```
+
+<pre style={{ 'margin': '-20px 20px 0px 20px', 'padding': '0px', 'background-color': 'transparent', 'color': 'black' }}>
+Added&nbsp;2&nbsp;column&nbsp;values&nbsp;with&nbsp;0&nbsp;errors&nbsp;in&nbsp;0.99&nbsp;s&nbsp;(2.02&nbsp;rows/s)
+2&nbsp;rows&nbsp;updated.
+</pre>
+
+
+```python
+page = research_t.select(research_t.top_page).collect()['top_page'][0]
+page['results'][0]['excerpts'][0][:400]
+```
+
+<pre style={{ 'margin': '-20px 20px 0px 20px', 'padding': '0px', 'background-color': 'transparent', 'color': 'black' }}>
+&#x27;#&nbsp;What&nbsp;is&nbsp;Pixeltable?\n&gt;&nbsp;Pixeltable&nbsp;is&nbsp;a&nbsp;declarative,&nbsp;incremental&nbsp;data&nbsp;infrastructure&nbsp;for&nbsp;multimodal&nbsp;AI,&nbsp;unifying&nbsp;tables,&nbsp;computed&nbsp;columns,&nbsp;and&nbsp;vector&nbsp;search&nbsp;in&nbsp;one&nbsp;system.\n**The&nbsp;only&nbsp;open&nbsp;source&nbsp;Python&nbsp;library&nbsp;providing&nbsp;declarative&nbsp;data&nbsp;infrastructure&nbsp;for&nbsp;building&nbsp;multimodal&nbsp;AI&nbsp;applications,&nbsp;enabling&nbsp;incremental&nbsp;storage,&nbsp;transformation,&nbsp;indexing,&nbsp;retrieval,&nbsp;and&nbsp;orchestration&nbsp;of&nbsp;data.**\nWith&nbsp;Pixelt&#x27;
+</pre>
+
+A page that could not be read is reported in `errors` rather than
+failing the row, so one dead link does not stop the rest of a batch.
+
+
+```python
+research_t.select(
+    url=research_t.top_page.results[0].url,
+    errors=research_t.top_page.errors,
+).collect()
+```
+
+<div style={{ 'margin': '0px 20px 0px 20px' }} dangerouslySetInnerHTML={{ __html: quartoRawHtml[1] }} />
+
+## Searching with your own account
+
+With `PARALLEL_API_KEY` set, `search()` also takes `mode`,
+`max_results`, `source_policy` and `fetch_policy`, and `extract()` takes
+`fetch_policy` and `links`. Requesting one of them without a key reports
+`MISSING_CREDENTIALS` instead of silently searching on the free tier,
+which is why the cell below runs only with a key.
+
+`mode` defaults to `fast`. Use `advanced` for multi-hop questions,
+`turbo` for the lowest latency, and read
+[https://docs.parallel.ai/search/modes](https://docs.parallel.ai/search/modes)
+for the trade-offs.
+
+
+```python
+if 'PARALLEL_API_KEY' in os.environ:
+    research_t.add_computed_column(
+        docs_only=parallel.search(
+            research_t.question,
+            mode='advanced',
+            max_results=3,
+            source_policy={'include_domains': ['docs.pixeltable.com']},
+        )
+    )
+    display(
+        research_t.select(
+            url=research_t.docs_only.results[0].url
+        ).collect()
+    )
+else:
+    print('These settings need PARALLEL_API_KEY; skipping.')
+```
+
+<pre style={{ 'margin': '-20px 20px 0px 20px', 'padding': '0px', 'background-color': 'transparent', 'color': 'black' }}>
+These&nbsp;settings&nbsp;need&nbsp;PARALLEL_API_KEY;&nbsp;skipping.
+</pre>
+
+## Giving a model web access
+
+Both UDFs go into a tool list like any other Pixeltable function, and a
+model calls them through the usual [tool-calling
+API](../../howto/cookbooks/agents/llm-tool-calling):
+
+
+```python
+tools = pxt.tools(parallel.search, parallel.extract)
+```
+
+A published tool exposes every parameter, so the model chooses the
+search settings and invents a `session_id` of its own. Binding a
+parameter fixes its value and takes it out of the published schema,
+which is how an application keeps the conversation ID, and the settings
+its credentials cannot serve, to itself:
+
+
+```python
+conversation = uuid.uuid4().hex
+tools = pxt.tools(
+    pxt.tool(
+        parallel.search.using(
+            mode='fast',
+            max_results=None,
+            source_policy=None,
+            fetch_policy=None,
+            session_id=conversation,
+        ),
+        name='search',
+    ),
+    pxt.tool(
+        parallel.extract.using(
+            fetch_policy=None,
+            links=None,
+            allow_live_fetch=None,
+            session_id=conversation,
+        ),
+        name='extract',
+    ),
+)
+```
+
+That leaves the model `objective` and `search_queries` on `search`, and
+`url`, `objective`, `search_queries` and `full_content` on `extract`:
+everything the free endpoint serves, and nothing it refuses.
+
+[Agentic workflows](../../use-cases/agentic-workflows) puts the whole
+loop together.
+
+## Learn More
+
+- [Parallel documentation](https://docs.parallel.ai/)
+- [Search API](https://docs.parallel.ai/search/search-quickstart)
+- [Extract API](https://docs.parallel.ai/extract/extract-quickstart)
+- [Search modes](https://docs.parallel.ai/search/modes)
+- [Parallel MCP
+  server](https://docs.parallel.ai/integrations/mcp/quickstart)

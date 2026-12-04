@@ -150,18 +150,18 @@ head() is not supported for joins.
 
 ```python Signature
 join(
-    other: catalog.Table,
+    other: catalog.Table | TableModelMeta,
     on: exprs.Expr | Sequence[exprs.ColumnRef] | None = None,
     how: JoinType.LiteralType = 'inner'
 ) -> Self
 ```
 
-Join this Query with a table.
+Join this Query with a table, or with a model that is bound to one.
 
 
 **Parameters:**
 
-- **`other`** (`catalog.Table`): the table to join with
+- **`other`** (`catalog.Table | TableModelMeta`): the table to join with, or a model that is bound to one
 - **`on`** (`exprs.Expr | Sequence[exprs.ColumnRef] | None`): the join condition, which can be either a) references to one or more columns or b) a boolean
     expression.
 
@@ -258,6 +258,11 @@ order_by(*expr_list: exprs.Expr, asc: bool = True) -> Self
 
 Add an order-by clause to this Query.
 
+A current limitation is that each expression must have a SQL translation, which means that ordering by calls
+to user-defined `@pxt.udf` functions or JSON paths (or by unstored computed columns that include those) is
+currently not supported.
+As a workaround, consider adding the ordering expression as a stored computed column of a scalar type and
+ordering by that column instead.
 
 **Parameters:**
 

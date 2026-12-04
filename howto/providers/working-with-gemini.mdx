@@ -162,6 +162,9 @@ For Vertex AI:
 ```python
 import os
 
+# Gemini Omni needs the v1beta API; google-genai 3.0 defaults to v1
+os.environ['GOOGLE_GENAI_API_VERSION'] = 'beta'
+
 vertex_enabled = (
     os.environ.get('GOOGLE_GENAI_USE_VERTEXAI', '').lower() == 'true'
 )

@@ -119,11 +119,6 @@ data-quarto-table-cell-role="th">Computed With</th>
 <td id="T_56a77_row3_col2" class="data row3 col2"></td>
 </tr>
 <tr>
-<td id="T_56a77_row4_col0" class="data row4 col0">sourceline</td>
-<td id="T_56a77_row4_col1" class="data row4 col1">Int</td>
-<td id="T_56a77_row4_col2" class="data row4 col2"></td>
-</tr>
-<tr>
 <td id="T_56a77_row5_col0" class="data row5 col0">source_doc</td>
 <td id="T_56a77_row5_col1" class="data row5 col1">Document</td>
 <td id="T_56a77_row5_col2" class="data row5 col2"></td>
@@ -606,11 +601,6 @@ data-quarto-table-cell-role="th">Computed With</th>
 <td id="T_bff08_row3_col2" class="data row3 col2"></td>
 </tr>
 <tr>
-<td id="T_bff08_row4_col0" class="data row4 col0">sourceline</td>
-<td id="T_bff08_row4_col1" class="data row4 col1">Int</td>
-<td id="T_bff08_row4_col2" class="data row4 col2"></td>
-</tr>
-<tr>
 <td id="T_bff08_row5_col0" class="data row5 col0">minilm_embed</td>
 <td id="T_bff08_row5_col1" class="data row5 col1">Required[Array[(384,),
 float32]]</td>
@@ -756,11 +746,6 @@ data-quarto-table-cell-role="th">Computed With</th>
 <td id="T_88690_row3_col0" class="data row3 col0">heading</td>
 <td id="T_88690_row3_col1" class="data row3 col1">Json</td>
 <td id="T_88690_row3_col2" class="data row3 col2"></td>
-</tr>
-<tr>
-<td id="T_88690_row4_col0" class="data row4 col0">sourceline</td>
-<td id="T_88690_row4_col1" class="data row4 col1">Int</td>
-<td id="T_88690_row4_col2" class="data row4 col2"></td>
 </tr>
 <tr>
 <td id="T_88690_row5_col0" class="data row5 col0">minilm_embed</td>
@@ -944,7 +929,7 @@ sentences = pxt.create_view(
     iterator=document_splitter(
         docs.source_doc,
         separators='sentence',  # Chunk docs into sentences
-        metadata='title,heading,sourceline',
+        metadata='title,heading',
     ),
 )
 ```
@@ -969,8 +954,8 @@ together with some new fields:
 
 - `pos`: The position in the source document where the sentence appears.
 - `text`: The text of the sentence.
-- `title`, `heading`, and `sourceline`: The metadata we requested when
-  we set up the view.
+- `title` and `heading`: The metadata we requested when we set up the
+  view.
 
 ## Data Ingestion
 
@@ -1045,7 +1030,7 @@ chunks = pxt.create_view(
         separators='sentence,token_limit',
         limit=2048,
         overlap=0,
-        metadata='title,heading,sourceline',
+        metadata='title,heading',
     ),
 )
 ```
@@ -1064,7 +1049,7 @@ short_chunks = pxt.create_view(
         separators='sentence,token_limit',
         limit=72,
         overlap=0,
-        metadata='title,heading,sourceline',
+        metadata='title,heading',
     ),
 )
 ```
@@ -1083,7 +1068,7 @@ short_char_chunks = pxt.create_view(
         separators='sentence,char_limit',
         limit=72,
         overlap=0,
-        metadata='title,heading,sourceline',
+        metadata='title,heading',
     ),
 )
 ```
