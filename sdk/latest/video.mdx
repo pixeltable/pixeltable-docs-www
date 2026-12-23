@@ -47,11 +47,10 @@ One row per extracted frame, with the following columns:
 
 **Parameters:**
 
-- **`fps`** (`pxt.Float | None`): Number of frames to extract per second of video. This may be a fractional value, such as 0.5.
-    If omitted, or if greater than the native framerate of the video,
-    then the framerate of the video will be used (all frames will be extracted).
-- **`num_frames`** (`pxt.Int | None`): Exact number of frames to extract. The frames will be spaced as evenly as possible. If
-    `num_frames` is greater than the number of frames in the video, all frames will be extracted.
+- **`fps`** (`pxt.Float | None`): Number of frames to extract per second of video. This may be a fractional value, such as 0.5, and must be
+    positive. If None, or greater than the video's frame rate, all frames are extracted.
+- **`num_frames`** (`pxt.Int | None`): Exact number of frames to extract; must be positive. The frames will be spaced as evenly as
+    possible. If `num_frames` is greater than the number of frames in the video, all frames will be extracted.
 - **`keyframes_only`** (`pxt.Bool`): If True, only extract keyframes.
 
 **Examples:**
@@ -116,10 +115,10 @@ fixed duration or a list of split points.
 - **`duration`** (`pxt.Float | None`): Video segment duration in seconds
 - **`overlap`** (`pxt.Float | None`): Overlap between consecutive segments in seconds. Only available for `mode='fast'`.
 - **`min_segment_duration`** (`pxt.Float | None`): Drop the last segment if it is smaller than min_segment_duration.
-- **`segment_times`** (`pxt.Json[(Float`): List of timestamps (in seconds) in video where segments should be split. Note that these are not
-    segment durations. If all segment times are less than the duration of the video, produces exactly
-    `len(segment_times) + 1` segments. An argument of `[]` will produce a single segment containing the
-    entire video.
+- **`segment_times`** (`pxt.Json[(Float`): List of non-negative timestamps (in seconds) in video where segments should be split. Note that
+    these are not segment durations. The list may be in any order but must not contain duplicates. If all
+    segment times are less than the duration of the video, produces exactly one more segment than there are
+    segment times. An argument of `[]` will produce a single segment containing the entire video.
 - **`mode`** (`Any`): Segmentation mode:
     - `'fast'`: Quick segmentation using stream copy (splits only at keyframes, approximate durations)
     - `'accurate'`: Precise segmentation with re-encoding (exact durations, slower)
@@ -206,6 +205,9 @@ make_video(*args, **kwargs) -> pxt.Video
 Aggregate function that creates a video from a sequence of images, using the default video encoder and
 yuv420p pixel format.
 
+Call as `make_video(order_key, frame, *, fps=25)`. `order_key` is a frame index or timestamp.
+`order_by=` is invalid.
+
 **Parameters:**
 
 - **`fps`** (`pxt.Int`): Frames per second for the output video.
@@ -216,16 +218,16 @@ yuv420p pixel format.
 
 **Examples:**
 
-Combine the images in the `img` column of the table `tbl` into a video:
+Combine the frames in `tbl.frame`, ordered by `tbl.pos`:
 
 ```python
-tbl.select(make_video(tbl.img, fps=30)).collect()
+tbl.select(make_video(tbl.pos, tbl.frame, fps=30)).collect()
 ```
 
-Combine a sequence of rotated images into a video:
+Combine a sequence of rotated frames:
 
 ```python
-tbl.select(make_video(tbl.img.rotate(45), fps=30)).collect()
+tbl.select(make_video(tbl.pos, tbl.frame.rotate(45), fps=30)).collect()
 ```
 
 For a more extensive example, see the
@@ -1218,7 +1220,7 @@ __Requirements:__
 **Parameters:**
 
 - **`video`** (`pxt.Video`): The video to analyze for scene cuts.
-- **`fps`** (`pxt.Float | None`): Number of frames to extract per second for analysis. If None or 0, analyzes all frames.
+- **`fps`** (`pxt.Float | None`): Number of frames to extract per second for analysis. If None, analyzes all frames.
     Lower values process faster but may miss exact scene cuts.
 - **`adaptive_threshold`** (`pxt.Float`): Threshold that the score ratio must exceed to trigger a new scene cut.
     Lower values will detect more scenes (more sensitive), higher values will detect fewer scenes.
@@ -1247,7 +1249,9 @@ __Requirements:__
   - `start_pts` (int): The pts of the start of the scene.
   - `duration` (float): The duration of the scene in seconds.
 
-  The list is ordered chronologically. Returns the full duration of the video if no scenes are detected.
+  The scenes are ordered chronologically and cover the whole video: each scene ends where the next one
+  starts, and the last scene ends at the end of the video. If the file records neither frame durations nor
+  a stream duration, the end of the video is estimated from its frame rate.
 
 **Examples:**
 
@@ -1343,7 +1347,9 @@ __Requirements:__
   - `start_pts` (int): The pts of the start of the scene.
   - `duration` (float): The duration of the scene in seconds.
 
-  The list is ordered chronologically. Returns the full duration of the video if no scenes are detected.
+  The scenes are ordered chronologically and cover the whole video: each scene ends where the next one
+  starts, and the last scene ends at the end of the video. If the file records neither frame durations nor
+  a stream duration, the end of the video is estimated from its frame rate.
 
 **Examples:**
 
@@ -1435,7 +1441,9 @@ __Requirements:__
   - `start_pts` (int): The pts of the start of the scene.
   - `duration` (float): The duration of the scene in seconds.
 
-  The list is ordered chronologically. Returns the full duration of the video if no scenes are detected.
+  The scenes are ordered chronologically and cover the whole video: each scene ends where the next one
+  starts, and the last scene ends at the end of the video. If the file records neither frame durations nor
+  a stream duration, the end of the video is estimated from its frame rate.
 
 **Examples:**
 
@@ -1498,7 +1506,7 @@ __Requirements:__
 **Parameters:**
 
 - **`video`** (`pxt.Video`): The video to analyze for scene cuts.
-- **`fps`** (`pxt.Float | None`): Number of frames to extract per second for analysis. If None or 0, analyzes all frames.
+- **`fps`** (`pxt.Float | None`): Number of frames to extract per second for analysis. If None, analyzes all frames.
     Lower values process faster but may miss exact scene cuts.
 - **`threshold`** (`pxt.Float`): Maximum relative difference between 0.0 and 1.0 that the histograms can differ. Histograms are
     calculated on the Y channel after converting the frame to YUV, and normalized based on the number of bins.
@@ -1517,7 +1525,9 @@ __Requirements:__
   - `start_pts` (int): The pts of the start of the scene.
   - `duration` (float): The duration of the scene in seconds.
 
-  The list is ordered chronologically. Returns the full duration of the video if no scenes are detected.
+  The scenes are ordered chronologically and cover the whole video: each scene ends where the next one
+  starts, and the last scene ends at the end of the video. If the file records neither frame durations nor
+  a stream duration, the end of the video is estimated from its frame rate.
 
 **Examples:**
 
@@ -1583,7 +1593,7 @@ __Requirements:__
 **Parameters:**
 
 - **`video`** (`pxt.Video`): The video to analyze for fade transitions.
-- **`fps`** (`pxt.Float | None`): Number of frames to extract per second for analysis. If None or 0, analyzes all frames.
+- **`fps`** (`pxt.Float | None`): Number of frames to extract per second for analysis. If None, analyzes all frames.
     Lower values process faster but may miss exact transition points.
 - **`threshold`** (`pxt.Float`): 8-bit intensity value that each pixel value (R, G, and B) must be less than or equal to in order
     to trigger a fade in/out.
@@ -1606,7 +1616,9 @@ __Requirements:__
   - `start_pts` (int): The pts of the start of the scene.
   - `duration` (float): The duration of the scene in seconds.
 
-  The list is ordered chronologically. Returns the full duration of the video if no scenes are detected.
+  The scenes are ordered chronologically and cover the whole video: each scene ends where the next one
+  starts, and the last scene ends at the end of the video. If the file records neither frame durations nor
+  a stream duration, the end of the video is estimated from its frame rate.
 
 **Examples:**
 

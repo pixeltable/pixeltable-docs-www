@@ -45,6 +45,8 @@ argument; or one or more keyword arguments.
 All of the inputs must be *typed* `Json` expressions. Untyped Json will be rejected (the type schema is
 necessary in order for Pixeltable to determine the types of the output columns).
 
+If any input list is null for a row, that row produces no output rows.
+
 **Parameters:**
 
 - **`elements`** (`pxt.Json[(Json`): A list of dictionaries to iterate over. The dictionary keys will be used as column names in the
@@ -245,6 +247,32 @@ Not defined for numbers or booleans. A `null` value (or missing path) yields `nu
 
 ```python
 t.select(t.detections.bboxes.len()).collect()
+```
+
+
+## <span style={{ 'color': 'gray' }}>udf</span>&nbsp; loads()
+
+```python Signature
+@pxt.udf
+loads(s: pxt.String) -> pxt.Json | None
+```
+
+Parse a JSON string. The string `'null'` gives `None`.
+
+Equivalent to [`json.loads()`](https://docs.python.org/3/library/json.html#json.loads).
+
+**Parameters:**
+
+- **`s`** (`pxt.String`): A JSON-formatted string.
+
+**Returns:**
+
+- `pxt.Json | None`: The parsed JSON value.
+
+**Examples:**
+
+```python
+t.add_computed_column(boxes=pxtf.json.loads(t.boxes_text))
 ```
 
 

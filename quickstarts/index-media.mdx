@@ -1,0 +1,1001 @@
+---
+title: 'Index videos, PDFs and images'
+description: "Build a local backend that indexes media files and serves a search API for them."
+---
+
+{/* The starter code is copied from docs/readme-examples (video_app.py, pdf_app.py, image_app.py). Keep them the same, except for single blank lines here. Each example is complete, so that a reader can follow one without reading the others. */}
+
+This quickstart builds a search API for an app that stores videos, PDFs or images. This is the database table you'll build in the video example, in the [Pixeltable dashboard](/platform/dashboard), a local web UI where you can check your progress as you go. The schema is at the top, with the code that computes `audio` and `transcript`, and the data is below:
+
+<Frame>
+  <img src="/images/examples/index-videos.png" alt="The videos table in the dashboard: two rows, each with an id, a video, its audio and its transcript" />
+</Frame>
+
+Two models make the files searchable:
+
+- **[Whisper](https://github.com/openai/whisper)** transcribes the audio in each video.
+- **[CLIP](https://huggingface.co/openai/clip-vit-base-patch32)** matches a text query to sentences, video frames, PDF pages and photos.
+
+This page has three separate examples that all share the same setup. Follow the [Prerequisites](#prerequisites), then choose an example based on the type of file you want to search:
+
+- [Video search](#video-search): find videos by what's said and what's shown.
+- [PDF search](#pdf-search): find the pages that match, by their text and by how they look.
+- [Image search](#image-search): find images, and small objects inside them.
+
+<Note>
+  Although this quickstart has a separate example for each type of media, in Pixeltable you can combine them in one table, with a video, a PDF and an image in the same row. A table can also have multiple [indexes](/platform/embedding-indexes), and even more than one on the same column, for example to compare two embedding models.
+</Note>
+
+## Project structure
+
+You'll have this project if you build all three examples. Each one has its own app file, so you can also build just one:
+
+```text wrap
+my-pxt-media-search/
+├── video_app.py      <- You create: the video example
+├── pdf_app.py        <- You create: the PDF example
+├── image_app.py      <- You create: the image example
+├── (sample files)    <- You download: two per example
+├── pixeltable.toml   <- `pxt init` creates if using pip
+└── pyproject.toml    <- alt toml: `pxt init` updates if using uv
+```
+
+## Prerequisites
+
+You need:
+
+- **Python 3.11 or later**, on Linux, macOS or Windows.
+- **`ffmpeg`**, for the video example only. Whisper uses this command-line tool to read audio. Run `ffmpeg -version` to check for it.
+
+The models run on your machine, so you don't need a model provider's API key or a Pixeltable Cloud account.
+
+<Warning>
+  Run `python3 --version` first (`python --version` on Windows).
+
+  - **With pip**, you need Python 3.11 or later. On an older Python, `pip` installs an older Pixeltable without an error, and the commands below fail.
+  - **With uv**, any Python works. If you don't have Python 3.12, uv downloads a copy that only uv projects use, and your installed Python doesn't change.
+</Warning>
+
+Make the `my-pxt-media-search` folder, then install Pixeltable, the packages that run the models, and the spaCy model that splits text into sentences:
+
+<Tabs>
+  <Tab title="macOS/Linux">
+    ```bash wrap
+    mkdir my-pxt-media-search
+    cd my-pxt-media-search
+    python3 -m venv .venv
+    source .venv/bin/activate
+    pip install -U 'pixeltable[serve]' torch transformers openai-whisper spacy
+    python -m spacy download en_core_web_sm
+    ```
+  </Tab>
+  <Tab title="Windows">
+    ```bash wrap
+    mkdir my-pxt-media-search
+    cd my-pxt-media-search
+    python -m venv .venv
+    .venv\Scripts\activate
+    pip install -U "pixeltable[serve]" torch transformers openai-whisper spacy
+    python -m spacy download en_core_web_sm
+    ```
+  </Tab>
+  <Tab title="uv">
+    ```bash wrap
+    uv init --bare --pin-python --python 3.12 my-pxt-media-search
+    cd my-pxt-media-search
+    uv add 'pixeltable[serve]' torch transformers openai-whisper spacy pip
+    source .venv/bin/activate   # Windows: .venv\Scripts\activate
+    python -m spacy download en_core_web_sm
+    ```
+
+    If you already have a uv project, run only the last three commands in it. Activating the environment lets you run `pxt` and `python` without `uv run`.
+  </Tab>
+</Tabs>
+
+## Video search
+
+This example builds a search API for videos. It transcribes each video with [Whisper](https://github.com/openai/whisper), then indexes every sentence in the transcript and one frame per second, so a search can match what's said or what's shown.
+
+The API you build and serve with Pixeltable has two endpoints:
+
+- `/videos` stores an uploaded video and indexes it, so it's ready to search when the request returns.
+- `/search` takes a text query and returns the closest sentences and frames, so your app can show users which videos match.
+
+### Starter code
+
+In `my-pxt-media-search`, create a file named `video_app.py`:
+
+<CodeGroup>
+```bash macOS/Linux
+touch video_app.py
+```
+
+```powershell Windows (PowerShell)
+New-Item video_app.py
+```
+</CodeGroup>
+
+This is the whole app. Copy it into `video_app.py`:
+
+<Accordion title="Expand for the video_app.py code" icon="code">
+  ```python video_app.py wrap
+  import pixeltable as pxt
+
+  # Pixeltable comes with a large library of built-in model inference and media-related functions
+  import pixeltable.functions as pxtf
+  from fastapi import FastAPI
+  from pixeltable.serving import FastAPIRouter
+
+  TableModel = pxt.model_base()
+
+  # Step 1: Transcribe videos
+
+  class Videos(TableModel, name='videos'):
+      # an auto-generated id as primary key
+      id = pxt.Column(value=pxtf.uuid.uuid7(), primary_key=True)
+
+      # input column
+      video: pxt.Video
+
+      # output columns
+      audio = pxtf.video.extract_audio(video, format='mp3')
+      transcript = pxtf.whisper.transcribe(audio, model='base.en')
+
+  # Step 2: Index sentences and frames
+
+  # CLIP embeds text and images in one vector space, so a text query finds frames too
+  clip_embed = pxtf.huggingface.clip.using(model_id='openai/clip-vit-base-patch32')
+
+  # string_splitter and frame_iterator are used to create views;
+  # users can also create custom iterators for complex structure transformations ("chunking")
+  class Sentences(
+      TableModel,
+      name='sentences',
+      base=Videos,
+      # string_splitter() adds this column:
+      #   text: pxt.String
+      iterator=pxtf.string.string_splitter(Videos.transcript.text, separators='sentence'),
+  ):
+      # we're adding an embedding index on the 'text' column
+      __indexes__ = [pxt.EmbeddingIndex(text, embedding=clip_embed)]
+
+  class Frames(
+      TableModel,
+      name='frames',
+      base=Videos,
+      # frame_iterator() adds these columns:
+      #   frame: pxt.Image
+      #   frame_attrs: pxt.Json
+      iterator=pxtf.video.frame_iterator(Videos.video, fps=1),
+  ):
+      # we're adding an embedding index on the 'frame' column
+      __indexes__ = [pxt.EmbeddingIndex(frame, embedding=clip_embed)]
+
+  # Step 3: Serve uploads and search
+
+  api = FastAPIRouter()
+
+  # POST /videos stores the upload and indexes it, then returns its id
+  api.add_insert_route(Videos, path='/videos', uploadfile_inputs=[Videos.video], outputs=[Videos.id])
+
+  app = FastAPI()
+  app.include_router(api)
+
+  # GET /search?query=... returns the 5 closest sentences and the 5 closest frames
+  @app.get('/search')
+  def search_text(query: str) -> dict[str, list[dict]]:
+      s_sim = Sentences.text.similarity(string=query)
+      # this query returns Sentences.id, which is the 'id' column of the Videos table (the base of Sentences)
+      sentences = Sentences.order_by(s_sim, asc=False).limit(5).select(Sentences.id, sim=s_sim).collect()
+      f_sim = Frames.frame.similarity(string=query)
+      frames = Frames.order_by(f_sim, asc=False).limit(5).select(Frames.id, sim=f_sim).collect()
+      # CLIP scores text against text higher than text against images: a merged list would rank all sentences first
+      return {'sentences': list(sentences), 'frames': list(frames)}
+  ```
+</Accordion>
+
+The functions called through `pxtf` are built-in UDFs (user-defined functions). You can replace them with any [UDF](/platform/udfs-in-pixeltable) that returns the right type, such as:
+
+- **A built-in [integration](/integrations/frameworks)** with an AI provider.
+- **Your own Python function**, decorated with `@pxt.udf`.
+
+[Computed columns](/tutorials/computed-columns) can build on other computed columns. You can create an arbitrarily complex DAG, and Pixeltable will automatically parallelize the execution based on the dependencies implicit in the DAG.
+
+### Run it
+
+Installing Pixeltable also installed its [CLI](/platform/cli), `pxt`. Run the commands below in your terminal, from the `my-pxt-media-search` folder.
+
+<Accordion title="Expand for the steps to run the video example" icon="terminal">
+  <Steps>
+    <Step title="Create the tables">
+      `video_app.py` defines the schemas. These two commands set up the project and create an empty `videos` table and its two [views](/platform/views) with those schemas:
+
+      - **`pxt init`** saves the project settings.
+      - **`pxt schema update`** creates the table and views in a local database.
+
+      ```bash wrap
+      pxt init
+      pxt schema update video_app.py video_search
+      ```
+
+      The first time you use CLIP, this also downloads the model (about 600 MB). You'll then see a message that each one was created:
+
+      ```text Output
+      created   video_search/videos
+      created   video_search/sentences
+      created   video_search/frames
+      ```
+
+      `video_search` is a directory in Pixeltable's local database, not a folder on disk.
+    </Step>
+    <Step title="Check the tables">
+      List what's in `video_search` to confirm that everything is there:
+
+      ```bash
+      pxt ls video_search
+      ```
+
+      ```text Output
+      path                     kind
+      /video_search/frames     view
+      /video_search/sentences  view
+      /video_search/videos     table
+      ```
+
+      Then print the schema of the `videos` table to confirm that it matches the `Videos` class in `video_app.py`:
+
+      ```bash
+      pxt describe video_search/videos
+      ```
+
+      ```text Output (trimmed to fit) wrap
+      table 'video_search/videos'
+
+      Column Name  Type          Computed With
+      ----------------------------------------------------
+      id           UUID          uuid7()
+      video        Video
+      audio        Audio | None  extract_audio(video,
+                                 format='mp3')
+      transcript   Json[...]     transcribe(audio,
+                                 model='base.en')
+      ```
+
+      The [Pixeltable dashboard](/platform/dashboard), a local web UI, shows the same table, and you can leave it open in your browser to view the table's schema and data as you work:
+
+      ```bash
+      pxt dashboard
+      ```
+
+      In the sidebar, open `video_search`, then `videos`:
+
+      <Frame>
+        <img src="/images/examples/index-videos-empty.png" alt="The empty videos table in the dashboard: its four columns, id, video, audio and transcript, and no rows" />
+      </Frame>
+    </Step>
+    <Step title="Download sample videos">
+      The `videos` table is empty. Download two videos that you'll upload through the API, so that you have something to search. One is a one-minute interview (6.2 MB), and the other is a short street scene with no sound (6.1 MB):
+
+      ```bash wrap
+      curl -L -o interview.mp4 https://raw.githubusercontent.com/pixeltable/pixeltable/release/docs/resources/audio-transcription-demo/Lex-Fridman-Podcast-430-Excerpt-0.mp4
+      curl -L -o street.mp4 https://raw.githubusercontent.com/pixeltable/pixeltable/release/docs/resources/bangkok.mp4
+      ```
+    </Step>
+    <Step title="Start the service">
+      So far, you have an empty table and two videos to put in it. Next, you'll serve the two endpoints you defined in `video_app.py`:
+
+      - **`/videos`** adds videos.
+      - **`/search`** searches them.
+
+      `pxt service update` starts a local server for them:
+
+      ```bash wrap
+      pxt service update video_app.py video_search --port 8000
+      ```
+
+      It prints the URL and endpoints. If port 8000 is already in use, you'll see an error instead. Stop the service that's using the port, or pick another port and use it in the requests below too:
+
+      ```text Output wrap
+      + video_app                applied  http://127.0.0.1:8000
+          path '/search' will be served  [additive]
+          route 'POST /videos' will be added  [additive]
+      ```
+    </Step>
+    <Step title="Upload the videos">
+      These requests upload both videos through `/videos`, the way an app would. The first time you use Whisper, this also downloads the model (about 140 MB):
+
+      ```bash wrap
+      curl -F video=@interview.mp4 http://127.0.0.1:8000/videos
+      curl -F video=@street.mp4 http://127.0.0.1:8000/videos
+      ```
+
+      Each request returns when that video is ready to search, with its `id` in the table:
+
+      ```json Response wrap
+      {"id": "01a2a449-..."}
+      ```
+
+      Every upload is [type-checked](/platform/type-system). If a file fails the check, the request returns an error.
+
+      Refresh the dashboard to see both videos. Play a video or its audio to compare it with the transcript. The street video has no sound, so its `audio` and `transcript` are empty:
+
+      <Frame>
+        <img src="/images/examples/index-videos.png" alt="The videos table in the dashboard: two rows, each with an id, a video, its audio and its transcript" />
+      </Frame>
+    </Step>
+    <Step title="Search the videos">
+      Both videos are indexed, so an app can now search them. This request looks for something the street video shows:
+
+      ```bash wrap
+      curl "http://127.0.0.1:8000/search?query=traffic"
+      ```
+
+      The response lists the five closest sentences and the five closest frames. All five frames are from the street video:
+
+      ```json Response wrap
+      {"sentences": [...],
+       "frames": [{"id": "01a2a449-47d8-...", "sim": 0.267}, ...]}
+      ```
+
+      These are the five frames, closest match first:
+
+      <Frame>
+        <img src="/images/examples/index-videos-search.png" alt="Five frames of a busy city street, full of cars and motorbikes" />
+      </Frame>
+
+      Then search for something said in the interview:
+
+      ```bash wrap
+      curl "http://127.0.0.1:8000/search?query=how%20do%20memories%20affect%20happiness"
+      ```
+
+      The closest sentence is from the interview, where one speaker says "our memories could be a source of happiness":
+
+      ```json Response wrap
+      {"sentences": [{"id": "01a2a449-2fe0-...", "sim": 0.899}, ...],
+       "frames": [...]}
+      ```
+
+      In the response:
+
+      - **`id`** is the matching video.
+      - **`sim`** is how close the match is. Higher is closer.
+
+      Sentence scores and frame scores aren't comparable: CLIP scores text higher than images.
+    </Step>
+  </Steps>
+</Accordion>
+
+### Wrap up
+
+You now have a search API running on your machine, with two videos in it. You can:
+
+- Upload your own videos through `/videos`, with the same `curl` command and your file's name.
+- Call `/videos` and `/search` from your own app's backend, as long as it runs on the same machine.
+- Return the text of each matching sentence, not only its video. In `search_text()`, add `Sentences.text` to the `select()` for `sentences`, then run the same `pxt service update` command again.
+- Look up a search result in Python. `pxt.get_table('video_search.videos')` has the video and the transcript for each `id`.
+
+#### Stopping the service
+
+The API keeps running in the background, even after you close the terminal, so leave it on for as long as an app is using it. When you're done, run two commands:
+
+- **`pxt service stop`** stops the API.
+- **`pxt daemon stop`** stops the dashboard.
+
+```bash
+pxt service stop video_search/video_app
+pxt daemon stop
+```
+
+```text Output
+stopped: 1 service(s)
+```
+
+Stopping the service doesn't delete anything. Your table and its videos are still saved on your machine. To start again, run the same `pxt service update` and `pxt dashboard` commands.
+
+## PDF search
+
+This example builds a search API for PDFs. It indexes every sentence in a PDF, along with an image of each page, so a search can also match charts and diagrams.
+
+The API you build and serve with Pixeltable has two endpoints:
+
+- `/documents` stores an uploaded PDF and indexes it, so it's ready to search when the request returns.
+- `/search` takes a text query and returns the closest sentences and pages, so your app can show users which PDFs match, and on which page.
+
+This is the list of pages you'll build from your PDFs, in the [Pixeltable dashboard](/platform/dashboard), a local web UI where you can check your progress as you go. The schema is at the top, and the data is below, with one row per page:
+
+<Frame>
+  <img src="/images/examples/index-pdfs.png" alt="The pages view in the dashboard: each row has an image of a PDF page, its page number and the id of its PDF" />
+</Frame>
+
+### Starter code
+
+In `my-pxt-media-search`, create a file named `pdf_app.py`:
+
+<CodeGroup>
+```bash macOS/Linux
+touch pdf_app.py
+```
+
+```powershell Windows (PowerShell)
+New-Item pdf_app.py
+```
+</CodeGroup>
+
+This is the whole app. Copy it into `pdf_app.py`:
+
+<Accordion title="Expand for the pdf_app.py code" icon="code">
+  ```python pdf_app.py wrap
+  import pixeltable as pxt
+  import pixeltable.functions as pxtf
+  from fastapi import FastAPI
+  from pixeltable.serving import FastAPIRouter
+
+  TableModel = pxt.model_base()
+
+  # Step 1: Split PDFs into sentences and pages
+
+  class Documents(TableModel, name='documents'):
+      # an auto-generated id as primary key
+      id = pxt.Column(value=pxtf.uuid.uuid7(), primary_key=True)
+
+      # input column
+      doc: pxt.Document
+
+  # CLIP embeds text and images in one vector space, so a text query finds pages too
+  clip_embed = pxtf.huggingface.clip.using(model_id='openai/clip-vit-base-patch32')
+
+  class Chunks(
+      TableModel,
+      name='chunks',
+      base=Documents,
+      # document_splitter() adds these columns:
+      #   text: pxt.String
+      #   page: pxt.Int | None
+      # we want to split on sentences because CLIP reads only the first 77 tokens of a text
+      iterator=pxtf.document.document_splitter(Documents.doc, separators='page,sentence', metadata='page'),
+  ):
+      # we're adding an embedding index on the 'text' column
+      __indexes__ = [pxt.EmbeddingIndex(text, embedding=clip_embed)]
+
+  class Pages(
+      TableModel,
+      name='pages',
+      base=Documents,
+      # with elements=['image'], document_splitter() adds these columns:
+      #   image: pxt.Image
+      #   page: pxt.Int | None
+      iterator=pxtf.document.document_splitter(Documents.doc, separators='page', elements=['image'], metadata='page'),
+  ):
+      # we're adding an embedding index on the 'image' column
+      __indexes__ = [pxt.EmbeddingIndex(image, embedding=clip_embed)]
+
+  # Step 2: Serve uploads and search
+
+  api = FastAPIRouter()
+
+  # POST /documents stores the upload and indexes it, then returns its id
+  api.add_insert_route(Documents, path='/documents', uploadfile_inputs=[Documents.doc], outputs=[Documents.id])
+
+  app = FastAPI()
+  app.include_router(api)
+
+  # GET /search?query=... returns the 5 closest sentences and the 5 closest pages
+  @app.get('/search')
+  def search_text(query: str) -> dict[str, list[dict]]:
+      c_sim = Chunks.text.similarity(string=query)
+      # this query returns Chunks.id, which is the 'id' column of the Documents table (the base of Chunks)
+      sentences = Chunks.order_by(c_sim, asc=False).limit(5).select(Chunks.id, Chunks.page, sim=c_sim).collect()
+      p_sim = Pages.image.similarity(string=query)
+      pages = Pages.order_by(p_sim, asc=False).limit(5).select(Pages.id, Pages.page, sim=p_sim).collect()
+      # CLIP scores text against text higher than text against images: a merged list would rank all sentences first
+      return {'sentences': list(sentences), 'pages': list(pages)}
+  ```
+</Accordion>
+
+The functions called through `pxtf` are built-in UDFs (user-defined functions). You can replace them with any [UDF](/platform/udfs-in-pixeltable) that returns the right type, such as:
+
+- **A built-in [integration](/integrations/frameworks)** with an AI provider.
+- **Your own Python function**, decorated with `@pxt.udf`.
+
+[Computed columns](/tutorials/computed-columns) can build on other computed columns. You can create an arbitrarily complex DAG, and Pixeltable will automatically parallelize the execution based on the dependencies implicit in the DAG.
+
+### Run it
+
+Installing Pixeltable also installed its [CLI](/platform/cli), `pxt`. Run the commands below in your terminal, from the `my-pxt-media-search` folder.
+
+<Accordion title="Expand for the steps to run the PDF example" icon="terminal">
+  <Steps>
+    <Step title="Create the tables">
+      `pdf_app.py` defines the schemas. These two commands set up the project and create an empty `documents` table and its two [views](/platform/views) with those schemas:
+
+      - **`pxt init`** saves the project settings.
+      - **`pxt schema update`** creates the table and views in a local database.
+
+      ```bash
+      pxt init
+      pxt schema update pdf_app.py pdf_search
+      ```
+
+      The first time you use CLIP, this also downloads the model (about 600 MB). You'll then see a message that each one was created:
+
+      ```text Output
+      created   pdf_search/documents
+      created   pdf_search/chunks
+      created   pdf_search/pages
+      ```
+
+      `pdf_search` is a directory in Pixeltable's local database, not a folder on disk.
+    </Step>
+    <Step title="Check the tables">
+      List what's in `pdf_search` to confirm that everything is there:
+
+      ```bash
+      pxt ls pdf_search
+      ```
+
+      ```text Output
+      path                   kind
+      /pdf_search/chunks     view
+      /pdf_search/documents  table
+      /pdf_search/pages      view
+      ```
+
+      Then print the schema of the `documents` table to confirm that it matches the `Documents` class in `pdf_app.py`:
+
+      ```bash
+      pxt describe pdf_search/documents
+      ```
+
+      ```text Output (trimmed to fit) wrap
+      table 'pdf_search/documents'
+
+      Column Name  Type      Computed With
+      ------------------------------------
+      id           UUID      uuid7()
+      doc          Document
+      ```
+
+      The dashboard shows the same table, and you can leave it open in your browser to view the table's schema and data as you work:
+
+      ```bash
+      pxt dashboard
+      ```
+
+      In the sidebar, open `pdf_search`, then `documents`:
+
+      <Frame>
+        <img src="/images/examples/index-pdfs-empty.png" alt="The empty documents table in the dashboard: its two columns, id and doc, and no rows" />
+      </Frame>
+    </Step>
+    <Step title="Download sample PDFs">
+      The `documents` table is empty. Download two PDFs that you'll upload through the API, so that you have something to search. One is a stock report about Amazon (207 KB), and the other is a research paper about deep learning (4.5 MB):
+
+      ```bash wrap
+      curl -L -o report.pdf https://raw.githubusercontent.com/pixeltable/pixeltable/release/docs/resources/rag-demo/Jefferson-Amazon.pdf
+      curl -L -o paper.pdf https://raw.githubusercontent.com/pixeltable/pixeltable/release/tests/data/documents/layout-parser-paper.pdf
+      ```
+    </Step>
+    <Step title="Start the service">
+      So far, you have an empty table and two PDFs to put in it. Next, you'll serve the two endpoints you defined in `pdf_app.py`:
+
+      - **`/documents`** adds PDFs.
+      - **`/search`** searches them.
+
+      `pxt service update` starts a local server for them:
+
+      ```bash wrap
+      pxt service update pdf_app.py pdf_search --port 8001
+      ```
+
+      It prints the URL and endpoints. If port 8001 is already in use, you'll see an error instead. Stop the service that's using the port, or pick another port and use it in the requests below too:
+
+      ```text Output wrap
+      + pdf_app                  applied  http://127.0.0.1:8001
+          path '/search' will be served  [additive]
+          route 'POST /documents' will be added  [additive]
+      ```
+    </Step>
+    <Step title="Upload the PDFs">
+      These requests upload both PDFs through `/documents`, the way an app would. Pixeltable then splits each one into sentences and page images, and indexes them:
+
+      ```bash wrap
+      curl -F doc=@report.pdf http://127.0.0.1:8001/documents
+      curl -F doc=@paper.pdf http://127.0.0.1:8001/documents
+      ```
+
+      Each request returns when that PDF is ready to search, with its `id` in the table:
+
+      ```json Response wrap
+      {"id": "01a2a449-..."}
+      ```
+
+      Every upload is [type-checked](/platform/type-system). If a file fails the check, the request returns an error.
+
+      In the dashboard sidebar, open `pages` to see one row for each of the 27 pages in the two PDFs. Click a page to enlarge it:
+
+      <Frame>
+        <img src="/images/examples/index-pdfs.png" alt="The pages view in the dashboard: each row has an image of a PDF page, its page number and the id of its PDF" />
+      </Frame>
+    </Step>
+    <Step title="Search the PDFs">
+      Both PDFs are indexed, so an app can now search them. This request looks for a topic in the stock report:
+
+      ```bash wrap
+      curl "http://127.0.0.1:8001/search?query=quarterly%20earnings"
+      ```
+
+      The response lists the five closest sentences and the five closest pages. All of them are from the report:
+
+      ```json Response wrap
+      {"sentences": [{"id": "01a2a449-f2d2-...", "page": 1, "sim": 0.864}, ...],
+       "pages": [{"id": "01a2a449-f2d2-...", "page": 1, "sim": 0.319}, ...]}
+      ```
+
+      These are the five pages, closest match first:
+
+      <Frame>
+        <img src="/images/examples/index-pdfs-search.png" alt="Five pages of the stock report, with charts and tables about earnings, cash flow and valuation" />
+      </Frame>
+
+      Then search for a topic in the research paper:
+
+      ```bash wrap
+      curl "http://127.0.0.1:8001/search?query=training%20a%20deep%20learning%20model"
+      ```
+
+      Now every match is from the paper:
+
+      ```json Response wrap
+      {"sentences": [{"id": "01a2a449-f9b9-...", "page": 0, "sim": 0.911}, ...],
+       "pages": [{"id": "01a2a449-f9b9-...", "page": 3, "sim": 0.273}, ...]}
+      ```
+
+      In the response:
+
+      - **`id`** is the matching PDF.
+      - **`page`** is the matching page, counting from 0.
+      - **`sim`** is how close the match is. Higher is closer.
+
+      Sentence scores and page scores aren't comparable: CLIP scores text higher than images.
+
+      When you try your own files, upload only PDFs. Other document formats fail, because Pixeltable renders page images only for PDFs.
+    </Step>
+  </Steps>
+</Accordion>
+
+### Wrap up
+
+You now have a search API running on your machine, with two PDFs in it. You can:
+
+- Upload your own PDFs through `/documents`, with the same `curl` command and your file's name. Other document formats fail.
+- Call `/documents` and `/search` from your own app's backend, as long as it runs on the same machine.
+- Return the text of each matching sentence, not only its page number. In `search_text()`, add `Chunks.text` to the `select()` for `sentences`, then run the same `pxt service update` command again.
+- Look up a search result in Python. `pxt.get_table('pdf_search.documents')` has the PDF for each `id`, and `pxt.get_table('pdf_search.pages')` has its page images.
+
+#### Stopping the service
+
+The API keeps running in the background, even after you close the terminal, so leave it on for as long as an app is using it. When you're done, run two commands:
+
+- **`pxt service stop`** stops the API.
+- **`pxt daemon stop`** stops the dashboard.
+
+```bash
+pxt service stop pdf_search/pdf_app
+pxt daemon stop
+```
+
+```text Output
+stopped: 1 service(s)
+```
+
+Stopping the service doesn't delete anything. Your table and its PDFs are still saved on your machine. To start again, run the same `pxt service update` and `pxt dashboard` commands.
+
+## Image search
+
+This example builds a search API for images. It captions each image with [BLIP](https://huggingface.co/Salesforce/blip-image-captioning-base), then indexes the whole image and overlapping 512x512 tiles of it, so a search can also match small objects in a large photo.
+
+The API you build and serve with Pixeltable has two endpoints:
+
+- `/images` stores an uploaded image and indexes it, so it's ready to search when the request returns.
+- `/search` takes a text query and returns the closest images and tiles, so your app can show users which images match, and which part of each one.
+
+This is the database table you'll build, in the [Pixeltable dashboard](/platform/dashboard), a local web UI where you can check your progress as you go. The schema is at the top, with the code that computes `caption`, and the data is below:
+
+<Frame>
+  <img src="/images/examples/index-images.png" alt="The images table in the dashboard: two rows, each with an id, an image and its caption" />
+</Frame>
+
+### Starter code
+
+In `my-pxt-media-search`, create a file named `image_app.py`:
+
+<CodeGroup>
+```bash macOS/Linux
+touch image_app.py
+```
+
+```powershell Windows (PowerShell)
+New-Item image_app.py
+```
+</CodeGroup>
+
+This is the whole app. Copy it into `image_app.py`:
+
+<Accordion title="Expand for the image_app.py code" icon="code">
+  ```python image_app.py wrap
+  import pixeltable as pxt
+  import pixeltable.functions as pxtf
+  from fastapi import FastAPI
+  from pixeltable.serving import FastAPIRouter
+
+  # Step 1: Caption and index images
+
+  # CLIP embeds text and images in one vector space, so a text query finds images
+  clip_embed = pxtf.huggingface.clip.using(model_id='openai/clip-vit-base-patch32')
+
+  TableModel = pxt.model_base()
+
+  class Images(TableModel, name='images'):
+      # an auto-generated id as primary key
+      id = pxt.Column(value=pxtf.uuid.uuid7(), primary_key=True)
+
+      # input column
+      image: pxt.Image
+
+      # output column
+      caption = pxtf.huggingface.image_captioning(image, model_id='Salesforce/blip-image-captioning-base')
+
+      # we're adding an embedding index on the 'image' column
+      __indexes__ = [pxt.EmbeddingIndex(image, embedding=clip_embed)]
+
+  # Step 2: Index tiles
+
+  class Tiles(
+      TableModel,
+      name='tiles',
+      base=Images,
+      # tile_iterator() adds these columns:
+      #   tile: pxt.Image
+      #   tile_coord: pxt.Json
+      #   tile_box: pxt.Json
+      iterator=pxtf.image.tile_iterator(Images.image, tile_size=(512, 512), overlap=(64, 64)),
+  ):
+      # we're adding an embedding index on the 'tile' column
+      __indexes__ = [pxt.EmbeddingIndex(tile, embedding=clip_embed)]
+
+  # Step 3: Serve uploads and search
+
+  api = FastAPIRouter()
+
+  # POST /images stores the upload and indexes it, then returns its id
+  api.add_insert_route(Images, path='/images', uploadfile_inputs=[Images.image], outputs=[Images.id])
+
+  app = FastAPI()
+  app.include_router(api)
+
+  # GET /search?query=... merges the 5 closest images and the 5 closest tiles, most similar first
+  @app.get('/search')
+  def search_text(query: str) -> list[dict]:
+      i_sim = Images.image.similarity(string=query)
+      images = Images.order_by(i_sim, asc=False).limit(5).select(Images.id, Images.caption, sim=i_sim).collect()
+      t_sim = Tiles.tile.similarity(string=query)
+      # Tiles.caption is the 'caption' column of the 'Images' base table
+      tiles = (
+          Tiles.order_by(t_sim, asc=False).limit(5).select(Tiles.id, Tiles.caption, Tiles.tile_box, sim=t_sim).collect()
+      )
+      # both lists score text against images, so their similarities are comparable
+      return sorted(list(images) + list(tiles), key=lambda row: row['sim'], reverse=True)
+  ```
+</Accordion>
+
+The functions called through `pxtf` are built-in UDFs (user-defined functions). You can replace them with any [UDF](/platform/udfs-in-pixeltable) that returns the right type, such as:
+
+- **A built-in [integration](/integrations/frameworks)** with an AI provider.
+- **Your own Python function**, decorated with `@pxt.udf`.
+
+[Computed columns](/tutorials/computed-columns) can build on other computed columns. You can create an arbitrarily complex DAG, and Pixeltable will automatically parallelize the execution based on the dependencies implicit in the DAG.
+
+### Run it
+
+Installing Pixeltable also installed its [CLI](/platform/cli), `pxt`. Run the commands below in your terminal, from the `my-pxt-media-search` folder.
+
+<Accordion title="Expand for the steps to run the image example" icon="terminal">
+  <Steps>
+    <Step title="Create the tables">
+      `image_app.py` defines the schemas. These two commands set up the project and create an empty `images` table and its `tiles` [view](/platform/views) with those schemas:
+
+      - **`pxt init`** saves the project settings.
+      - **`pxt schema update`** creates the table and view in a local database.
+
+      ```bash wrap
+      pxt init
+      pxt schema update image_app.py image_search
+      ```
+
+      The first time you use CLIP, this also downloads the model (about 600 MB). You'll then see a message that each one was created:
+
+      ```text Output
+      created   image_search/images
+      created   image_search/tiles
+      ```
+
+      `image_search` is a directory in Pixeltable's local database, not a folder on disk.
+    </Step>
+    <Step title="Check the tables">
+      List what's in `image_search` to confirm that everything is there:
+
+      ```bash
+      pxt ls image_search
+      ```
+
+      ```text Output
+      path                  kind
+      /image_search/images  table
+      /image_search/tiles   view
+      ```
+
+      Then print the schema of the `images` table to confirm that it matches the `Images` class in `image_app.py`:
+
+      ```bash
+      pxt describe image_search/images
+      ```
+
+      ```text Output (trimmed to fit) wrap
+      table 'image_search/images'
+
+      Column Name  Type    Computed With
+      ----------------------------------------------------
+      id           UUID    uuid7()
+      image        Image
+      caption      String  image_captioning(image,
+                           model_id='...')
+
+      Index Name  Column  Metric  Embedding
+      ----------------------------------------------------
+      idx0        image   cosine  clip(image,
+                                  model_id='...')
+      ```
+
+      The dashboard shows the same table, and you can leave it open in your browser to view the table's schema and data as you work:
+
+      ```bash
+      pxt dashboard
+      ```
+
+      In the sidebar, open `image_search`, then `images`:
+
+      <Frame>
+        <img src="/images/examples/index-images-empty.png" alt="The empty images table in the dashboard: its three columns, id, image and caption, and no rows" />
+      </Frame>
+    </Step>
+    <Step title="Download sample photos">
+      The `images` table is empty. Download two photos that you'll upload through the API, so that you have something to search. One is an airfield (7.7 MB), and the other is a solar farm (1.7 MB):
+
+      ```bash wrap
+      curl -L -o airfield.jpg https://raw.githubusercontent.com/pixeltable/pixeltable/release/docs/resources/images/amarg-boneyard.jpg
+      curl -L -o solar.jpg https://raw.githubusercontent.com/pixeltable/pixeltable/release/docs/resources/images/solar-farm.jpg
+      ```
+
+      In `airfield.jpg`, each plane is a small part of the photo:
+
+      <Frame>
+        <img src="https://raw.githubusercontent.com/pixeltable/pixeltable/release/docs/resources/images/amarg-boneyard.jpg" alt="Aerial photo of an airfield with rows of parked planes" />
+      </Frame>
+    </Step>
+    <Step title="Start the service">
+      So far, you have an empty table and two photos to put in it. Next, you'll serve the two endpoints you defined in `image_app.py`:
+
+      - **`/images`** adds photos.
+      - **`/search`** searches them.
+
+      `pxt service update` starts a local server for them:
+
+      ```bash wrap
+      pxt service update image_app.py image_search --port 8002
+      ```
+
+      It prints the URL and endpoints. If port 8002 is already in use, you'll see an error instead. Stop the service that's using the port, or pick another port and use it in the requests below too:
+
+      ```text Output wrap
+      + image_app                applied  http://127.0.0.1:8002
+          path '/search' will be served  [additive]
+          route 'POST /images' will be added  [additive]
+      ```
+    </Step>
+    <Step title="Upload the photos">
+      These requests upload both photos through `/images`, the way an app would. The first time you use BLIP, this also downloads the model (about 1 GB):
+
+      ```bash wrap
+      curl -F image=@airfield.jpg http://127.0.0.1:8002/images
+      curl -F image=@solar.jpg http://127.0.0.1:8002/images
+      ```
+
+      Each request returns when that photo is ready to search, with its `id` in the table:
+
+      ```json Response wrap
+      {"id": "01a2a44a-..."}
+      ```
+
+      Every upload is [type-checked](/platform/type-system). If a file fails the check, the request returns an error.
+
+      Refresh the dashboard to see both photos, with the captions that BLIP wrote. Click a photo to enlarge it:
+
+      <Frame>
+        <img src="/images/examples/index-images.png" alt="The images table in the dashboard: two rows, each with an id, an image and its caption" />
+      </Frame>
+    </Step>
+    <Step title="Search the photos">
+      Both photos are indexed, so an app can now search them. This request looks for something in the airfield photo:
+
+      ```bash wrap
+      curl "http://127.0.0.1:8002/search?query=parked%20airplanes"
+      ```
+
+      The response combines the five closest tiles with the closest whole images. The first five matches are tiles of the airfield photo, and the whole photo comes after them, because each plane is so small in it:
+
+      ```json Response wrap
+      [{"id": "01a2a44a-8d95-...", "caption": "a large airport with many planes parked in it", "tile_box": [896, 896, 1408, 1408], "sim": 0.331},
+       ...,
+       {"id": "01a2a44a-8d95-...", "caption": "a large airport with many planes parked in it", "sim": 0.298},
+       ...]
+      ```
+
+      These are the five tiles, closest match first:
+
+      <Frame>
+        <img src="/images/examples/index-images-search.png" alt="Five tiles cut from the airfield photo, each showing rows of parked airplanes" />
+      </Frame>
+
+      In the response:
+
+      - **`id`** is the matching image.
+      - **`tile_box`** is the tile's position in the image, in pixels: left, top, right, bottom.
+      - **`sim`** is how close the match is. Higher is closer.
+    </Step>
+  </Steps>
+</Accordion>
+
+### Wrap up
+
+You now have a search API running on your machine, with two photos in it. You can:
+
+- Upload your own photos through `/images`, with the same `curl` command and your file's name.
+- Call `/images` and `/search` from your own app's backend, as long as it runs on the same machine.
+- Return more matches. In `search_text()`, raise the two `limit(5)` values, then run the same `pxt service update` command again.
+- Look up a search result in Python. `pxt.get_table('image_search.images')` has the image and its caption for each `id`.
+
+#### Stopping the service
+
+The API keeps running in the background, even after you close the terminal, so leave it on for as long as an app is using it. When you're done, run two commands:
+
+- **`pxt service stop`** stops the API.
+- **`pxt daemon stop`** stops the dashboard.
+
+```bash
+pxt service stop image_search/image_app
+pxt daemon stop
+```
+
+```text Output
+stopped: 1 service(s)
+```
+
+Stopping the service doesn't delete anything. Your table and its photos are still saved on your machine. To start again, run the same `pxt service update` and `pxt dashboard` commands.
+
+## Next up
+
+<CardGroup cols={2}>
+  <Card title="Answer questions from your files" icon="comments" href="/howto/cookbooks/agents/pattern-rag-pipeline">
+    Pass the search results to an LLM, so your app returns an answer and not only a list of matches.
+  </Card>
+  <Card title="Search with an image or a sound" icon="waveform-lines" href="/howto/providers/working-with-twelvelabs">
+    Use a Twelve Labs embedding model to query your videos with a picture, an audio clip or another video.
+  </Card>
+  <Card title="Call the API from a web app" icon="code" href="/howto/deployment/serving#call-from-a-typescript-app-server">
+    Connect a TypeScript app to your endpoints with a typed client.
+  </Card>
+  <Card title="Put the API online" icon="cloud" href="/quickstarts/hosted-table">
+    Move from your machine to Pixeltable Cloud, where your API gets a public URL.
+  </Card>
+</CardGroup>

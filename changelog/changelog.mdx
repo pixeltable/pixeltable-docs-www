@@ -21,6 +21,852 @@ For the latest release information, visit our [GitHub Releases page](https://git
 
 ---
 
+### v0.7.27
+
+**Released:** December 04, 2026  
+**Author:** [@aaron-siegel](https://github.com/aaron-siegel)  
+**View on GitHub:** [v0.7.27](https://github.com/pixeltable/pixeltable/releases/tag/v0.7.27)
+
+#### What's Changed
+* [PXT-1244] Run CPU-bound UDFs in parallel on a thread pool by [@christopherpestano](https://github.com/christopherpestano) in [#1487](https://github.com/pixeltable/pixeltable/pull/1487)
+* Run the large_model xdist group only on the large runner by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#2038](https://github.com/pixeltable/pixeltable/pull/2038)
+* [PXT-1604] Show what runs now in pxt usage text output by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#2051](https://github.com/pixeltable/pixeltable/pull/2051)
+* Replace the retired Fireworks model gpt-oss-120b with deepseek-v4p1-flash by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#2059](https://github.com/pixeltable/pixeltable/pull/2059)
+* Stop a failed EXPLAIN from aborting the statement's transaction by [@mkornacker](https://github.com/mkornacker) in [#2060](https://github.com/pixeltable/pixeltable/pull/2060)
+* [PXT-1481] Parse Bool, Date and Timestamp primary keys in pxt get by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#2046](https://github.com/pixeltable/pixeltable/pull/2046)
+* [PXT-1688] Redact config var values in /api/config and the health env snapshot by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#2045](https://github.com/pixeltable/pixeltable/pull/2045)
+* fix: redact bucket credentials in diagnostics by [@agustin18](https://github.com/agustin18) in [#1926](https://github.com/pixeltable/pixeltable/pull/1926)
+* Evict the cached pinned TableVersion on revert() by [@kushaldave002](https://github.com/kushaldave002) in [#1960](https://github.com/pixeltable/pixeltable/pull/1960)
+* fix: truncate fractional seconds in Timestamp.second SQL translation by [@pcbeingused33](https://github.com/pcbeingused33) in [#2056](https://github.com/pixeltable/pixeltable/pull/2056)
+* Helpful error messages by [@mkornacker](https://github.com/mkornacker) in [#2073](https://github.com/pixeltable/pixeltable/pull/2073)
+* fix: preserve the input in rpartition when the separator is absent by [@pcbeingused33](https://github.com/pcbeingused33) in [#2057](https://github.com/pixeltable/pixeltable/pull/2057)
+* Validate num_frames in frame_iterator() by [@sohailshk](https://github.com/sohailshk) in [#2078](https://github.com/pixeltable/pixeltable/pull/2078)
+* automatically label external prs by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#2091](https://github.com/pixeltable/pixeltable/pull/2091)
+* Relax the image-content assertion in TestOpenai.test_gpt_vision by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#2075](https://github.com/pixeltable/pixeltable/pull/2075)
+* Advisory check that performs risk assessment of a PR by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1980](https://github.com/pixeltable/pixeltable/pull/1980)
+* [PXT-1821] Reject null images consistently in the FiftyOne, COCO and PyTorch exporters by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#2024](https://github.com/pixeltable/pixeltable/pull/2024)
+* remove the cascade parameter from update, recompute, alter computed column ops by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#2090](https://github.com/pixeltable/pixeltable/pull/2090)
+* Multi-threaded coordinator improvements by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#2088](https://github.com/pixeltable/pixeltable/pull/2088)
+* [PXT-1594] Hide pxt localproxy from pxt -h; leave unrelated databases alone in delete by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#2048](https://github.com/pixeltable/pixeltable/pull/2048)
+* [PXT-1465] Let pxt service update start services without confirmation by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#2047](https://github.com/pixeltable/pixeltable/pull/2047)
+* Keep the element dtype of tensor columns in import_parquet() by [@sohailshk](https://github.com/sohailshk) in [#2092](https://github.com/pixeltable/pixeltable/pull/2092)
+* fix: keep null tool arguments as None instead of converting them by [@pcbeingused33](https://github.com/pcbeingused33) in [#2064](https://github.com/pixeltable/pixeltable/pull/2064)
+* fix: follow tools/list pagination in the MCP client by [@pcbeingused33](https://github.com/pcbeingused33) in [#2067](https://github.com/pixeltable/pixeltable/pull/2067)
+* Keep document_splitter token chunks from starting inside a multi-byte character by [@shlokbam](https://github.com/shlokbam) in [#2071](https://github.com/pixeltable/pixeltable/pull/2071)
+* [PXT-1575] Raise a clear error for local-only exports of hosted tables by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#2050](https://github.com/pixeltable/pixeltable/pull/2050)
+* Use only the matching MarkItDown converter for Office documents by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#2093](https://github.com/pixeltable/pixeltable/pull/2093)
+* fix(gemini): count thinking tokens in the output token metric by [@pcbeingused33](https://github.com/pcbeingused33) in [#2065](https://github.com/pixeltable/pixeltable/pull/2065)
+* Reach a hosted database through the Cloud gateway instead of the TCP tunnel by [@christopherpestano](https://github.com/christopherpestano) in [#1904](https://github.com/pixeltable/pixeltable/pull/1904)
+
+#### New Contributors
+* [@agustin18](https://github.com/agustin18) made their first contribution in [#1926](https://github.com/pixeltable/pixeltable/pull/1926)
+* [@kushaldave002](https://github.com/kushaldave002) made their first contribution in [#1960](https://github.com/pixeltable/pixeltable/pull/1960)
+* [@shlokbam](https://github.com/shlokbam) made their first contribution in [#2071](https://github.com/pixeltable/pixeltable/pull/2071)
+
+**Full Changelog**: https://github.com/pixeltable/pixeltable/compare/v0.7.26...v0.7.27
+
+---
+
+### v0.7.26
+
+**Released:** November 24, 2026  
+**Author:** [@aaron-siegel](https://github.com/aaron-siegel)  
+**View on GitHub:** [v0.7.26](https://github.com/pixeltable/pixeltable/releases/tag/v0.7.26)
+
+#### What's Changed
+* [PXT-1796] Exclude uploadfile columns from route.inputs in service list by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1982](https://github.com/pixeltable/pixeltable/pull/1982)
+* [PXT-1819] Create RateLimitInfo for resources that appear in later responses by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1984](https://github.com/pixeltable/pixeltable/pull/1984)
+* [PXT-1814] Raise RequestError when similarity() is called without modality argument by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1985](https://github.com/pixeltable/pixeltable/pull/1985)
+* [PXT-1810] Add Date to min/max type_substitutions by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1981](https://github.com/pixeltable/pixeltable/pull/1981)
+* PXT-1809: Allow now() and other row-independent expressions in aggregate queries by [@mkornacker](https://github.com/mkornacker) in [#1966](https://github.com/pixeltable/pixeltable/pull/1966)
+* Lift Python-version markers from dev dependencies; run pip-install-tests on 3.14 by [@aaron-siegel](https://github.com/aaron-siegel) in [#1978](https://github.com/pixeltable/pixeltable/pull/1978)
+* Point test_a_proxy_that_cannot_be_reached_is_named at port 1, not a released port by [@aaron-siegel](https://github.com/aaron-siegel) in [#1999](https://github.com/pixeltable/pixeltable/pull/1999)
+* Read a refused request's body before the daemon answers by [@aaron-siegel](https://github.com/aaron-siegel) in [#2000](https://github.com/pixeltable/pixeltable/pull/2000)
+* PXT-1808: Fix group_by() splitting groups when aggregation runs in Python; raise on order_by() without a SQL translation by [@mkornacker](https://github.com/mkornacker) in [#1964](https://github.com/pixeltable/pixeltable/pull/1964)
+* [PXT-1813] Convert str literals compared with a UUID column by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1995](https://github.com/pixeltable/pixeltable/pull/1995)
+* [PXT-1709] Accept a bound model in join() by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#2012](https://github.com/pixeltable/pixeltable/pull/2012)
+* Run CI on macOS 26 and Ubuntu 26.04 runners by [@aaron-siegel](https://github.com/aaron-siegel) in [#2001](https://github.com/pixeltable/pixeltable/pull/2001)
+* Pin pytest\<9.2 so --dist loadgroup honors xdist_group again by [@claude](https://github.com/claude)[bot] in [#2015](https://github.com/pixeltable/pixeltable/pull/2015)
+* [PXT-1773] Preserve sample_clause when select() follows sample() by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1986](https://github.com/pixeltable/pixeltable/pull/1986)
+* [PXT-1787] Reject unsupported tool parameter types in pxt.tool()/pxt.tools() by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1994](https://github.com/pixeltable/pixeltable/pull/1994)
+* [PXT-1455] Fix off-by-one in String.slice(stop=n) on the SQL path by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#2002](https://github.com/pixeltable/pixeltable/pull/2002)
+* [PXT-1381] Let import_parquet() read a directory without a .parquet suffix by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#2003](https://github.com/pixeltable/pixeltable/pull/2003)
+* [PXT-1774] Respect asc= when ordering by an l2 similarity by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#2006](https://github.com/pixeltable/pixeltable/pull/2006)
+* [PXT-1578] Accept a str path in export_parquet(); import a nullable SQL primary key as non-nullable by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#2004](https://github.com/pixeltable/pixeltable/pull/2004)
+* [PXT-1780] Raise a RequestError for a computed column that calls a [@pxt](https://github.com/pxt).query over a model by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#2010](https://github.com/pixeltable/pixeltable/pull/2010)
+* [PXT-1744] Validate required columns for rows inserted by batch_update(if_not_exists='insert') by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#2011](https://github.com/pixeltable/pixeltable/pull/2011)
+* [PXT-1820] Fix error messages that point to the wrong fix by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1996](https://github.com/pixeltable/pixeltable/pull/1996)
+* [PXT-1806] Fix spurious SCHEMA_CHANGE_IN_PROGRESS on an operational table when autovacuum holds the table by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#2007](https://github.com/pixeltable/pixeltable/pull/2007)
+* [PXT-1793] Validate columns in pxt recompute --dry-run by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1993](https://github.com/pixeltable/pixeltable/pull/1993)
+* [PXT-1789] Accept a model in retrieval_udf(), bound or not by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#2009](https://github.com/pixeltable/pixeltable/pull/2009)
+* [PXT-1680] Reject moving a directory into itself or its subtree in the catalog by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#2008](https://github.com/pixeltable/pixeltable/pull/2008)
+* [PXT-1783] Fix AssertionError for SQL-computed Json methods on a stored Json column by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1997](https://github.com/pixeltable/pixeltable/pull/1997)
+* Take str | os.PathLike in the io export functions; accept a str path in export_lancedb() by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#2017](https://github.com/pixeltable/pixeltable/pull/2017)
+* [PXT-1731] Raise proper error when mistune package is missing on Markdown document failure by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#2005](https://github.com/pixeltable/pixeltable/pull/2005)
+* [PXT-1036] Reject reserved names in iterator outputs by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#2013](https://github.com/pixeltable/pixeltable/pull/2013)
+* PXT-1812: Support timedelta arithmetic on Timestamp and Date expressions by [@mkornacker](https://github.com/mkornacker) in [#1961](https://github.com/pixeltable/pixeltable/pull/1961)
+* Modal integration: UDF servers deployed by cloud control plane by [@mkornacker](https://github.com/mkornacker) in [#1970](https://github.com/pixeltable/pixeltable/pull/1970)
+* [PXT-1257] Accept a Path source in create_table(), insert() and the io import functions by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#2021](https://github.com/pixeltable/pixeltable/pull/2021)
+* Replace the retired fal-ai/fast-sdxl model in the fal test, docstring and notebook by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#2035](https://github.com/pixeltable/pixeltable/pull/2035)
+* [PXT-1797] Use the Gemini Developer API when a Gemini API key is configured by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#2027](https://github.com/pixeltable/pixeltable/pull/2027)
+* [PXT-1428] Truncate exception text and input values in row error messages by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#2030](https://github.com/pixeltable/pixeltable/pull/2030)
+* [PXT-1555] Clamp top_k to the label count in Hugging Face classification UDFs by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#2025](https://github.com/pixeltable/pixeltable/pull/2025)
+* Link the pip-install-tests and stress-tests badges to main's runs by [@aaron-siegel](https://github.com/aaron-siegel) in [#2019](https://github.com/pixeltable/pixeltable/pull/2019)
+* [PXT-1239] Make document_splitter honor image_dpi for PDF page images by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#2028](https://github.com/pixeltable/pixeltable/pull/2028)
+* Keep component view local values when the base changes view membership by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1938](https://github.com/pixeltable/pixeltable/pull/1938)
+* fix(io): reject lossy float-to-int coercion in import_pandas by [@pcbeingused333](https://github.com/pcbeingused333) in [#1922](https://github.com/pixeltable/pixeltable/pull/1922)
+* Fail the run when --dist loadgroup splits an xdist group across workers by [@aaron-siegel](https://github.com/aaron-siegel) in [#2016](https://github.com/pixeltable/pixeltable/pull/2016)
+* Add OpenLLM integration by [@apewithllm](https://github.com/apewithllm) in [#1837](https://github.com/pixeltable/pixeltable/pull/1837)
+* [PXT-1832] Add if_exists to export_parquet() by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#2029](https://github.com/pixeltable/pixeltable/pull/2029)
+* [PXT-1798] Store WAV replies from gemini.generate_speech() as is by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#2026](https://github.com/pixeltable/pixeltable/pull/2026)
+* [PXT-1399] Document PDF separator support in document_splitter by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#2031](https://github.com/pixeltable/pixeltable/pull/2031)
+* [PXT-1737] Validate video_splitter segment_times and mode by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#2032](https://github.com/pixeltable/pixeltable/pull/2032)
+* Fix merge queue flakiness: restore Config after the db submission tests by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#2039](https://github.com/pixeltable/pixeltable/pull/2039)
+* Add trigonometric functions, degrees/radians and sign() to functions.math by [@officialasishkumar](https://github.com/officialasishkumar) in [#2023](https://github.com/pixeltable/pixeltable/pull/2023)
+* Cut the peak memory of the heaviest scheduled-run tests by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#2037](https://github.com/pixeltable/pixeltable/pull/2037)
+* Fix import_pandas() mangling missing values in object and nullable columns by [@sohailshk](https://github.com/sohailshk) in [#1963](https://github.com/pixeltable/pixeltable/pull/1963)
+* Ship agent guides with each release; add pxt guide and pxt lint by [@mkornacker](https://github.com/mkornacker) in [#2041](https://github.com/pixeltable/pixeltable/pull/2041)
+
+#### New Contributors
+* [@claude](https://github.com/claude)[bot] made their first contribution in [#2015](https://github.com/pixeltable/pixeltable/pull/2015)
+* [@apewithllm](https://github.com/apewithllm) made their first contribution in [#1837](https://github.com/pixeltable/pixeltable/pull/1837)
+* [@officialasishkumar](https://github.com/officialasishkumar) made their first contribution in [#2023](https://github.com/pixeltable/pixeltable/pull/2023)
+
+**Full Changelog**: https://github.com/pixeltable/pixeltable/compare/v0.7.25...v0.7.26
+
+---
+
+### v0.7.25
+
+**Released:** November 18, 2026  
+**Author:** [@aaron-siegel](https://github.com/aaron-siegel)  
+**View on GitHub:** [v0.7.25](https://github.com/pixeltable/pixeltable/releases/tag/v0.7.25)
+
+#### What's Changed
+* docs: make the README hero the homepage's slider, readable in any theme by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1920](https://github.com/pixeltable/pixeltable/pull/1920)
+* Fix Iceberg replace cleanup after catalog swap failure by [@Master-Norna](https://github.com/Master-Norna) in [#1889](https://github.com/pixeltable/pixeltable/pull/1889)
+* docs: replace retired Claude 3.x model IDs in docstrings, sample apps and tooling by [@pcbeingused333](https://github.com/pcbeingused333) in [#1924](https://github.com/pixeltable/pixeltable/pull/1924)
+* Investigate scheduled CI failures with the existing Claude review Action by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1928](https://github.com/pixeltable/pixeltable/pull/1928)
+* Fix import block spacing in CI planner tests by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1936](https://github.com/pixeltable/pixeltable/pull/1936)
+* [1.0] Remove deprecated Required type marker by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1918](https://github.com/pixeltable/pixeltable/pull/1918)
+* Set GOOGLE_GENAI_API_VERSION=beta in the Gemini notebooks (google-genai 3.0 defaults to v1) by [@aaron-siegel](https://github.com/aaron-siegel) in [#1927](https://github.com/pixeltable/pixeltable/pull/1927)
+* Modal integration for local tables by [@mkornacker](https://github.com/mkornacker) in [#1910](https://github.com/pixeltable/pixeltable/pull/1910)
+* [PXT-1767] Fix the notebooks++ and T4 failures in the weekly test run by [@aaron-siegel](https://github.com/aaron-siegel) in [#1934](https://github.com/pixeltable/pixeltable/pull/1934)
+* Correctly report an upsert's base table inserts by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1937](https://github.com/pixeltable/pixeltable/pull/1937)
+* docs: link SigNoz's Pixeltable observability page by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1921](https://github.com/pixeltable/pixeltable/pull/1921)
+* PXT-1768: Poll VLM Run generations as agent executions with the vlmrun SDK by [@aaron-siegel](https://github.com/aaron-siegel) in [#1935](https://github.com/pixeltable/pixeltable/pull/1935)
+* Dump every pytest process's stacks before the CI test step times out by [@aaron-siegel](https://github.com/aaron-siegel) in [#1941](https://github.com/pixeltable/pixeltable/pull/1941)
+* [1.0] Remove deprecated iterator wrappers and ComponentIterator by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1919](https://github.com/pixeltable/pixeltable/pull/1919)
+* [1.0] Rename abbreviated row count fields by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1916](https://github.com/pixeltable/pixeltable/pull/1916)
+* [1.0] Make public API exports explicit by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1917](https://github.com/pixeltable/pixeltable/pull/1917)
+* Functional enhancements for coding agents by [@mkornacker](https://github.com/mkornacker) in [#1855](https://github.com/pixeltable/pixeltable/pull/1855)
+* Fail fast in the merge queue so validate reports the first failure by [@aaron-siegel](https://github.com/aaron-siegel) in [#1949](https://github.com/pixeltable/pixeltable/pull/1949)
+* Don't fail CI jobs when a log upload fails by [@aaron-siegel](https://github.com/aaron-siegel) in [#1948](https://github.com/pixeltable/pixeltable/pull/1948)
+* Raise faulthandler_timeout to 30 minutes to stop macOS worker hangs by [@aaron-siegel](https://github.com/aaron-siegel) in [#1952](https://github.com/pixeltable/pixeltable/pull/1952)
+* Keep a file cache re-download warning from failing every later operation by [@aaron-siegel](https://github.com/aaron-siegel) in [#1943](https://github.com/pixeltable/pixeltable/pull/1943)
+* Assert `pxt ls /`'s exit code in the pxt_daemon fixture instead of a 0.3 s health probe by [@aaron-siegel](https://github.com/aaron-siegel) in [#1946](https://github.com/pixeltable/pixeltable/pull/1946)
+* [PXT-1739] Fix the add_column(if_exists=...) race that failed random-ops by [@aaron-siegel](https://github.com/aaron-siegel) in [#1945](https://github.com/pixeltable/pixeltable/pull/1945)
+* Write the default config atomically and require init_env for tests that reach Env by [@aaron-siegel](https://github.com/aaron-siegel) in [#1955](https://github.com/pixeltable/pixeltable/pull/1955)
+* Dump the Postgres server's state before the CI test step times out by [@aaron-siegel](https://github.com/aaron-siegel) in [#1954](https://github.com/pixeltable/pixeltable/pull/1954)
+* Fix diffusers pipeline placement on CUDA in text_to_image and image_to_image by [@aaron-siegel](https://github.com/aaron-siegel) in [#1953](https://github.com/pixeltable/pixeltable/pull/1953)
+* Let the CI-fix job run when a bot pushed last, and fail loudly by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1947](https://github.com/pixeltable/pixeltable/pull/1947)
+* Make int % in SQL follow Python's sign convention by [@sohailshk](https://github.com/sohailshk) in [#1950](https://github.com/pixeltable/pixeltable/pull/1950)
+* Add built-in web search and fetching through Parallel MCP by [@georgeatparallel](https://github.com/georgeatparallel) in [#1793](https://github.com/pixeltable/pixeltable/pull/1793)
+* Replace the remote_api/expensive/very_expensive test tiers by [@aaron-siegel](https://github.com/aaron-siegel) in [#1900](https://github.com/pixeltable/pixeltable/pull/1900)
+* [PXT-1811] Make to_int() truncate consistently and reject astype(pxt.Int) on a Float by [@mkornacker](https://github.com/mkornacker) in [#1959](https://github.com/pixeltable/pixeltable/pull/1959)
+* [PXT-1765] Fix create_all() for a view on an iterator view with a compound iterator argument by [@mkornacker](https://github.com/mkornacker) in [#1958](https://github.com/pixeltable/pixeltable/pull/1958)
+* Rename the nightly workflow to pip-install-tests by [@aaron-siegel](https://github.com/aaron-siegel) in [#1969](https://github.com/pixeltable/pixeltable/pull/1969)
+* Show which process holds each Postgres backend's socket when CI hangs by [@aaron-siegel](https://github.com/aaron-siegel) in [#1968](https://github.com/pixeltable/pixeltable/pull/1968)
+* Run every ffmpeg invocation with -nostdin and stdin=DEVNULL by [@aaron-siegel](https://github.com/aaron-siegel) in [#1972](https://github.com/pixeltable/pixeltable/pull/1972)
+* [PXT-1457] Fix AssertionError on comparisons with computed columns by [@mkornacker](https://github.com/mkornacker) in [#1962](https://github.com/pixeltable/pixeltable/pull/1962)
+* Raise the proxy daemon's keep-alive to 60 s so a stall can't reset the next request by [@aaron-siegel](https://github.com/aaron-siegel) in [#1974](https://github.com/pixeltable/pixeltable/pull/1974)
+* Dump a hung test's child processes at faulthandler_timeout by [@aaron-siegel](https://github.com/aaron-siegel) in [#1975](https://github.com/pixeltable/pixeltable/pull/1975)
+* PXT-1733: Fix joins with where()/order_by() on columns that are not in select() by [@mkornacker](https://github.com/mkornacker) in [#1965](https://github.com/pixeltable/pixeltable/pull/1965)
+* Select notebook tests with the pytest test-tier markers by [@aaron-siegel](https://github.com/aaron-siegel) in [#1976](https://github.com/pixeltable/pixeltable/pull/1976)
+* Expand integer modulo regression coverage by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1971](https://github.com/pixeltable/pixeltable/pull/1971)
+* Stream conduit rows into a single insert plan by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1956](https://github.com/pixeltable/pixeltable/pull/1956)
+* Guard daemon kill-and-wait and its tests against pid reuse by [@aaron-siegel](https://github.com/aaron-siegel) in [#1951](https://github.com/pixeltable/pixeltable/pull/1951)
+* [PXT-1795] Fix FastAPIRouter docstring to reflect both use cases by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1983](https://github.com/pixeltable/pixeltable/pull/1983)
+* Don't fail closing the Parallel MCP client when its connection task ends cancelled (anyio 4.16) by [@aaron-siegel](https://github.com/aaron-siegel) in [#1988](https://github.com/pixeltable/pixeltable/pull/1988)
+* Wait for shared in-flight saves of a row whose files are all in flight by [@aaron-siegel](https://github.com/aaron-siegel) in [#1987](https://github.com/pixeltable/pixeltable/pull/1987)
+* Support SQLAlchemy 2.1, the newest OpenAI and Anthropic SDKs, google-genai 3.x and pytest 9.2 by [@aaron-siegel](https://github.com/aaron-siegel) in [#1989](https://github.com/pixeltable/pixeltable/pull/1989)
+* [PXT-1788] Fix embed function name in error messages by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1990](https://github.com/pixeltable/pixeltable/pull/1990)
+* Run only resource_intensive tests on pip-install-tests' large runner, and drop its torch bounds by [@aaron-siegel](https://github.com/aaron-siegel) in [#1979](https://github.com/pixeltable/pixeltable/pull/1979)
+
+#### New Contributors
+* [@Master-Norna](https://github.com/Master-Norna) made their first contribution in [#1889](https://github.com/pixeltable/pixeltable/pull/1889)
+* [@sohailshk](https://github.com/sohailshk) made their first contribution in [#1950](https://github.com/pixeltable/pixeltable/pull/1950)
+* [@georgeatparallel](https://github.com/georgeatparallel) made their first contribution in [#1793](https://github.com/pixeltable/pixeltable/pull/1793)
+
+**Full Changelog**: https://github.com/pixeltable/pixeltable/compare/v0.7.24...v0.7.25
+
+---
+
+### v0.7.24
+
+**Released:** November 07, 2026  
+**Author:** [@aaron-siegel](https://github.com/aaron-siegel)  
+**View on GitHub:** [v0.7.24](https://github.com/pixeltable/pixeltable/releases/tag/v0.7.24)
+
+#### What's Changed
+* PXT-1729: media save errors follow on_error; images keep their mode by [@mkornacker](https://github.com/mkornacker) in [#1879](https://github.com/pixeltable/pixeltable/pull/1879)
+* PXT-1735: Compare ImagesResponse adherence to SDK model fields by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1894](https://github.com/pixeltable/pixeltable/pull/1894)
+* structure-review skill by [@mkornacker](https://github.com/mkornacker) in [#1888](https://github.com/pixeltable/pixeltable/pull/1888)
+* Automatic restart of CLI daemon after new package installs by [@mkornacker](https://github.com/mkornacker) in [#1890](https://github.com/pixeltable/pixeltable/pull/1890)
+* docs: add a DSPy retriever integration page by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1891](https://github.com/pixeltable/pixeltable/pull/1891)
+* PXT-1715/1726: Close query resources when a query stops; fix export_lancedb() with lancedb 0.41 by [@mkornacker](https://github.com/mkornacker) in [#1868](https://github.com/pixeltable/pixeltable/pull/1868)
+* [PXT-1724] Gemini Omni video UDF by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1880](https://github.com/pixeltable/pixeltable/pull/1880)
+* unpin the miniforge version by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1898](https://github.com/pixeltable/pixeltable/pull/1898)
+* cleanup the remaining arrays with pixeltable type dtypes in the docs … by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1897](https://github.com/pixeltable/pixeltable/pull/1897)
+* Module refactor by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1899](https://github.com/pixeltable/pixeltable/pull/1899)
+* [PXT-1234] Twelvelabs embed UDF should wait for assets to be ready by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1902](https://github.com/pixeltable/pixeltable/pull/1902)
+* [PXT-1278] Follow up assertions around Catalog locking by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1908](https://github.com/pixeltable/pixeltable/pull/1908)
+* Start the local database on first use, not in Env.get() by [@mkornacker](https://github.com/mkornacker) in [#1909](https://github.com/pixeltable/pixeltable/pull/1909)
+* docs: add Pydantic AI Harness integration page by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1896](https://github.com/pixeltable/pixeltable/pull/1896)
+* Add VLM Run integration for multimodal chat and generation (takes over #1005) by [@aaron-siegel](https://github.com/aaron-siegel) in [#1892](https://github.com/pixeltable/pixeltable/pull/1892)
+* PXT-1748: Mirror OpenAI ImagesResponse.svg_usage (openai 3.46) by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1912](https://github.com/pixeltable/pixeltable/pull/1912)
+* fix(openrouter): forward parallel_tool_calls=False to the API by [@pcbeingused333](https://github.com/pcbeingused333) in [#1895](https://github.com/pixeltable/pixeltable/pull/1895)
+* [PXT-1326] Operational tables: non-trivial query and recompute() support by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1846](https://github.com/pixeltable/pixeltable/pull/1846)
+* docs: README hero animation and a simpler docs home page by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1856](https://github.com/pixeltable/pixeltable/pull/1856)
+* Fix UDF and iterator issues found during #1907 review by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1913](https://github.com/pixeltable/pixeltable/pull/1913)
+* Add VLM Run Gateway integration (OCR, VQA, segmentation, embeddings, transcription) (takes over #1893) by [@aaron-siegel](https://github.com/aaron-siegel) in [#1915](https://github.com/pixeltable/pixeltable/pull/1915)
+* Use Boto3 1.41.0 for dev and testing by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1903](https://github.com/pixeltable/pixeltable/pull/1903)
+* [PXT-1722] Support Marengo 3.5 async embeddings for long audio and video clips by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1907](https://github.com/pixeltable/pixeltable/pull/1907)
+
+#### New Contributors
+* [@pcbeingused333](https://github.com/pcbeingused333) made their first contribution in [#1895](https://github.com/pixeltable/pixeltable/pull/1895)
+
+**Full Changelog**: https://github.com/pixeltable/pixeltable/compare/v0.7.23...v0.7.24
+
+---
+
+### v0.7.23
+
+**Released:** November 02, 2026  
+**Author:** [@aaron-siegel](https://github.com/aaron-siegel)  
+**View on GitHub:** [v0.7.23](https://github.com/pixeltable/pixeltable/releases/tag/v0.7.23)
+
+#### What's Changed
+* Expire pooled proxy daemon connections before the daemon's keep-alive closes them by [@aaron-siegel](https://github.com/aaron-siegel) in [#1875](https://github.com/pixeltable/pixeltable/pull/1875)
+* Fix Windows flake in test_udf_module_import_error (stale import cache) by [@aaron-siegel](https://github.com/aaron-siegel) in [#1877](https://github.com/pixeltable/pixeltable/pull/1877)
+* PXT-1719: keep retry_after and provider fields when a computed column's error is reported by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1864](https://github.com/pixeltable/pixeltable/pull/1864)
+* Make JSON dict schemas open by [@aaron-siegel](https://github.com/aaron-siegel) in [#1795](https://github.com/pixeltable/pixeltable/pull/1795)
+* Cap standard+ at -n 8 to stay within the test Postgres server's connections by [@aaron-siegel](https://github.com/aaron-siegel) in [#1870](https://github.com/pixeltable/pixeltable/pull/1870)
+* [PXT-1579] Trace hosted services and databases by [@christopherpestano](https://github.com/christopherpestano) in [#1749](https://github.com/pixeltable/pixeltable/pull/1749)
+* Remove leftover replica references from the dashboard and the API index by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1876](https://github.com/pixeltable/pixeltable/pull/1876)
+* Build the dashboard SPA for the nightly's from_main install by [@aaron-siegel](https://github.com/aaron-siegel) in [#1847](https://github.com/pixeltable/pixeltable/pull/1847)
+* docs: install Pixeltable with -U everywhere, warn on Python below 3.11 by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1873](https://github.com/pixeltable/pixeltable/pull/1873)
+* Fix eight bugs found by the skill evals by [@mkornacker](https://github.com/mkornacker) in [#1852](https://github.com/pixeltable/pixeltable/pull/1852)
+* Python 3.15: newest Python in CI, and dependencies that install on 3.15 by [@aaron-siegel](https://github.com/aaron-siegel) in [#1869](https://github.com/pixeltable/pixeltable/pull/1869)
+* [PXT-1278] New Catalog locking by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1573](https://github.com/pixeltable/pixeltable/pull/1573)
+* Pass boolean logprobs in the Together chat completions test by [@aaron-siegel](https://github.com/aaron-siegel) in [#1881](https://github.com/pixeltable/pixeltable/pull/1881)
+* Wait for the heartbeat's lines in the blocking-poll progress test by [@aaron-siegel](https://github.com/aaron-siegel) in [#1882](https://github.com/pixeltable/pixeltable/pull/1882)
+
+
+**Full Changelog**: https://github.com/pixeltable/pixeltable/compare/v0.7.22...v0.7.23
+
+---
+
+### v0.7.22
+
+**Released:** October 30, 2026  
+**Author:** [@aaron-siegel](https://github.com/aaron-siegel)  
+**View on GitHub:** [v0.7.22](https://github.com/pixeltable/pixeltable/releases/tag/v0.7.22)
+
+#### What's Changed
+* fix: handle ARRAY column in EmbeddingIndex get_metadata and describe by [@DYNOSuprovo](https://github.com/DYNOSuprovo) in [#1699](https://github.com/pixeltable/pixeltable/pull/1699)
+* Infer a [@pxt](https://github.com/pxt).query's result shape from its query; drop return_scalar and one_row by [@mkornacker](https://github.com/mkornacker) in [#1814](https://github.com/pixeltable/pixeltable/pull/1814)
+* Remove the Devin Review configuration by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1845](https://github.com/pixeltable/pixeltable/pull/1845)
+* Let an agent follow a hosted wait, and give every --json failure one error shape by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1843](https://github.com/pixeltable/pixeltable/pull/1843)
+* Surface hidden causes in four small error paths (PXT-1426, PXT-1549, PXT-1659, PXT-823) by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1826](https://github.com/pixeltable/pixeltable/pull/1826)
+* Answer a refused background job submit with SERVICE_BUSY by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1861](https://github.com/pixeltable/pixeltable/pull/1861)
+* docs: say that a provider's package goes in requirements.txt beside its secret by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1849](https://github.com/pixeltable/pixeltable/pull/1849)
+* PXT-1619/1620: refuse a home-directory project root; tolerate files that vanish while packaging by [@mkornacker](https://github.com/mkornacker) in [#1836](https://github.com/pixeltable/pixeltable/pull/1836)
+* [PXT-1708] Fix document splitter issues related to limit and overlap parameters by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1853](https://github.com/pixeltable/pixeltable/pull/1853)
+* Expect EXIT_REFUSED when pxt db update refuses a capacity cut by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1862](https://github.com/pixeltable/pixeltable/pull/1862)
+* docs: launch QA fixes for RAG extras, SqlExport, and preview labels by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1857](https://github.com/pixeltable/pixeltable/pull/1857)
+* PXT-1714: Pin pytest below 9.2 until pytest-benchmark supports it by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1858](https://github.com/pixeltable/pixeltable/pull/1858)
+* Add openai.decisions() for the OpenAI Decisions API by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1808](https://github.com/pixeltable/pixeltable/pull/1808)
+* Rename SERVICE_BUSY to JOB_REFUSED, and send Retry-After with every error that has a retry_after by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1863](https://github.com/pixeltable/pixeltable/pull/1863)
+* [PXT-1570] Retry throttled Bedrock calls; classify Pixeltable errors by error code by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1809](https://github.com/pixeltable/pixeltable/pull/1809)
+* PXT-1716: Keep standard++ under ubuntu-large's memory (cap xdist workers, name the top processes) by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1859](https://github.com/pixeltable/pixeltable/pull/1859)
+* docs: add Opik tracing integration (OpenTelemetry) by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1867](https://github.com/pixeltable/pixeltable/pull/1867)
+* Fix video_splitter clips, DeepSeek endpoint, [@pxt](https://github.com/pxt).query over views, OpenAI image inputs by [@mkornacker](https://github.com/mkornacker) in [#1851](https://github.com/pixeltable/pixeltable/pull/1851)
+* docs: link the Agno Pixeltable RAG cookbook from the Ecosystem page by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1866](https://github.com/pixeltable/pixeltable/pull/1866)
+* Add abnormal-termination stress test by [@aaron-siegel](https://github.com/aaron-siegel) in [#1806](https://github.com/pixeltable/pixeltable/pull/1806)
+
+#### New Contributors
+* [@DYNOSuprovo](https://github.com/DYNOSuprovo) made their first contribution in [#1699](https://github.com/pixeltable/pixeltable/pull/1699)
+
+**Full Changelog**: https://github.com/pixeltable/pixeltable/compare/v0.7.21...v0.7.22
+
+---
+
+### v0.7.21
+
+**Released:** October 26, 2026  
+**Author:** [@aaron-siegel](https://github.com/aaron-siegel)  
+**View on GitHub:** [v0.7.21](https://github.com/pixeltable/pixeltable/releases/tag/v0.7.21)
+
+#### What's Changed
+* ci: run pytest-xdist with -n logical (one worker per vCPU); skip uv cache clean on Windows by [@agarg21](https://github.com/agarg21) in [#1807](https://github.com/pixeltable/pixeltable/pull/1807)
+* pin miniforge to last working version to 26.7.2-1 by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1812](https://github.com/pixeltable/pixeltable/pull/1812)
+* Fix the 2026-10-23 nightly failures by [@aaron-siegel](https://github.com/aaron-siegel) in [#1810](https://github.com/pixeltable/pixeltable/pull/1810)
+* Bind Claude reviews to fixed source and verified findings by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1827](https://github.com/pixeltable/pixeltable/pull/1827)
+* Post findings on unchanged lines and stop a maintenance note from failing the review by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1839](https://github.com/pixeltable/pixeltable/pull/1839)
+* Keep the review job token out of the agent's working tree by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1838](https://github.com/pixeltable/pixeltable/pull/1838)
+* Restore the Claude review publisher from before the fixed-source host by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1840](https://github.com/pixeltable/pixeltable/pull/1840)
+* Keep /pxt-address and point it at the posted review by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1841](https://github.com/pixeltable/pixeltable/pull/1841)
+* docs: add Phoenix, Logfire and SigNoz observability pages and framework cards by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1813](https://github.com/pixeltable/pixeltable/pull/1813)
+* Reuse cloud-app when the first-deploy block is pasted again by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1816](https://github.com/pixeltable/pixeltable/pull/1816)
+* PXT-1283: view propagation bugs for update/delete by [@mkornacker](https://github.com/mkornacker) in [#1842](https://github.com/pixeltable/pixeltable/pull/1842)
+* PXT-1380: scene_detect_* drops the last scene, and frame_iterator and VideoFrames drop the last frame by [@mkornacker](https://github.com/mkornacker) in [#1800](https://github.com/pixeltable/pixeltable/pull/1800)
+
+#### New Contributors
+* [@agarg21](https://github.com/agarg21) made their first contribution in [#1807](https://github.com/pixeltable/pixeltable/pull/1807)
+
+**Full Changelog**: https://github.com/pixeltable/pixeltable/compare/v0.7.20...v0.7.21
+
+---
+
+### v0.7.20
+
+**Released:** October 22, 2026  
+**Author:** [@aaron-siegel](https://github.com/aaron-siegel)  
+**View on GitHub:** [v0.7.20](https://github.com/pixeltable/pixeltable/releases/tag/v0.7.20)
+
+#### What's Changed
+* Review PRs only on request, with an optional focus, one pass per review skill by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1790](https://github.com/pixeltable/pixeltable/pull/1790)
+* PXT-1564: pxt db diff/update --add-config-entry by [@mkornacker](https://github.com/mkornacker) in [#1784](https://github.com/pixeltable/pixeltable/pull/1784)
+* Worktrees can run pytest independently by [@mkornacker](https://github.com/mkornacker) in [#1783](https://github.com/pixeltable/pixeltable/pull/1783)
+* Free rows whose evaluation raised: store DataRow exceptions in a list by [@aaron-siegel](https://github.com/aaron-siegel) in [#1791](https://github.com/pixeltable/pixeltable/pull/1791)
+* PXT-1531: Keep background jobs pollable across service instances and redeploys by [@mkornacker](https://github.com/mkornacker) in [#1785](https://github.com/pixeltable/pixeltable/pull/1785)
+* Send a hosted service update's services in one submission, and count a prune dry run's services by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1796](https://github.com/pixeltable/pixeltable/pull/1796)
+* Add context7.json to claim the Pixeltable library on Context7 by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1797](https://github.com/pixeltable/pixeltable/pull/1797)
+* Publish opentelemetry-instrumentation-pixeltable to PyPI by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1798](https://github.com/pixeltable/pixeltable/pull/1798)
+* Keep error codes in failed requests; pxt db usage exits 1; next lines after hosted waits and secret changes by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1780](https://github.com/pixeltable/pixeltable/pull/1780)
+* docs: add Langfuse tracing integration (OpenTelemetry) by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1799](https://github.com/pixeltable/pixeltable/pull/1799)
+* Publish otel instrumentation without third-party actions by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1802](https://github.com/pixeltable/pixeltable/pull/1802)
+* docs: rewrite the README and overview pages for developers by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1801](https://github.com/pixeltable/pixeltable/pull/1801)
+* PXT-1589: raise on distinct() of expressions that cannot be grouped in SQL by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1788](https://github.com/pixeltable/pixeltable/pull/1788)
+* Fix Gemini's empty-response crash and leaked async client; add ImagesResponse.safety_identifier by [@aaron-siegel](https://github.com/aaron-siegel) in [#1794](https://github.com/pixeltable/pixeltable/pull/1794)
+* Link the tests badge to runs on main by [@aaron-siegel](https://github.com/aaron-siegel) in [#1804](https://github.com/pixeltable/pixeltable/pull/1804)
+* Add pxt feedback, which shows a report for the Pixeltable team and sends it only with --send by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1782](https://github.com/pixeltable/pixeltable/pull/1782)
+* Pass Pixeltable Cloud's Retry-After through to pxt --json by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1781](https://github.com/pixeltable/pixeltable/pull/1781)
+* Close fal's httpx client with fal-client 1.x; install unpinned mcp and google-genai in the nightly by [@aaron-siegel](https://github.com/aaron-siegel) in [#1805](https://github.com/pixeltable/pixeltable/pull/1805)
+
+
+**Full Changelog**: https://github.com/pixeltable/pixeltable/compare/v0.7.19...v0.7.20
+
+---
+
+### v0.7.19
+
+**Released:** October 19, 2026  
+**Author:** [@aaron-siegel](https://github.com/aaron-siegel)  
+**View on GitHub:** [v0.7.19](https://github.com/pixeltable/pixeltable/releases/tag/v0.7.19)
+
+#### What's Changed
+* Fix two random-ops stress test failures: shared tmp dir and drop_column race by [@aaron-siegel](https://github.com/aaron-siegel) in [#1764](https://github.com/pixeltable/pixeltable/pull/1764)
+* PXT-1500: show btree indexes in pxt describe / Table.describe() by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1761](https://github.com/pixeltable/pixeltable/pull/1761)
+* PXT-1569: remove Env.is_using_cockroachdb() by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1771](https://github.com/pixeltable/pixeltable/pull/1771)
+* PXT-1452: Adopt MCP Python SDK 2.x and drop mcp\<2 cap by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1751](https://github.com/pixeltable/pixeltable/pull/1751)
+* Comment out the claude-review erosion job for now by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1787](https://github.com/pixeltable/pixeltable/pull/1787)
+* Open the database tunnel through HTTPS_PROXY, and report an intercepted handshake by [@aaron-siegel](https://github.com/aaron-siegel) in [#1748](https://github.com/pixeltable/pixeltable/pull/1748)
+* Close SDK clients on reset, refresh a retired model, slim the nightly; follow-ups from #1766 by [@aaron-siegel](https://github.com/aaron-siegel) in [#1769](https://github.com/pixeltable/pixeltable/pull/1769)
+* Check inserted rows against the current schema inside the write transaction by [@aaron-siegel](https://github.com/aaron-siegel) in [#1765](https://github.com/pixeltable/pixeltable/pull/1765)
+* Show Pixeltable Cloud's plan and store-full reasons as written, and add pxt usage by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1738](https://github.com/pixeltable/pixeltable/pull/1738)
+* Make the project hashing helpers public: digest(), member_hash(), pyproject_hash() by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1778](https://github.com/pixeltable/pixeltable/pull/1778)
+* Keep daemons and services from taking over a busy port on Windows by [@aaron-siegel](https://github.com/aaron-siegel) in [#1777](https://github.com/pixeltable/pixeltable/pull/1777)
+
+
+**Full Changelog**: https://github.com/pixeltable/pixeltable/compare/v0.7.18...v0.7.19
+
+---
+
+### v0.7.18
+
+**Released:** October 16, 2026  
+**Author:** [@aaron-siegel](https://github.com/aaron-siegel)  
+**View on GitHub:** [v0.7.18](https://github.com/pixeltable/pixeltable/releases/tag/v0.7.18)
+
+#### What's Changed
+* PXT-1554: service sizing via the config by [@mkornacker](https://github.com/mkornacker) in [#1741](https://github.com/pixeltable/pixeltable/pull/1741)
+* Add an always-on Claude erosion check to the PR reviewer by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1770](https://github.com/pixeltable/pixeltable/pull/1770)
+* [PXT-1495] Database and service orchestration (Client-side change) by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1701](https://github.com/pixeltable/pixeltable/pull/1701)
+
+
+**Full Changelog**: https://github.com/pixeltable/pixeltable/compare/v0.7.17...v0.7.18
+
+---
+
+### v0.7.17
+
+**Released:** October 15, 2026  
+**Author:** [@aaron-siegel](https://github.com/aaron-siegel)  
+**View on GitHub:** [v0.7.17](https://github.com/pixeltable/pixeltable/releases/tag/v0.7.17)
+
+#### What's Changed
+* Keep the control-plane client's idle connections alive with TCP keepalive by [@aaron-siegel](https://github.com/aaron-siegel) in [#1729](https://github.com/pixeltable/pixeltable/pull/1729)
+* Match Gemini's multimodal descriptions case-insensitively by [@aaron-siegel](https://github.com/aaron-siegel) in [#1735](https://github.com/pixeltable/pixeltable/pull/1735)
+* Support Marengo 3.5 multimodal embeddings (PXT-1553) by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1732](https://github.com/pixeltable/pixeltable/pull/1732)
+* [PXT-1484] reject media destinations inside project dir by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1736](https://github.com/pixeltable/pixeltable/pull/1736)
+* Fix flaky test_pxtfs_media_dest_warns: compare only deprecation warnings by [@aaron-siegel](https://github.com/aaron-siegel) in [#1737](https://github.com/pixeltable/pixeltable/pull/1737)
+* Fail fast with a clear error when the database tunnel's TCP connect times out by [@aaron-siegel](https://github.com/aaron-siegel) in [#1733](https://github.com/pixeltable/pixeltable/pull/1733)
+* Add `pxt skills install`, which copies the Pixeltable skill into the project for coding agents by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1739](https://github.com/pixeltable/pixeltable/pull/1739)
+* docs: YOLOX object detection and WhisperX transcription guides by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1743](https://github.com/pixeltable/pixeltable/pull/1743)
+* Write each FLAC audio segment's own duration into its header by [@aaron-siegel](https://github.com/aaron-siegel) in [#1742](https://github.com/pixeltable/pixeltable/pull/1742)
+* Review pull requests with Claude by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1750](https://github.com/pixeltable/pixeltable/pull/1750)
+* Install bubblewrap for the Claude review by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1752](https://github.com/pixeltable/pixeltable/pull/1752)
+* Rename the Claude review command, keep its check green, and print what it did by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1753](https://github.com/pixeltable/pixeltable/pull/1753)
+* Run Claude review agents in the foreground and list the allowed tools by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1754](https://github.com/pixeltable/pixeltable/pull/1754)
+* Post the Claude review as one review, react to requests, and restore search by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1755](https://github.com/pixeltable/pixeltable/pull/1755)
+* Cut the Claude review's cost by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1757](https://github.com/pixeltable/pixeltable/pull/1757)
+* Review new PRs automatically and pick the review tier in the workflow by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1758](https://github.com/pixeltable/pixeltable/pull/1758)
+* openai test: replace deprecated model by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1726](https://github.com/pixeltable/pixeltable/pull/1726)
+* Close proxy transports' connections when GC collects them by [@aaron-siegel](https://github.com/aaron-siegel) in [#1744](https://github.com/pixeltable/pixeltable/pull/1744)
+* Document the network access pxt needs for Pixeltable Cloud by [@aaron-siegel](https://github.com/aaron-siegel) in [#1745](https://github.com/pixeltable/pixeltable/pull/1745)
+* [PXT-1502] Point local log requests to Pixeltable Cloud by [@christopherpestano](https://github.com/christopherpestano) in [#1747](https://github.com/pixeltable/pixeltable/pull/1747)
+* Review drafts within an hour of being marked ready by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1760](https://github.com/pixeltable/pixeltable/pull/1760)
+* Add REVIEW.md for Devin Review guidance by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1767](https://github.com/pixeltable/pixeltable/pull/1767)
+* Default the database tunnel to port 443 by [@aaron-siegel](https://github.com/aaron-siegel) in [#1746](https://github.com/pixeltable/pixeltable/pull/1746)
+* Accept storage-edge media URLs in the cloud serving tests by [@aaron-siegel](https://github.com/aaron-siegel) in [#1756](https://github.com/pixeltable/pixeltable/pull/1756)
+* PXT-1565: replace EOL Nova Reel in Bedrock async video test/docs by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1763](https://github.com/pixeltable/pixeltable/pull/1763)
+* REVIEW.md: inline scope gate, MIT notice, pinned upstream by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1768](https://github.com/pixeltable/pixeltable/pull/1768)
+* Fix nightly failures: empty scenes from scenedetect 0.7.2, unclosed Replicate HTTP clients by [@aaron-siegel](https://github.com/aaron-siegel) in [#1766](https://github.com/pixeltable/pixeltable/pull/1766)
+
+
+**Full Changelog**: https://github.com/pixeltable/pixeltable/compare/v0.7.16...v0.7.17
+
+---
+
+### v0.7.16
+
+**Released:** October 09, 2026  
+**Author:** [@aaron-siegel](https://github.com/aaron-siegel)  
+**View on GitHub:** [v0.7.16](https://github.com/pixeltable/pixeltable/releases/tag/v0.7.16)
+
+#### What's Changed
+* [PXT-923] OpenTelemetry instrumentation for Pixeltable (part 2) by [@christopherpestano](https://github.com/christopherpestano) in [#1417](https://github.com/pixeltable/pixeltable/pull/1417)
+* Test that proxy RPC bodies are written in slices by [@aaron-siegel](https://github.com/aaron-siegel) in [#1725](https://github.com/pixeltable/pixeltable/pull/1725)
+* Fix the weekly standard++ runner crash: test_overlay_segmentation's 35 GB DETR batch by [@aaron-siegel](https://github.com/aaron-siegel) in [#1730](https://github.com/pixeltable/pixeltable/pull/1730)
+* Fix nightly provider tests and pin nightly's pixeltable to the checkout by [@aaron-siegel](https://github.com/aaron-siegel) in [#1727](https://github.com/pixeltable/pixeltable/pull/1727)
+* Sign hosted media reads instead of holding bucket credentials (PXT-1520), and read pxt://{org}:{db}/buckets/home/... as pxtfs:// by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1718](https://github.com/pixeltable/pixeltable/pull/1718)
+* Write pxt://{org}:{db}/buckets/home/... for home-bucket media (re-land #1722 onto main) by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1734](https://github.com/pixeltable/pixeltable/pull/1734)
+
+
+**Full Changelog**: https://github.com/pixeltable/pixeltable/compare/v0.7.15...v0.7.16
+
+---
+
+### v0.7.15
+
+**Released:** October 08, 2026  
+**Author:** [@aaron-siegel](https://github.com/aaron-siegel)  
+**View on GitHub:** [v0.7.15](https://github.com/pixeltable/pixeltable/releases/tag/v0.7.15)
+
+#### What's Changed
+* [PXT-1438] new pxt secret list: final protocol cleanup by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1705](https://github.com/pixeltable/pixeltable/pull/1705)
+* pxt db update: print the pending plan once on non-tty refusal by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1707](https://github.com/pixeltable/pixeltable/pull/1707)
+* [PXT-1490] Store hosted array, binary and json cell files in the home bucket by [@aaron-siegel](https://github.com/aaron-siegel) in [#1703](https://github.com/pixeltable/pixeltable/pull/1703)
+* Give a cold control plane time to answer a bucket-credential request by [@aaron-siegel](https://github.com/aaron-siegel) in [#1709](https://github.com/pixeltable/pixeltable/pull/1709)
+* Run the hosted CLI tests under -k cloud, and report a refused tunnel key properly by [@aaron-siegel](https://github.com/aaron-siegel) in [#1702](https://github.com/pixeltable/pixeltable/pull/1702)
+* Fix notebook CI failures (HF apply, Veo 2 in video-generate-ai, whisperx) by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1713](https://github.com/pixeltable/pixeltable/pull/1713)
+* Fix anthropic notebook by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1712](https://github.com/pixeltable/pixeltable/pull/1712)
+* Fix queries-and-expressions notebook by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1715](https://github.com/pixeltable/pixeltable/pull/1715)
+* working-with-gemini: replace retired Veo 2 model, mark Imagen as Vertex AI only by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1714](https://github.com/pixeltable/pixeltable/pull/1714)
+* [PXT-1485] boto3 is a core dependency by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1710](https://github.com/pixeltable/pixeltable/pull/1710)
+* Tell readers to resume an interrupted Cloud update by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1717](https://github.com/pixeltable/pixeltable/pull/1717)
+* [PXT-1429] Preserve dictionary key order in JsonType literals by [@aaron-siegel](https://github.com/aaron-siegel) in [#1696](https://github.com/pixeltable/pixeltable/pull/1696)
+* Fix two CI flakes: picked ports taken before use, and proxy requests outliving their test by [@aaron-siegel](https://github.com/aaron-siegel) in [#1720](https://github.com/pixeltable/pixeltable/pull/1720)
+* Write proxy RPC bodies in 16 MiB slices so bodies over 2 GiB work on macOS by [@aaron-siegel](https://github.com/aaron-siegel) in [#1716](https://github.com/pixeltable/pixeltable/pull/1716)
+* Raise the file cache stress test lease to 2s in CI by [@aaron-siegel](https://github.com/aaron-siegel) in [#1723](https://github.com/pixeltable/pixeltable/pull/1723)
+* Fix nightly: stale tests, a view-load bug and the notebook runner by [@aaron-siegel](https://github.com/aaron-siegel) in [#1719](https://github.com/pixeltable/pixeltable/pull/1719)
+* Stop reusing a tunnel connection before the daemon closes it as idle by [@aaron-siegel](https://github.com/aaron-siegel) in [#1721](https://github.com/pixeltable/pixeltable/pull/1721)
+* Row update support for operational tables by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1558](https://github.com/pixeltable/pixeltable/pull/1558)
+* Cover hosted secret overwrite and delete through pxt secret by [@aaron-siegel](https://github.com/aaron-siegel) in [#1724](https://github.com/pixeltable/pixeltable/pull/1724)
+
+
+**Full Changelog**: https://github.com/pixeltable/pixeltable/compare/v0.7.14...v0.7.15
+
+---
+
+### v0.7.14
+
+**Released:** October 05, 2026  
+**Author:** [@aaron-siegel](https://github.com/aaron-siegel)  
+**View on GitHub:** [v0.7.14](https://github.com/pixeltable/pixeltable/releases/tag/v0.7.14)
+
+#### What's Changed
+* Describe the hosted Cloud MCP's operations by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1706](https://github.com/pixeltable/pixeltable/pull/1706)
+* pxt whoami: flush stdout before printing a credential rejection by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1704](https://github.com/pixeltable/pixeltable/pull/1704)
+
+
+**Full Changelog**: https://github.com/pixeltable/pixeltable/compare/v0.7.13...v0.7.14
+
+---
+
+### v0.7.13
+
+**Released:** October 02, 2026  
+**Author:** [@aaron-siegel](https://github.com/aaron-siegel)  
+**View on GitHub:** [v0.7.13](https://github.com/pixeltable/pixeltable/releases/tag/v0.7.13)
+
+#### What's Changed
+* [PXT-1402] Stop requiring unused inputs in compute routes by [@christopherpestano](https://github.com/christopherpestano) in [#1665](https://github.com/pixeltable/pixeltable/pull/1665)
+* Document hosted Cloud MCP and existing Pixeltable plugins by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1683](https://github.com/pixeltable/pixeltable/pull/1683)
+* Update running hosted services in place instead of stopping them by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1677](https://github.com/pixeltable/pixeltable/pull/1677)
+* Add pxt new: a free Pixeltable Cloud database, no account needed by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1679](https://github.com/pixeltable/pixeltable/pull/1679)
+* Fix parameterized comparison not using B-tree index by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1686](https://github.com/pixeltable/pixeltable/pull/1686)
+* Reject non-constant seed parameters in select query by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1690](https://github.com/pixeltable/pixeltable/pull/1690)
+* [PXT-1470] Model diff takes into account changes to a [@pxt](https://github.com/pxt).query function's body by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1691](https://github.com/pixeltable/pixeltable/pull/1691)
+* Fix pxtfs:// store building a boto3 session for nearly every media read by [@aaron-siegel](https://github.com/aaron-siegel) in [#1698](https://github.com/pixeltable/pixeltable/pull/1698)
+* Tell users how to recover from a proxy protocol mismatch by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1697](https://github.com/pixeltable/pixeltable/pull/1697)
+
+
+**Full Changelog**: https://github.com/pixeltable/pixeltable/compare/v0.7.12...v0.7.13
+
+---
+
+### v0.7.12
+
+**Released:** September 30, 2026  
+**Author:** [@aaron-siegel](https://github.com/aaron-siegel)  
+**View on GitHub:** [v0.7.12](https://github.com/pixeltable/pixeltable/releases/tag/v0.7.12)
+
+#### What's Changed
+* Restore the Cloud guide at /cloud by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1680](https://github.com/pixeltable/pixeltable/pull/1680)
+* [PXT-1462] Give a "missing API key" error that's appropriate for the CLI by [@aaron-siegel](https://github.com/aaron-siegel) in [#1668](https://github.com/pixeltable/pixeltable/pull/1668)
+* [PXT-1382] Document how pxt get parses primary key values by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1675](https://github.com/pixeltable/pixeltable/pull/1675)
+* run hosted_environment fixture before others by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1671](https://github.com/pixeltable/pixeltable/pull/1671)
+* [PXT-1438] pxt cli changes that implement a better pxt secret list experience by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1684](https://github.com/pixeltable/pixeltable/pull/1684)
+* [PXT-1431] App-load errors name the exception type by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1673](https://github.com/pixeltable/pixeltable/pull/1673)
+* [PXT-1432] improve pxt service stop by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1676](https://github.com/pixeltable/pixeltable/pull/1676)
+* [PXT-1475] Require OpenAI SDK version \>= 3 by [@aaron-siegel](https://github.com/aaron-siegel) in [#1692](https://github.com/pixeltable/pixeltable/pull/1692)
+* [PXT-1405] Give whisper.transcribe() a TypedDict return type by [@aaron-siegel](https://github.com/aaron-siegel) in [#1693](https://github.com/pixeltable/pixeltable/pull/1693)
+* Coalesce media, array, and binary files on insertion by [@aaron-siegel](https://github.com/aaron-siegel) in [#1661](https://github.com/pixeltable/pixeltable/pull/1661)
+* [PXT-1446] Fix Variable handling in aggregate queries by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1689](https://github.com/pixeltable/pixeltable/pull/1689)
+* [PXT-1413] Fix for serving routes with [@pxt](https://github.com/pxt).query by [@aaron-siegel](https://github.com/aaron-siegel) in [#1694](https://github.com/pixeltable/pixeltable/pull/1694)
+* pxt login scopes the session to the user's only organization by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1695](https://github.com/pixeltable/pixeltable/pull/1695)
+
+
+**Full Changelog**: https://github.com/pixeltable/pixeltable/compare/v0.7.11...v0.7.12
+
+---
+
+### v0.7.11
+
+**Released:** September 26, 2026  
+**Author:** [@aaron-siegel](https://github.com/aaron-siegel)  
+**View on GitHub:** [v0.7.11](https://github.com/pixeltable/pixeltable/releases/tag/v0.7.11)
+
+#### What's Changed
+* [PXT-1385] Don't assert on failed object store save with on_error='ignore' by [@aaron-siegel](https://github.com/aaron-siegel) in [#1653](https://github.com/pixeltable/pixeltable/pull/1653)
+* [PXT-1451] Fix missing * and / in UDF signatures by [@aaron-siegel](https://github.com/aaron-siegel) in [#1659](https://github.com/pixeltable/pixeltable/pull/1659)
+* [PXT-1391] Per-database media destinations and OTLP endpoint by [@christopherpestano](https://github.com/christopherpestano) in [#1627](https://github.com/pixeltable/pixeltable/pull/1627)
+* [PXT-1464] pxt db delete prompts confirmation or needs -f by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1669](https://github.com/pixeltable/pixeltable/pull/1669)
+* Improve service OpenAPI and TypeScript integration by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1658](https://github.com/pixeltable/pixeltable/pull/1658)
+* Docs: document stitch_tiles order-expression argument by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1655](https://github.com/pixeltable/pixeltable/pull/1655)
+* Properly handle TypedDicts in `from __future__ import annotations` by [@aaron-siegel](https://github.com/aaron-siegel) in [#1666](https://github.com/pixeltable/pixeltable/pull/1666)
+* [PXT-1438] Better pxt secret list: management protocol change by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1663](https://github.com/pixeltable/pixeltable/pull/1663)
+* [PXT-1461] Normalize case for DB names in [[pixeltable.database]] configs by [@aaron-siegel](https://github.com/aaron-siegel) in [#1662](https://github.com/pixeltable/pixeltable/pull/1662)
+* Fail fast on invalid TOML by [@aaron-siegel](https://github.com/aaron-siegel) in [#1660](https://github.com/pixeltable/pixeltable/pull/1660)
+
+
+**Full Changelog**: https://github.com/pixeltable/pixeltable/compare/v0.7.10...v0.7.11
+
+---
+
+### v0.7.10
+
+**Released:** September 24, 2026  
+**Author:** [@aaron-siegel](https://github.com/aaron-siegel)  
+**View on GitHub:** [v0.7.10](https://github.com/pixeltable/pixeltable/releases/tag/v0.7.10)
+
+#### What's Changed
+* [PXT-183][PXT-1362] Alter Computed Column support with unchanged column type by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1600](https://github.com/pixeltable/pixeltable/pull/1600)
+* pxt login, pxt key, pxt whoami (supersedes #1650) by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1657](https://github.com/pixeltable/pixeltable/pull/1657)
+
+
+**Full Changelog**: https://github.com/pixeltable/pixeltable/compare/v0.7.9...v0.7.10
+
+---
+
+### v0.7.9
+
+**Released:** September 23, 2026  
+**Author:** [@aaron-siegel](https://github.com/aaron-siegel)  
+**View on GitHub:** [v0.7.9](https://github.com/pixeltable/pixeltable/releases/tag/v0.7.9)
+
+#### What's Changed
+* Fix the daemon hijack issue in our cli tests by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1633](https://github.com/pixeltable/pixeltable/pull/1633)
+* Unpack archive before launching proxy daemon by [@aaron-siegel](https://github.com/aaron-siegel) in [#1640](https://github.com/pixeltable/pixeltable/pull/1640)
+* Add missing require_package() guard for sentence-transformers by [@aaron-siegel](https://github.com/aaron-siegel) in [#1643](https://github.com/pixeltable/pixeltable/pull/1643)
+* --json-schema flag for various CLI commands by [@mkornacker](https://github.com/mkornacker) in [#1637](https://github.com/pixeltable/pixeltable/pull/1637)
+* [PXT-1406] Restrict users to create secrets starting by PIXELTABLE_* by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1629](https://github.com/pixeltable/pixeltable/pull/1629)
+* Cloud test suite improvements by [@aaron-siegel](https://github.com/aaron-siegel) in [#1644](https://github.com/pixeltable/pixeltable/pull/1644)
+* Let the page menu install the docs search MCP by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1646](https://github.com/pixeltable/pixeltable/pull/1646)
+* Remove stray pixeltable import from a CLI client module by [@mkornacker](https://github.com/mkornacker) in [#1645](https://github.com/pixeltable/pixeltable/pull/1645)
+* Docs: fix what executing every page's code found by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1647](https://github.com/pixeltable/pixeltable/pull/1647)
+* Two review threads #1647 merged over: ai-skills.mdx and the outputs bullet by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1654](https://github.com/pixeltable/pixeltable/pull/1654)
+* Fix nightly MCP and optional notebook dependencies by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1598](https://github.com/pixeltable/pixeltable/pull/1598)
+* exclude cloud tests from make slimtest by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1656](https://github.com/pixeltable/pixeltable/pull/1656)
+* [PXT-1386] Fix for cross-device move by [@aaron-siegel](https://github.com/aaron-siegel) in [#1652](https://github.com/pixeltable/pixeltable/pull/1652)
+* [PXT-1414] Fix for [@query](https://github.com/query) references in update_all() by [@aaron-siegel](https://github.com/aaron-siegel) in [#1651](https://github.com/pixeltable/pixeltable/pull/1651)
+
+
+**Full Changelog**: https://github.com/pixeltable/pixeltable/compare/v0.7.8...v0.7.9
+
+---
+
+### v0.7.8
+
+**Released:** September 16, 2026  
+**Author:** [@aaron-siegel](https://github.com/aaron-siegel)  
+**View on GitHub:** [v0.7.8](https://github.com/pixeltable/pixeltable/releases/tag/v0.7.8)
+
+#### What's Changed
+* Docs Updates: Name first-run commands so a pip 0.7.6 reader types pxt schema update. by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1611](https://github.com/pixeltable/pixeltable/pull/1611)
+* Drop the org URI from the commands where it is the only argument by [@amithadke](https://github.com/amithadke) in [#1613](https://github.com/pixeltable/pixeltable/pull/1613)
+* Fail a request immediately (no retries) if the pod becomes unresponsive waiting for a response by [@aaron-siegel](https://github.com/aaron-siegel) in [#1607](https://github.com/pixeltable/pixeltable/pull/1607)
+* Upload `bytes` and `ndarray`s out of band during insertion [PXT-1314, PXT-1318, PXT-1319, PXT-1320] by [@aaron-siegel](https://github.com/aaron-siegel) in [#1609](https://github.com/pixeltable/pixeltable/pull/1609)
+* pxt.Array slice fixes [PXT-1372] by [@aaron-siegel](https://github.com/aaron-siegel) in [#1612](https://github.com/pixeltable/pixeltable/pull/1612)
+* Require `sentence_transformers \>= 5.4` by [@aaron-siegel](https://github.com/aaron-siegel) in [#1620](https://github.com/pixeltable/pixeltable/pull/1620)
+* Fixes for test_fastapi.py in cloud by [@aaron-siegel](https://github.com/aaron-siegel) in [#1619](https://github.com/pixeltable/pixeltable/pull/1619)
+* Add the missing verbs to the pxt schema and pxt service help text by [@dajiaohuang](https://github.com/dajiaohuang) in [#1618](https://github.com/pixeltable/pixeltable/pull/1618)
+* PXT-1393: add_update_route and batch_update reject a computed uuid7 by [@mkornacker](https://github.com/mkornacker) in [#1623](https://github.com/pixeltable/pixeltable/pull/1623)
+* Docs: hosted Media Store is the default; PIXELTABLE_API_KEY is the env name by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1625](https://github.com/pixeltable/pixeltable/pull/1625)
+* PXT-1412: config.toml cannot set any int option by [@mkornacker](https://github.com/mkornacker) in [#1626](https://github.com/pixeltable/pixeltable/pull/1626)
+* Docs: unify agent instructions, and encode review rules mined from 100 PRs by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1628](https://github.com/pixeltable/pixeltable/pull/1628)
+* Upgrade specs on test db by [@aaron-siegel](https://github.com/aaron-siegel) in [#1630](https://github.com/pixeltable/pixeltable/pull/1630)
+* [PXT-1407] Presign media that hosted compute and query routes make on the fly by [@christopherpestano](https://github.com/christopherpestano) in [#1624](https://github.com/pixeltable/pixeltable/pull/1624)
+* Docs: match the three app.py mirrors to what `pxt service example` writes by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1632](https://github.com/pixeltable/pixeltable/pull/1632)
+* Image/archive split by [@mkornacker](https://github.com/mkornacker) in [#1610](https://github.com/pixeltable/pixeltable/pull/1610)
+* Don't generate changelog in CI by [@aaron-siegel](https://github.com/aaron-siegel) in [#1635](https://github.com/pixeltable/pixeltable/pull/1635)
+* Docs: Cloud page, #1610 and #205 follow-through, one positioning line, and an agent block by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1634](https://github.com/pixeltable/pixeltable/pull/1634)
+* [PXT-1378] insert(Query) / create_table(source=Query) crashes with AssertionError on any join by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1606](https://github.com/pixeltable/pixeltable/pull/1606)
+* Fix LLM tells in CLI output. by [@mkornacker](https://github.com/mkornacker) in [#1636](https://github.com/pixeltable/pixeltable/pull/1636)
+
+#### New Contributors
+* [@dajiaohuang](https://github.com/dajiaohuang) made their first contribution in [#1618](https://github.com/pixeltable/pixeltable/pull/1618)
+
+**Full Changelog**: https://github.com/pixeltable/pixeltable/compare/v0.7.7...v0.7.8
+
+---
+
+### v0.7.7
+
+**Released:** September 10, 2026  
+**Author:** [@aaron-siegel](https://github.com/aaron-siegel)  
+**View on GitHub:** [v0.7.7](https://github.com/pixeltable/pixeltable/releases/tag/v0.7.7)
+
+#### What's Changed
+* [PXT-1370 + PXT-1349 + PXT-1323] Hosted media defaults to the database's home bucket by [@christopherpestano](https://github.com/christopherpestano) in [#1604](https://github.com/pixeltable/pixeltable/pull/1604)
+* [PXT-1344] pxt db logs and pxt service logs by [@christopherpestano](https://github.com/christopherpestano) in [#1593](https://github.com/pixeltable/pixeltable/pull/1593)
+
+
+**Full Changelog**: https://github.com/pixeltable/pixeltable/compare/v0.7.6...v0.7.7
+
+---
+
+### v0.7.6
+
+**Released:** September 09, 2026  
+**Author:** [@aaron-siegel](https://github.com/aaron-siegel)  
+**View on GitHub:** [v0.7.6](https://github.com/pixeltable/pixeltable/releases/tag/v0.7.6)
+
+#### What's Changed
+* Remove 'poetry' lockfile support by [@aaron-siegel](https://github.com/aaron-siegel) in [#1584](https://github.com/pixeltable/pixeltable/pull/1584)
+* Add py.typed marker to pixeltable_cli by [@aaron-siegel](https://github.com/aaron-siegel) in [#1585](https://github.com/pixeltable/pixeltable/pull/1585)
+* [PXT-1355] Flatten included FastAPI routers by [@christopherpestano](https://github.com/christopherpestano) in [#1586](https://github.com/pixeltable/pixeltable/pull/1586)
+* Note that Pixeltable Cloud is in Limited Beta by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1588](https://github.com/pixeltable/pixeltable/pull/1588)
+* Exclude Python virtual environments by default from archive packaging by [@aaron-siegel](https://github.com/aaron-siegel) in [#1582](https://github.com/pixeltable/pixeltable/pull/1582)
+* --host/--port for CLI and proxy daemons by [@mkornacker](https://github.com/mkornacker) in [#1587](https://github.com/pixeltable/pixeltable/pull/1587)
+* pxt recompute by [@mkornacker](https://github.com/mkornacker) in [#1589](https://github.com/pixeltable/pixeltable/pull/1589)
+* PXT-1353: pxt service update keeps stable port by [@mkornacker](https://github.com/mkornacker) in [#1579](https://github.com/pixeltable/pixeltable/pull/1579)
+* [PXT-1361] Fix unnecessary memory pressure when multiple insert plans are executed sequentially by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1592](https://github.com/pixeltable/pixeltable/pull/1592)
+* PXT-1352: Performance improvements for proxy queries by [@mkornacker](https://github.com/mkornacker) in [#1581](https://github.com/pixeltable/pixeltable/pull/1581)
+* Update dev dependencies for third-party SDKs by [@aaron-siegel](https://github.com/aaron-siegel) in [#1590](https://github.com/pixeltable/pixeltable/pull/1590)
+* Docs: fix the broken first run, delete orphan pages, repair nav by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1597](https://github.com/pixeltable/pixeltable/pull/1597)
+* [PXT-1348] Fix index diff management in schema update when redefining an index by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1580](https://github.com/pixeltable/pixeltable/pull/1580)
+* PXT-1359 Set root_path on hosted services so /docs can fetch its spec by [@amithadke](https://github.com/amithadke) in [#1601](https://github.com/pixeltable/pixeltable/pull/1601)
+* Drop db_name from the hosted database protocol by [@mkornacker](https://github.com/mkornacker) in [#1602](https://github.com/pixeltable/pixeltable/pull/1602)
+* Redact password in db connection string by [@mkornacker](https://github.com/mkornacker) in [#1596](https://github.com/pixeltable/pixeltable/pull/1596)
+* [PXT-1374] document_splitter should close pdfs properly by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1603](https://github.com/pixeltable/pixeltable/pull/1603)
+* Normalize kwarg order in FunctionCall deserialization by [@aaron-siegel](https://github.com/aaron-siegel) in [#1599](https://github.com/pixeltable/pixeltable/pull/1599)
+
+
+**Full Changelog**: https://github.com/pixeltable/pixeltable/compare/v0.7.5...v0.7.6
+
+---
+
+### v0.7.5
+
+**Released:** September 03, 2026  
+**Author:** [@aaron-siegel](https://github.com/aaron-siegel)  
+**View on GitHub:** [v0.7.5](https://github.com/pixeltable/pixeltable/releases/tag/v0.7.5)
+
+#### What's Changed
+* fix: lineage/history follow the active catalog by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1523](https://github.com/pixeltable/pixeltable/pull/1523)
+* [PXT-1327] Make /health endpoint async to avoid starvation under load by [@christopherpestano](https://github.com/christopherpestano) in [#1575](https://github.com/pixeltable/pixeltable/pull/1575)
+* Refactor `pxt db` CLI tests by [@aaron-siegel](https://github.com/aaron-siegel) in [#1576](https://github.com/pixeltable/pixeltable/pull/1576)
+* Docs overhaul for launch: TableModel first run, Cloud, and How it works by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1562](https://github.com/pixeltable/pixeltable/pull/1562)
+
+
+**Full Changelog**: https://github.com/pixeltable/pixeltable/compare/v0.7.4...v0.7.5
+
+---
+
+### v0.7.4
+
+**Released:** September 02, 2026  
+**Author:** [@aaron-siegel](https://github.com/aaron-siegel)  
+**View on GitHub:** [v0.7.4](https://github.com/pixeltable/pixeltable/releases/tag/v0.7.4)
+
+#### What's Changed
+* [PXT-880] Make table, column, and database identifiers case-insensitive by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1549](https://github.com/pixeltable/pixeltable/pull/1549)
+* pxt db by [@mkornacker](https://github.com/mkornacker) in [#1568](https://github.com/pixeltable/pixeltable/pull/1568)
+* Allow configuring SQLAlchemy pool size in Pixeltable config by [@aaron-siegel](https://github.com/aaron-siegel) in [#1572](https://github.com/pixeltable/pixeltable/pull/1572)
+* [PXT-1305] Ensure base table columns are in scope for view models by [@aaron-siegel](https://github.com/aaron-siegel) in [#1570](https://github.com/pixeltable/pixeltable/pull/1570)
+* PXT-1339: broken module eviction logic by [@mkornacker](https://github.com/mkornacker) in [#1574](https://github.com/pixeltable/pixeltable/pull/1574)
+
+
+**Full Changelog**: https://github.com/pixeltable/pixeltable/compare/v0.7.3...v0.7.4
+
+---
+
+### v0.7.3
+
+**Released:** August 31, 2026  
+**Author:** [@aaron-siegel](https://github.com/aaron-siegel)  
+**View on GitHub:** [v0.7.3](https://github.com/pixeltable/pixeltable/releases/tag/v0.7.3)
+
+#### What's Changed
+* Schema types are now non-nullable by default, following standard type conventions by [@aaron-siegel](https://github.com/aaron-siegel) in [#1528](https://github.com/pixeltable/pixeltable/pull/1528)
+* Reduce the pr (i.e. on push) test coverage to only static checks + slimtest by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1522](https://github.com/pixeltable/pixeltable/pull/1522)
+* fix(dashboard): show API error reason, not just HTTP 403 by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1524](https://github.com/pixeltable/pixeltable/pull/1524)
+* retry network transport errors by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1529](https://github.com/pixeltable/pixeltable/pull/1529)
+* Drive pixeltable log levels from config, so spawned processes inherit them by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1530](https://github.com/pixeltable/pixeltable/pull/1530)
+* fix(dashboard): read TableMetadata.indexes after #1518 rename by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1531](https://github.com/pixeltable/pixeltable/pull/1531)
+* Detailed error reporting from daemon in tests by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1533](https://github.com/pixeltable/pixeltable/pull/1533)
+* docs: Add Nebius Token Factory provider notebook by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1462](https://github.com/pixeltable/pixeltable/pull/1462)
+* [PXT-1269] Direct b-tree and embedding index support for operational tables by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1515](https://github.com/pixeltable/pixeltable/pull/1515)
+* Update Groq examples to openai/gpt-oss-20b by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1541](https://github.com/pixeltable/pixeltable/pull/1541)
+* Test harness for Pixeltable cloud by [@aaron-siegel](https://github.com/aaron-siegel) in [#1539](https://github.com/pixeltable/pixeltable/pull/1539)
+* [ docs ] Fix parsing error for AI skills page by [@apreshill](https://github.com/apreshill) in [#1509](https://github.com/pixeltable/pixeltable/pull/1509)
+* Avoid going on network in tests when possible by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1527](https://github.com/pixeltable/pixeltable/pull/1527)
+* slimtest target extended to include more core tests by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1540](https://github.com/pixeltable/pixeltable/pull/1540)
+* ConfigVar + FastAPIRouter for models by [@mkornacker](https://github.com/mkornacker) in [#1510](https://github.com/pixeltable/pixeltable/pull/1510)
+* retry ollama installation in CI by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1543](https://github.com/pixeltable/pixeltable/pull/1543)
+* Add cli for pxt secret  by [@amithadke](https://github.com/amithadke) in [#1544](https://github.com/pixeltable/pixeltable/pull/1544)
+* Fix merge queue by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1548](https://github.com/pixeltable/pixeltable/pull/1548)
+* include ubuntu + python 3.14 in pr checks by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1547](https://github.com/pixeltable/pixeltable/pull/1547)
+* PXT-1297: fix async teardown by [@mkornacker](https://github.com/mkornacker) in [#1535](https://github.com/pixeltable/pixeltable/pull/1535)
+* CI improvements by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1550](https://github.com/pixeltable/pixeltable/pull/1550)
+* Replace deprecated Nebius models by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1546](https://github.com/pixeltable/pixeltable/pull/1546)
+* Local file insertion for cloud hosted tables by [@aaron-siegel](https://github.com/aaron-siegel) in [#1545](https://github.com/pixeltable/pixeltable/pull/1545)
+* ci tool unit tests by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1534](https://github.com/pixeltable/pixeltable/pull/1534)
+* Various test fixes to run on cloud-hosted tables by [@aaron-siegel](https://github.com/aaron-siegel) in [#1553](https://github.com/pixeltable/pixeltable/pull/1553)
+* constraint the preshed version by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1554](https://github.com/pixeltable/pixeltable/pull/1554)
+* Operational tables: new schema features and better testing by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1538](https://github.com/pixeltable/pixeltable/pull/1538)
+* Allow iterators to be defined in modules with `from __future__ import annotations` [PXT-1179] by [@aaron-siegel](https://github.com/aaron-siegel) in [#1556](https://github.com/pixeltable/pixeltable/pull/1556)
+* More fixes for [cloud] tests by [@aaron-siegel](https://github.com/aaron-siegel) in [#1555](https://github.com/pixeltable/pixeltable/pull/1555)
+* pxt service by [@mkornacker](https://github.com/mkornacker) in [#1542](https://github.com/pixeltable/pixeltable/pull/1542)
+* Use aware timestamps as inputs to test_timestamp_btree by [@aaron-siegel](https://github.com/aaron-siegel) in [#1560](https://github.com/pixeltable/pixeltable/pull/1560)
+* Refactor fixtures for local/proxy/cloud test selection by [@aaron-siegel](https://github.com/aaron-siegel) in [#1563](https://github.com/pixeltable/pixeltable/pull/1563)
+* Enable `TableModelMeta` to work on Python 3.14+ without `from __future__ import annotations` by [@aaron-siegel](https://github.com/aaron-siegel) in [#1564](https://github.com/pixeltable/pixeltable/pull/1564)
+* Show reasonable error messages if a UDF or iterator can't be resolved on the cloud db by [@aaron-siegel](https://github.com/aaron-siegel) in [#1559](https://github.com/pixeltable/pixeltable/pull/1559)
+* Add uv_options to DatabaseConfig & refactor metadata.json by [@aaron-siegel](https://github.com/aaron-siegel) in [#1565](https://github.com/pixeltable/pixeltable/pull/1565)
+* [PXT-880] Add mixed-case schema objects to the test db dump by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1566](https://github.com/pixeltable/pixeltable/pull/1566)
+
+
+**Full Changelog**: https://github.com/pixeltable/pixeltable/compare/v0.7.2...v0.7.3
+
+---
+
+### v0.7.2
+
+**Released:** August 14, 2026  
+**Author:** [@aaron-siegel](https://github.com/aaron-siegel)  
+**View on GitHub:** [v0.7.2](https://github.com/pixeltable/pixeltable/releases/tag/v0.7.2)
+
+#### What's Changed
+* Remove support for Python 3.10 by [@aaron-siegel](https://github.com/aaron-siegel) in [#1508](https://github.com/pixeltable/pixeltable/pull/1508)
+* [PXT-1240] Table.add_btree_index(), stop adding b-tree indexes by default by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1472](https://github.com/pixeltable/pixeltable/pull/1472)
+* Add client side db name validation by [@amithadke](https://github.com/amithadke) in [#1496](https://github.com/pixeltable/pixeltable/pull/1496)
+* Local dashboard design system + sticky catalog switcher by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1513](https://github.com/pixeltable/pixeltable/pull/1513)
+* add timeout to cli invocations in tests by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1507](https://github.com/pixeltable/pixeltable/pull/1507)
+* Remove everything Reve-related by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1516](https://github.com/pixeltable/pixeltable/pull/1516)
+* Pixeltable daemon logs at DEBUG during tests by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1514](https://github.com/pixeltable/pixeltable/pull/1514)
+* [PXT-1295] Disable TestVideo.test_basic[proxy] on Windows by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1520](https://github.com/pixeltable/pixeltable/pull/1520)
+* Exclude most integration tests from merge queue by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1521](https://github.com/pixeltable/pixeltable/pull/1521)
+* Fix TestSchema.test_example() by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1525](https://github.com/pixeltable/pixeltable/pull/1525)
+* Test issues with Yolox by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1517](https://github.com/pixeltable/pixeltable/pull/1517)
+* Add a CI step to validate dependency bounds in pyproject.toml by [@aaron-siegel](https://github.com/aaron-siegel) in [#1503](https://github.com/pixeltable/pixeltable/pull/1503)
+* Altered syntax for index specification in table models by [@aaron-siegel](https://github.com/aaron-siegel) in [#1518](https://github.com/pixeltable/pixeltable/pull/1518)
+* Run TestVideo.test_basic with xfail on Windows by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1526](https://github.com/pixeltable/pixeltable/pull/1526)
+
+
+**Full Changelog**: https://github.com/pixeltable/pixeltable/compare/v0.7.1...v0.7.2
+
+---
+
+### v0.7.1
+
+**Released:** August 07, 2026  
+**Author:** [@aaron-siegel](https://github.com/aaron-siegel)  
+**View on GitHub:** [v0.7.1](https://github.com/pixeltable/pixeltable/releases/tag/v0.7.1)
+
+#### What's Changed
+* [PXT-1256] Shrink the user guide in our docs by [@apreshill](https://github.com/apreshill) in [#1492](https://github.com/pixeltable/pixeltable/pull/1492)
+* Add test timeouts by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1498](https://github.com/pixeltable/pixeltable/pull/1498)
+* bump random ops duration from 15 to 30 minutes in pr checks by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1495](https://github.com/pixeltable/pixeltable/pull/1495)
+* [PXT-1101] operational tables: rename "unversioned" to "operational" and "versioned" to "data versioned" by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1497](https://github.com/pixeltable/pixeltable/pull/1497)
+* rename data_versioned to is_data_versioned where appropriate by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1501](https://github.com/pixeltable/pixeltable/pull/1501)
+* Dependabot fixes 2026-07-23 by [@aaron-siegel](https://github.com/aaron-siegel) in [#1486](https://github.com/pixeltable/pixeltable/pull/1486)
+* stress-tests.yml: disable fail-fast by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1499](https://github.com/pixeltable/pixeltable/pull/1499)
+* Fixing CLI test failure (TestHealth) by [@mkornacker](https://github.com/mkornacker) in [#1505](https://github.com/pixeltable/pixeltable/pull/1505)
+* Move filecache_multiprocess_stress.py from scripts to tool by [@aaron-siegel](https://github.com/aaron-siegel) in [#1504](https://github.com/pixeltable/pixeltable/pull/1504)
+
+
+**Full Changelog**: https://github.com/pixeltable/pixeltable/compare/v0.7.0...v0.7.1
+
+---
+
+### v0.7.0
+
+**Released:** August 01, 2026  
+**Author:** [@aaron-siegel](https://github.com/aaron-siegel)  
+**View on GitHub:** [v0.7.0](https://github.com/pixeltable/pixeltable/releases/tag/v0.7.0)
+
+#### What's Changed
+* [PXT-1246] exclude ollama nb test from merge queue by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1471](https://github.com/pixeltable/pixeltable/pull/1471)
+* mark more network-dependent tests for retry by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1476](https://github.com/pixeltable/pixeltable/pull/1476)
+* [PXT-1247] Fix SAM3 segmentation with no detections by [@christopherpestano](https://github.com/christopherpestano) in [#1478](https://github.com/pixeltable/pixeltable/pull/1478)
+* [PXT-1236] get rid of caching in TableVersionHandle by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1464](https://github.com/pixeltable/pixeltable/pull/1464)
+* nightly github action uploads test reports as github artifacts by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1477](https://github.com/pixeltable/pixeltable/pull/1477)
+* update ci lint coverage by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1482](https://github.com/pixeltable/pixeltable/pull/1482)
+* Fix test_db_migration + more by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1484](https://github.com/pixeltable/pixeltable/pull/1484)
+* [PXT-960] alter column to change non-nullable type to nullable by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1450](https://github.com/pixeltable/pixeltable/pull/1450)
+* TableModel.diff_all() and TableModel.update_all() by [@aaron-siegel](https://github.com/aaron-siegel) in [#1479](https://github.com/pixeltable/pixeltable/pull/1479)
+* Handling pg server termination in xact retry logic. by [@mkornacker](https://github.com/mkornacker) in [#1473](https://github.com/pixeltable/pixeltable/pull/1473)
+* Update models used by deepseek test by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1489](https://github.com/pixeltable/pixeltable/pull/1489)
+* [PXT-1243] Migrate to pgvector 0.5.0 by [@christopherpestano](https://github.com/christopherpestano) in [#1488](https://github.com/pixeltable/pixeltable/pull/1488)
+* [PXT-1195] Parallelize CI test runs by [@christopherpestano](https://github.com/christopherpestano) in [#1395](https://github.com/pixeltable/pixeltable/pull/1395)
+* PXT-1227: View.compute() by [@mkornacker](https://github.com/mkornacker) in [#1475](https://github.com/pixeltable/pixeltable/pull/1475)
+* TableModes.update_all() bug fixes by [@mkornacker](https://github.com/mkornacker) in [#1490](https://github.com/pixeltable/pixeltable/pull/1490)
+* CLI commands: cwd/pwd by [@mkornacker](https://github.com/mkornacker) in [#1474](https://github.com/pixeltable/pixeltable/pull/1474)
+* Proxy mode test infra improvements by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1483](https://github.com/pixeltable/pixeltable/pull/1483)
+* [PXT-1236] Evict LRU entries from Catalog cache by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1481](https://github.com/pixeltable/pixeltable/pull/1481)
+* pxt schema commands by [@mkornacker](https://github.com/mkornacker) in [#1491](https://github.com/pixeltable/pixeltable/pull/1491)
+* Cloud-hosted databases: client SDK and CLI  by [@mkornacker](https://github.com/mkornacker) in [#1493](https://github.com/pixeltable/pixeltable/pull/1493)
+* Dashboard - multi-catalog browsing, pipeline inspector, table detail by [@mkornacker](https://github.com/mkornacker) in [#1494](https://github.com/pixeltable/pixeltable/pull/1494)
+
+
+**Full Changelog**: https://github.com/pixeltable/pixeltable/compare/v0.6.8...v0.7.0
+
+---
+
 ### v0.6.8
 
 **Released:** July 20, 2026  
@@ -632,613 +1478,6 @@ For the latest release information, visit our [GitHub Releases page](https://git
 
 
 **Full Changelog**: https://github.com/pixeltable/pixeltable/compare/v0.5.15...v0.5.16
-
----
-
-### v0.5.15
-
-**Released:** January 29, 2026  
-**Author:** [@aaron-siegel](https://github.com/aaron-siegel)  
-**View on GitHub:** [v0.5.15](https://github.com/pixeltable/pixeltable/releases/tag/v0.5.15)
-
-#### What's Changed
-* docs: update overview description and callout/footer styling by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1086](https://github.com/pixeltable/pixeltable/pull/1086)
-* Fix HF datasets rotten_tomatoes references in tests & notebook by [@aaron-siegel](https://github.com/aaron-siegel) in [#1089](https://github.com/pixeltable/pixeltable/pull/1089)
-* Gemini UDFs to use "rate limits" scheduler by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1092](https://github.com/pixeltable/pixeltable/pull/1092)
-* Allow dict/list config params to be specified as environment variables by [@aaron-siegel](https://github.com/aaron-siegel) in [#1091](https://github.com/pixeltable/pixeltable/pull/1091)
-* Minor Gemini UDF followup for safer get_retry_delay() by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1098](https://github.com/pixeltable/pixeltable/pull/1098)
-
-
-**Full Changelog**: https://github.com/pixeltable/pixeltable/compare/v0.5.14...v0.5.15
-
----
-
-### v0.5.14
-
-**Released:** January 24, 2026  
-**Author:** [@aaron-siegel](https://github.com/aaron-siegel)  
-**View on GitHub:** [v0.5.14](https://github.com/pixeltable/pixeltable/releases/tag/v0.5.14)
-
-#### What's Changed
-* Add RunwayML integration with UDFs for image and video generation by [@tiennguyentony](https://github.com/tiennguyentony) in [#1019](https://github.com/pixeltable/pixeltable/pull/1019)
-* Deployment and Use Cases Docs by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1043](https://github.com/pixeltable/pixeltable/pull/1043)
-* Transaction rollback by [@mkornacker](https://github.com/mkornacker) in [#1075](https://github.com/pixeltable/pixeltable/pull/1075)
-* [PXT-972] Bugfix: FrameIterator.set_pos() on videos with start_time \> 0 by [@aaron-siegel](https://github.com/aaron-siegel) in [#1082](https://github.com/pixeltable/pixeltable/pull/1082)
-* to_string() method on UUIDType by [@aaron-siegel](https://github.com/aaron-siegel) in [#1078](https://github.com/pixeltable/pixeltable/pull/1078)
-* CI and Makefile step to ensure notebooks have \>= 50% of their cells with outputs by [@aaron-siegel](https://github.com/aaron-siegel) in [#1073](https://github.com/pixeltable/pixeltable/pull/1073)
-* Regenerate all outputs for Reve integration notebook by [@apreshill](https://github.com/apreshill) in [#1071](https://github.com/pixeltable/pixeltable/pull/1071)
-* Apply ruff formatting to all notebooks by [@aaron-siegel](https://github.com/aaron-siegel) in [#1074](https://github.com/pixeltable/pixeltable/pull/1074)
-
-#### New Contributors
-* [@tiennguyentony](https://github.com/tiennguyentony) made their first contribution in [#1019](https://github.com/pixeltable/pixeltable/pull/1019)
-
-**Full Changelog**: https://github.com/pixeltable/pixeltable/compare/v0.5.13...v0.5.14
-
----
-
-### v0.5.13
-
-**Released:** January 22, 2026  
-**Author:** [@aaron-siegel](https://github.com/aaron-siegel)  
-**View on GitHub:** [v0.5.13](https://github.com/pixeltable/pixeltable/releases/tag/v0.5.13)
-
-#### What's Changed
-* rename reset_db fixture to uses_db by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1067](https://github.com/pixeltable/pixeltable/pull/1067)
-* Use '/' as path delimiter by [@amithadke](https://github.com/amithadke) in [#1055](https://github.com/pixeltable/pixeltable/pull/1055)
-* Temporarily disable progress reporting when verbosity \< 2 by [@aaron-siegel](https://github.com/aaron-siegel) in [#1079](https://github.com/pixeltable/pixeltable/pull/1079)
-* Follow up fixes for Path delimiter change by [@amithadke](https://github.com/amithadke) in [#1076](https://github.com/pixeltable/pixeltable/pull/1076)
-
-
-**Full Changelog**: https://github.com/pixeltable/pixeltable/compare/v0.5.12...v0.5.13
-
----
-
-### v0.5.12
-
-**Released:** January 17, 2026  
-**Author:** [@aaron-siegel](https://github.com/aaron-siegel)  
-**View on GitHub:** [v0.5.12](https://github.com/pixeltable/pixeltable/releases/tag/v0.5.12)
-
-#### What's Changed
-* Lint markdown in notebooks by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1033](https://github.com/pixeltable/pixeltable/pull/1033)
-* Adjust down max connections on OpenAI client by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1058](https://github.com/pixeltable/pixeltable/pull/1058)
-* [PXT-915] Gemini embedding UDFs by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#986](https://github.com/pixeltable/pixeltable/pull/986)
-* PXT-866 Add validation for version in pixeltable uri by [@amithadke](https://github.com/amithadke) in [#1048](https://github.com/pixeltable/pixeltable/pull/1048)
-* uuid7() udf by [@mkornacker](https://github.com/mkornacker) in [#1059](https://github.com/pixeltable/pixeltable/pull/1059)
-* [PXT-875] Disable performance test until it reliably passes by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1061](https://github.com/pixeltable/pixeltable/pull/1061)
-* Daemonize pgserver on Windows by [@aaron-siegel](https://github.com/aaron-siegel) in [#1057](https://github.com/pixeltable/pixeltable/pull/1057)
-* PXT-954: assertion in recompute_columns() for view column by [@mkornacker](https://github.com/mkornacker) in [#1064](https://github.com/pixeltable/pixeltable/pull/1064)
-* Remove obsolete mkdocs by [@aaron-siegel](https://github.com/aaron-siegel) in [#1056](https://github.com/pixeltable/pixeltable/pull/1056)
-* Working with blob storage nb by [@apreshill](https://github.com/apreshill) in [#977](https://github.com/pixeltable/pixeltable/pull/977)
-* PXT-961: correct support for alpha in draw_bounding_boxes() by [@mkornacker](https://github.com/mkornacker) in [#1068](https://github.com/pixeltable/pixeltable/pull/1068)
-* Notebook CI tweaks by [@aaron-siegel](https://github.com/aaron-siegel) in [#1069](https://github.com/pixeltable/pixeltable/pull/1069)
-* PXT-943: Rectify all indices in TableRestorer, not just embedding indices by [@aaron-siegel](https://github.com/aaron-siegel) in [#1066](https://github.com/pixeltable/pixeltable/pull/1066)
-* [PXT-955] Skip UDA evaluation if a required parameter is None by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1070](https://github.com/pixeltable/pixeltable/pull/1070)
-
-
-**Full Changelog**: https://github.com/pixeltable/pixeltable/compare/v0.5.11...v0.5.12
-
----
-
-### v0.5.11
-
-**Released:** January 13, 2026  
-**Author:** [@aaron-siegel](https://github.com/aaron-siegel)  
-**View on GitHub:** [v0.5.11](https://github.com/pixeltable/pixeltable/releases/tag/v0.5.11)
-
-#### What's Changed
-* [PXT-916] Store embedding indexes as halfvecs by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1007](https://github.com/pixeltable/pixeltable/pull/1007)
-* Add a "read only random ops" stress-tests job by [@aaron-siegel](https://github.com/aaron-siegel) in [#1047](https://github.com/pixeltable/pixeltable/pull/1047)
-* Streamline dev installation by [@aaron-siegel](https://github.com/aaron-siegel) in [#1046](https://github.com/pixeltable/pixeltable/pull/1046)
-* Add reruns by default to all cockroach test failures by [@aaron-siegel](https://github.com/aaron-siegel) in [#1053](https://github.com/pixeltable/pixeltable/pull/1053)
-* PXT-938: export_sql() by [@mkornacker](https://github.com/mkornacker) in [#1037](https://github.com/pixeltable/pixeltable/pull/1037)
-* Add cookbooks: SQL and Segmentation by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1038](https://github.com/pixeltable/pixeltable/pull/1038)
-* [PXT-629] Update plan is incomplete by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1044](https://github.com/pixeltable/pixeltable/pull/1044)
-
-
-**Full Changelog**: https://github.com/pixeltable/pixeltable/compare/v0.5.10...v0.5.11
-
----
-
-### v0.5.10
-
-**Released:** January 10, 2026  
-**Author:** [@aaron-siegel](https://github.com/aaron-siegel)  
-**View on GitHub:** [v0.5.10](https://github.com/pixeltable/pixeltable/releases/tag/v0.5.10)
-
-#### What's Changed
-* Adding ipywidgets to dev dependencies by [@mkornacker](https://github.com/mkornacker) in [#1027](https://github.com/pixeltable/pixeltable/pull/1027)
-* Add a seed to TestSample.test_sample_basic_f by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1040](https://github.com/pixeltable/pixeltable/pull/1040)
-* Twelvelabs notebook by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1013](https://github.com/pixeltable/pixeltable/pull/1013)
-* Readme Updates by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1041](https://github.com/pixeltable/pixeltable/pull/1041)
-* Proper configurability for spaCy models by [@aaron-siegel](https://github.com/aaron-siegel) in [#1039](https://github.com/pixeltable/pixeltable/pull/1039)
-* Various import fixes by [@aaron-siegel](https://github.com/aaron-siegel) in [#1042](https://github.com/pixeltable/pixeltable/pull/1042)
-* PXT-875 Run perf tests on a dedicated larger runner by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1024](https://github.com/pixeltable/pixeltable/pull/1024)
-
-
-**Full Changelog**: https://github.com/pixeltable/pixeltable/compare/v0.5.9...v0.5.10
-
----
-
-### v0.5.9
-
-**Released:** December 30, 2025  
-**Author:** [@aaron-siegel](https://github.com/aaron-siegel)  
-**View on GitHub:** [v0.5.9](https://github.com/pixeltable/pixeltable/releases/tag/v0.5.9)
-
-#### What's Changed
-* Bedrock invoke_model() udf by [@mkornacker](https://github.com/mkornacker) in [#1018](https://github.com/pixeltable/pixeltable/pull/1018)
-* [PXT-765] Support for Office Formats as part of Document Type through MarkdownIT by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#960](https://github.com/pixeltable/pixeltable/pull/960)
-* HF DetrForSegmentation by [@mkornacker](https://github.com/mkornacker) in [#1020](https://github.com/pixeltable/pixeltable/pull/1020)
-* Image2Image: Updated HF.py to use AutoPipelineForImage2Image and Cookbook by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1025](https://github.com/pixeltable/pixeltable/pull/1025)
-* Fixed broken tutorial links. by [@joerg84](https://github.com/joerg84) in [#1026](https://github.com/pixeltable/pixeltable/pull/1026)
-* Allow `similarity(image=...)` to accept a filename or URL instead of a PIL image object by [@aaron-siegel](https://github.com/aaron-siegel) in [#1023](https://github.com/pixeltable/pixeltable/pull/1023)
-* docs(cookbook): add MCP tool calling section to LLM tool calling guide by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1021](https://github.com/pixeltable/pixeltable/pull/1021)
-* PXT-928: Export Json columns to parquet as pa.struct by [@mkornacker](https://github.com/mkornacker) in [#1017](https://github.com/pixeltable/pixeltable/pull/1017)
-* removing psutil by [@mkornacker](https://github.com/mkornacker) in [#1031](https://github.com/pixeltable/pixeltable/pull/1031)
-* Use head() instead of collect() in test_add_column_to_view by [@aaron-siegel](https://github.com/aaron-siegel) in [#1022](https://github.com/pixeltable/pixeltable/pull/1022)
-* disable progress reporting in Jupyter if ipywidgets is not installed by [@mkornacker](https://github.com/mkornacker) in [#1032](https://github.com/pixeltable/pixeltable/pull/1032)
-
-#### New Contributors
-* [@joerg84](https://github.com/joerg84) made their first contribution in [#1026](https://github.com/pixeltable/pixeltable/pull/1026)
-
-**Full Changelog**: https://github.com/pixeltable/pixeltable/compare/v0.5.8...v0.5.9
-
----
-
-### v0.5.8
-
-**Released:** December 20, 2025  
-**Author:** [@aaron-siegel](https://github.com/aaron-siegel)  
-**View on GitHub:** [v0.5.8](https://github.com/pixeltable/pixeltable/releases/tag/v0.5.8)
-
-#### What's Changed
-* Use high performance endpoint for Tigris by [@apreshill](https://github.com/apreshill) in [#1011](https://github.com/pixeltable/pixeltable/pull/1011)
-* Merge Table.add_embedding_index examples by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1014](https://github.com/pixeltable/pixeltable/pull/1014)
-* Notebook fixes & some cleanup by [@aaron-siegel](https://github.com/aaron-siegel) in [#1010](https://github.com/pixeltable/pixeltable/pull/1010)
-* Progress tracker by [@mkornacker](https://github.com/mkornacker) in [#956](https://github.com/pixeltable/pixeltable/pull/956)
-* [PXT-925] Fix spurious exception when `if_not_exists='ignore'` is used with a missing parent dir by [@aaron-siegel](https://github.com/aaron-siegel) in [#1015](https://github.com/pixeltable/pixeltable/pull/1015)
-* Improve primary key error message by [@aaron-siegel](https://github.com/aaron-siegel) in [#1016](https://github.com/pixeltable/pixeltable/pull/1016)
-
-
-**Full Changelog**: https://github.com/pixeltable/pixeltable/compare/v0.5.7...v0.5.8
-
----
-
-### v0.5.7
-
-**Released:** December 18, 2025  
-**Author:** [@aaron-siegel](https://github.com/aaron-siegel)  
-**View on GitHub:** [v0.5.7](https://github.com/pixeltable/pixeltable/releases/tag/v0.5.7)
-
-#### What's Changed
-* Fix a bug in rag-demo.ipynb by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#996](https://github.com/pixeltable/pixeltable/pull/996)
-* Fixes the errant `/datastore/` url in the Reve docstrings by [@apreshill](https://github.com/apreshill) in [#999](https://github.com/pixeltable/pixeltable/pull/999)
-* Remove custom-iterators.ipynb from docs for now, and clean up docs.json by [@aaron-siegel](https://github.com/aaron-siegel) in [#997](https://github.com/pixeltable/pixeltable/pull/997)
-* [PXT-921] Skip test_create_video_table on cockroachdb by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#1002](https://github.com/pixeltable/pixeltable/pull/1002)
-* Add iterators cookbook with all 6 built-in iterators by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1000](https://github.com/pixeltable/pixeltable/pull/1000)
-* PXT 910 Add rerun options to presigned url tests by [@amithadke](https://github.com/amithadke) in [#1006](https://github.com/pixeltable/pixeltable/pull/1006)
-* docs: add presigned_url to S3 cookbook and update SDK docs by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1004](https://github.com/pixeltable/pixeltable/pull/1004)
-* docs(providers): add Tigris example notebook by [@Xe](https://github.com/Xe) in [#998](https://github.com/pixeltable/pixeltable/pull/998)
-* docs: update Mintlify theme colors and styling by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#1008](https://github.com/pixeltable/pixeltable/pull/1008)
-* Add `pxt.Binary` type to type system; `bytes` support in JSON; working Gemini 3 Pro by [@aaron-siegel](https://github.com/aaron-siegel) in [#1001](https://github.com/pixeltable/pixeltable/pull/1001)
-* Support audio and video embedding indices by [@aaron-siegel](https://github.com/aaron-siegel) in [#990](https://github.com/pixeltable/pixeltable/pull/990)
-
-
-**Full Changelog**: https://github.com/pixeltable/pixeltable/compare/v0.5.6...v0.5.7
-
----
-
-### v0.5.6
-
-**Released:** December 15, 2025  
-**Author:** [@aaron-siegel](https://github.com/aaron-siegel)  
-**View on GitHub:** [v0.5.6](https://github.com/pixeltable/pixeltable/releases/tag/v0.5.6)
-
-#### What's Changed
-* [PXT-892] Support variable framerate in FrameIterator by [@aaron-siegel](https://github.com/aaron-siegel) in [#961](https://github.com/pixeltable/pixeltable/pull/961)
-* [PXT-875] Define GRAFANA_INSTANCE_ID for the perf job by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#989](https://github.com/pixeltable/pixeltable/pull/989)
-* [PXT-399] Remove pymupdf as a dependency by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#981](https://github.com/pixeltable/pixeltable/pull/981)
-* Docs Cleanup + Cookbooks + Versioning/Lineage + Production for Workshop by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#964](https://github.com/pixeltable/pixeltable/pull/964)
-* Iterators Refactor Part 1 by [@aaron-siegel](https://github.com/aaron-siegel) in [#992](https://github.com/pixeltable/pixeltable/pull/992)
-* Update documentation for iterators and aggregate functions by [@aaron-siegel](https://github.com/aaron-siegel) in [#995](https://github.com/pixeltable/pixeltable/pull/995)
-* PXT-910 Add presigned_url udf by [@amithadke](https://github.com/amithadke) in [#991](https://github.com/pixeltable/pixeltable/pull/991)
-
-
-**Full Changelog**: https://github.com/pixeltable/pixeltable/compare/v0.5.5...v0.5.6
-
----
-
-### v0.5.5
-
-**Released:** December 11, 2025  
-**Author:** [@aaron-siegel](https://github.com/aaron-siegel)  
-**View on GitHub:** [v0.5.5](https://github.com/pixeltable/pixeltable/releases/tag/v0.5.5)
-
-#### What's Changed
-* Multimodal support for Gemini `generate_content()` by [@aaron-siegel](https://github.com/aaron-siegel) in [#983](https://github.com/pixeltable/pixeltable/pull/983)
-* PXT-903 Add UUID in pixeltable types  by [@amithadke](https://github.com/amithadke) in [#979](https://github.com/pixeltable/pixeltable/pull/979)
-* PXT-905/907: clean up handling of Huggingface datasets by [@mkornacker](https://github.com/mkornacker) in [#984](https://github.com/pixeltable/pixeltable/pull/984)
-* Twelve Labs multimodal embeddings support by [@aaron-siegel](https://github.com/aaron-siegel) in [#987](https://github.com/pixeltable/pixeltable/pull/987)
-
-
-**Full Changelog**: https://github.com/pixeltable/pixeltable/compare/v0.5.4...v0.5.5
-
----
-
-### v0.5.4
-
-**Released:** December 09, 2025  
-**Author:** [@aaron-siegel](https://github.com/aaron-siegel)  
-**View on GitHub:** [v0.5.4](https://github.com/pixeltable/pixeltable/releases/tag/v0.5.4)
-
-#### What's Changed
-* [PXT-645] Support more numpy dtypes for Array by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#940](https://github.com/pixeltable/pixeltable/pull/940)
-* Add working-with-voyageai tutorial notebook by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#978](https://github.com/pixeltable/pixeltable/pull/978)
-* StringSplitter docstring fix plus test by [@mkornacker](https://github.com/mkornacker) in [#980](https://github.com/pixeltable/pixeltable/pull/980)
-* [PXT-875] performance test for openai endpoints by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#963](https://github.com/pixeltable/pixeltable/pull/963)
-* Restructuring of docs site and repo by [@aaron-siegel](https://github.com/aaron-siegel) in [#982](https://github.com/pixeltable/pixeltable/pull/982)
-
-
-**Full Changelog**: https://github.com/pixeltable/pixeltable/compare/v0.5.3...v0.5.4
-
----
-
-### v0.5.3
-
-**Released:** December 04, 2025  
-**Author:** [@aaron-siegel](https://github.com/aaron-siegel)  
-**View on GitHub:** [v0.5.3](https://github.com/pixeltable/pixeltable/releases/tag/v0.5.3)
-
-#### What's Changed
-* PXT-872 Support count() with sample and group by clause. by [@amithadke](https://github.com/amithadke) in [#955](https://github.com/pixeltable/pixeltable/pull/955)
-* Add VOYAGE_API_KEY to CI and configuration.mdx; update uv.lock doctools reference by [@aaron-siegel](https://github.com/aaron-siegel) in [#976](https://github.com/pixeltable/pixeltable/pull/976)
-* Fal.ai Integration by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#959](https://github.com/pixeltable/pixeltable/pull/959)
-
-
-**Full Changelog**: https://github.com/pixeltable/pixeltable/compare/v0.5.2...v0.5.3
-
----
-
-### v0.5.2
-
-**Released:** December 03, 2025  
-**Author:** [@aaron-siegel](https://github.com/aaron-siegel)  
-**View on GitHub:** [v0.5.2](https://github.com/pixeltable/pixeltable/releases/tag/v0.5.2)
-
-#### What's Changed
-* Use database schemas and search_path for test isolation in parallel runs by [@amithadke](https://github.com/amithadke) in [#953](https://github.com/pixeltable/pixeltable/pull/953)
-* Working CI for Cockroach by [@aaron-siegel](https://github.com/aaron-siegel) in [#906](https://github.com/pixeltable/pixeltable/pull/906)
-* Fix internal documentation links by [@aaron-siegel](https://github.com/aaron-siegel) in [#954](https://github.com/pixeltable/pixeltable/pull/954)
-* [PXT-886] Fix a bug in RateLimitsScheduler's error handling by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#951](https://github.com/pixeltable/pixeltable/pull/951)
-* [PXT-786] Development Guide by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#958](https://github.com/pixeltable/pixeltable/pull/958)
-* Add Reve integration notebook by [@apreshill](https://github.com/apreshill) in [#939](https://github.com/pixeltable/pixeltable/pull/939)
-* Adds support for Voyage AI embeddings and rerankers. by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#962](https://github.com/pixeltable/pixeltable/pull/962)
-* Some rough-edges features/improvements by [@mkornacker](https://github.com/mkornacker) in [#967](https://github.com/pixeltable/pixeltable/pull/967)
-* [PXT-908] Ensure that generated Gemini videos have sound by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#973](https://github.com/pixeltable/pixeltable/pull/973)
-* PXT-904: add MIME type for object uploads by [@mkornacker](https://github.com/mkornacker) in [#971](https://github.com/pixeltable/pixeltable/pull/971)
-* Update uv.lock by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#974](https://github.com/pixeltable/pixeltable/pull/974)
-* Add uv.lock validation to the pr tests by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#975](https://github.com/pixeltable/pixeltable/pull/975)
-* Documentation and config updates by [@aaron-siegel](https://github.com/aaron-siegel) in [#972](https://github.com/pixeltable/pixeltable/pull/972)
-
-
-**Full Changelog**: https://github.com/pixeltable/pixeltable/compare/v0.5.1...v0.5.2
-
----
-
-### v0.5.1
-
-**Released:** November 19, 2025  
-**Author:** [@aaron-siegel](https://github.com/aaron-siegel)  
-**View on GitHub:** [v0.5.1](https://github.com/pixeltable/pixeltable/releases/tag/v0.5.1)
-
-#### What's Changed
-* Add TableVersionMd.from_dict and update publish to use objects instead of dicts by [@amithadke](https://github.com/amithadke) in [#944](https://github.com/pixeltable/pixeltable/pull/944)
-* Publishing existing version returns 201, 204 does not allow any content to be sent back in body. by [@amithadke](https://github.com/amithadke) in [#948](https://github.com/pixeltable/pixeltable/pull/948)
-* Replace StorageDestination with StorageTarget by [@amithadke](https://github.com/amithadke) in [#947](https://github.com/pixeltable/pixeltable/pull/947)
-* Missing converter for schema change in PR 932 by [@mkornacker](https://github.com/mkornacker) in [#949](https://github.com/pixeltable/pixeltable/pull/949)
-
-
-**Full Changelog**: https://github.com/pixeltable/pixeltable/compare/v0.5.0...v0.5.1
-
----
-
-### v0.5.0
-
-**Released:** November 18, 2025  
-**Author:** [@aaron-siegel](https://github.com/aaron-siegel)  
-**View on GitHub:** [v0.5.0](https://github.com/pixeltable/pixeltable/releases/tag/v0.5.0)
-
-#### What's Changed
-* Data sharing docs by [@apreshill](https://github.com/apreshill) in [#931](https://github.com/pixeltable/pixeltable/pull/931)
-* Numerous documentation fixes by [@aaron-siegel](https://github.com/aaron-siegel) in [#933](https://github.com/pixeltable/pixeltable/pull/933)
-* PXT-846: FrameIterator(keyframes_only: bool) by [@mkornacker](https://github.com/mkornacker) in [#934](https://github.com/pixeltable/pixeltable/pull/934)
-* [PXT-809] Improve OpenAI rate limiting by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#912](https://github.com/pixeltable/pixeltable/pull/912)
-* Multi-phase drop_table() by [@mkornacker](https://github.com/mkornacker) in [#932](https://github.com/pixeltable/pixeltable/pull/932)
-* Streamline Makefile by [@aaron-siegel](https://github.com/aaron-siegel) in [#937](https://github.com/pixeltable/pixeltable/pull/937)
-* Changes to protocol to handle publishing existing version           by [@amithadke](https://github.com/amithadke) in [#938](https://github.com/pixeltable/pixeltable/pull/938)
-* PXT-871: == None filter doesn't work correctly on an array column by [@mkornacker](https://github.com/mkornacker) in [#941](https://github.com/pixeltable/pixeltable/pull/941)
-* More documentation improvements by [@aaron-siegel](https://github.com/aaron-siegel) in [#936](https://github.com/pixeltable/pixeltable/pull/936)
-* Circularity detection in view creation with if_exists='replace' by [@aaron-siegel](https://github.com/aaron-siegel) in [#942](https://github.com/pixeltable/pixeltable/pull/942)
-* Add Tigris integration by [@Xe](https://github.com/Xe) in [#935](https://github.com/pixeltable/pixeltable/pull/935)
-* Improvements to notebook documentation by [@aaron-siegel](https://github.com/aaron-siegel) in [#943](https://github.com/pixeltable/pixeltable/pull/943)
-* Improvements to retriable errors detection in RequestRateScheduler by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#922](https://github.com/pixeltable/pixeltable/pull/922)
-* Rename `DataFrame` to `Query` and `DataFrameResultSet` to `ResultSet` by [@aaron-siegel](https://github.com/aaron-siegel) in [#902](https://github.com/pixeltable/pixeltable/pull/902)
-* PXT-873: t.sample() fails on externalized array data by [@mkornacker](https://github.com/mkornacker) in [#945](https://github.com/pixeltable/pixeltable/pull/945)
-
-#### New Contributors
-* [@Xe](https://github.com/Xe) made their first contribution in [#935](https://github.com/pixeltable/pixeltable/pull/935)
-
-**Full Changelog**: https://github.com/pixeltable/pixeltable/compare/v0.4.24...v0.5.0
-
----
-
-### v0.4.24
-
-**Released:** November 12, 2025  
-**Author:** [@aaron-siegel](https://github.com/aaron-siegel)  
-**View on GitHub:** [v0.4.24](https://github.com/pixeltable/pixeltable/releases/tag/v0.4.24)
-
-#### What's Changed
-* Update imagen model in tests and docs (3.0 is deprecated) by [@aaron-siegel](https://github.com/aaron-siegel) in [#929](https://github.com/pixeltable/pixeltable/pull/929)
-* Allow hyphens in table and dir names by [@aaron-siegel](https://github.com/aaron-siegel) in [#926](https://github.com/pixeltable/pixeltable/pull/926)
-* Skip download when replicating the same version of a table a second time by [@aaron-siegel](https://github.com/aaron-siegel) in [#927](https://github.com/pixeltable/pixeltable/pull/927)
-* Several fixes and improvements for data sharing by [@aaron-siegel](https://github.com/aaron-siegel) in [#928](https://github.com/pixeltable/pixeltable/pull/928)
-* PXT-862: bug fix for drop_table() by [@mkornacker](https://github.com/mkornacker) in [#930](https://github.com/pixeltable/pixeltable/pull/930)
-* Various docs updates by [@aaron-siegel](https://github.com/aaron-siegel) in [#923](https://github.com/pixeltable/pixeltable/pull/923)
-
-
-**Full Changelog**: https://github.com/pixeltable/pixeltable/compare/v0.4.23...v0.4.24
-
----
-
-### v0.4.23
-
-**Released:** November 11, 2025  
-**Author:** [@aaron-siegel](https://github.com/aaron-siegel)  
-**View on GitHub:** [v0.4.23](https://github.com/pixeltable/pixeltable/releases/tag/v0.4.23)
-
-#### What's Changed
-* Add PIXELTABLE_API_KEY to CI environment by [@aaron-siegel](https://github.com/aaron-siegel) in [#914](https://github.com/pixeltable/pixeltable/pull/914)
-* `create_store_tbls: bool` option in Catalog.create_replica() by [@aaron-siegel](https://github.com/aaron-siegel) in [#916](https://github.com/pixeltable/pixeltable/pull/916)
-* [PXT-380] Remove NamedFunction object and related code in named_function.py by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#911](https://github.com/pixeltable/pixeltable/pull/911)
-* Switch to new random ops script in CI by [@aaron-siegel](https://github.com/aaron-siegel) in [#909](https://github.com/pixeltable/pixeltable/pull/909)
-* [PXT-799] Allow setting `fps` greater than the framerate of the video in `FrameIterator` by [@aaron-siegel](https://github.com/aaron-siegel) in [#918](https://github.com/pixeltable/pixeltable/pull/918)
-* Intelligible error message when replicating a view of an existing original base table by [@aaron-siegel](https://github.com/aaron-siegel) in [#897](https://github.com/pixeltable/pixeltable/pull/897)
-* [PXT-837] Support creating/inserting directly from an existing Table by [@aaron-siegel](https://github.com/aaron-siegel) in [#919](https://github.com/pixeltable/pixeltable/pull/919)
-* Add parameters to `make stresstest` by [@aaron-siegel](https://github.com/aaron-siegel) in [#920](https://github.com/pixeltable/pixeltable/pull/920)
-* Introduce "anchor tables" in TableVersion(Handle) for live replicas; working pull() by [@aaron-siegel](https://github.com/aaron-siegel) in [#917](https://github.com/pixeltable/pixeltable/pull/917)
-* Time travel for view over snapshot; replicas of view over snapshot by [@aaron-siegel](https://github.com/aaron-siegel) in [#924](https://github.com/pixeltable/pixeltable/pull/924)
-* Proper display of embeddings by [@aaron-siegel](https://github.com/aaron-siegel) in [#925](https://github.com/pixeltable/pixeltable/pull/925)
-
-
-**Full Changelog**: https://github.com/pixeltable/pixeltable/compare/v0.4.22...v0.4.23
-
----
-
-### v0.4.22
-
-**Released:** November 04, 2025  
-**Author:** [@aaron-siegel](https://github.com/aaron-siegel)  
-**View on GitHub:** [v0.4.22](https://github.com/pixeltable/pixeltable/releases/tag/v0.4.22)
-
-#### What's Changed
-* Manage `additional_md` from Catalog, rather than TableVersion by [@aaron-siegel](https://github.com/aaron-siegel) in [#913](https://github.com/pixeltable/pixeltable/pull/913)
-
-
-**Full Changelog**: https://github.com/pixeltable/pixeltable/compare/v0.4.21...v0.4.22
-
----
-
-### v0.4.21
-
-**Released:** November 03, 2025  
-**Author:** [@aaron-siegel](https://github.com/aaron-siegel)  
-**View on GitHub:** [v0.4.21](https://github.com/pixeltable/pixeltable/releases/tag/v0.4.21)
-
-#### What's Changed
-* Hotfix for bug when publishing older versions of a table by [@aaron-siegel](https://github.com/aaron-siegel) in [#910](https://github.com/pixeltable/pixeltable/pull/910)
-
-
-**Full Changelog**: https://github.com/pixeltable/pixeltable/compare/v0.4.20...v0.4.21
-
----
-
-### v0.4.20
-
-**Released:** November 03, 2025  
-**Author:** [@aaron-siegel](https://github.com/aaron-siegel)  
-**View on GitHub:** [v0.4.20](https://github.com/pixeltable/pixeltable/releases/tag/v0.4.20)
-
-#### What's Changed
-* pyscenedetect udfs by [@mkornacker](https://github.com/mkornacker) in [#899](https://github.com/pixeltable/pixeltable/pull/899)
-* CockroachDB fixes + CI target by [@aaron-siegel](https://github.com/aaron-siegel) in [#900](https://github.com/pixeltable/pixeltable/pull/900)
-* Add protocol for replica operations. by [@amithadke](https://github.com/amithadke) in [#819](https://github.com/pixeltable/pixeltable/pull/819)
-* [PXT-822, PXT-674] Fix for querying snapshots of tables with unstored columns by [@aaron-siegel](https://github.com/aaron-siegel) in [#895](https://github.com/pixeltable/pixeltable/pull/895)
-* Switch to using random_tbl_ops_2 in stress-tests by [@aaron-siegel](https://github.com/aaron-siegel) in [#898](https://github.com/pixeltable/pixeltable/pull/898)
-* Fix nondeterminism in unit test by [@aaron-siegel](https://github.com/aaron-siegel) in [#905](https://github.com/pixeltable/pixeltable/pull/905)
-* [PXT-817] UDFs for reve.com by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#901](https://github.com/pixeltable/pixeltable/pull/901)
-* [PXT-826] Refactor index creation logic by [@aaron-siegel](https://github.com/aaron-siegel) in [#908](https://github.com/pixeltable/pixeltable/pull/908)
-* UV_OPTS in Makefile by [@aaron-siegel](https://github.com/aaron-siegel) in [#896](https://github.com/pixeltable/pixeltable/pull/896)
-* Ignore additional_mds when checking table or table version metadata by [@amithadke](https://github.com/amithadke) in [#903](https://github.com/pixeltable/pixeltable/pull/903)
-* [PXT-786] push() and pull() implementations by [@amithadke](https://github.com/amithadke) in [#907](https://github.com/pixeltable/pixeltable/pull/907)
-
-
-**Full Changelog**: https://github.com/pixeltable/pixeltable/compare/v0.4.19...v0.4.20
-
----
-
-### v0.4.19
-
-**Released:** October 29, 2025  
-**Author:** [@aaron-siegel](https://github.com/aaron-siegel)  
-**View on GitHub:** [v0.4.19](https://github.com/pixeltable/pixeltable/releases/tag/v0.4.19)
-
-#### What's Changed
-* Add image recipes to cookbook by [@apreshill](https://github.com/apreshill) in [#857](https://github.com/pixeltable/pixeltable/pull/857)
-* Add display-name to CI matrix (prep for testing global media destination) by [@aaron-siegel](https://github.com/aaron-siegel) in [#879](https://github.com/pixeltable/pixeltable/pull/879)
-* Enable all media destinations in CI by [@aaron-siegel](https://github.com/aaron-siegel) in [#876](https://github.com/pixeltable/pixeltable/pull/876)
-* [PXT-814] UDF to encode a numpy array to an audio file by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#881](https://github.com/pixeltable/pixeltable/pull/881)
-* Convert notebooks to use YAML frontmatter and fix formatting issues by [@goodlux](https://github.com/goodlux) in [#880](https://github.com/pixeltable/pixeltable/pull/880)
-* Rename a public constant by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#884](https://github.com/pixeltable/pixeltable/pull/884)
-* Multi-phase create_table() by [@mkornacker](https://github.com/mkornacker) in [#854](https://github.com/pixeltable/pixeltable/pull/854)
-* Initial integration of TwelveLabs Embed API by [@mkornacker](https://github.com/mkornacker) in [#885](https://github.com/pixeltable/pixeltable/pull/885)
-* Fix `pxt.__version__` by [@aaron-siegel](https://github.com/aaron-siegel) in [#887](https://github.com/pixeltable/pixeltable/pull/887)
-* Update many error messages for consistency by [@aaron-siegel](https://github.com/aaron-siegel) in [#869](https://github.com/pixeltable/pixeltable/pull/869)
-* Replace `Optional[T]` with `T | None` (Python 3.10 style) throughout the codebase by [@aaron-siegel](https://github.com/aaron-siegel) in [#888](https://github.com/pixeltable/pixeltable/pull/888)
-* Docs-related updates to Makefile and pyproject by [@aaron-siegel](https://github.com/aaron-siegel) in [#889](https://github.com/pixeltable/pixeltable/pull/889)
-* [PXT-685] Add `recompute_columns()` to computed columns fundamentals notebook by [@aaron-siegel](https://github.com/aaron-siegel) in [#892](https://github.com/pixeltable/pixeltable/pull/892)
-* [PXT-811, PXT-812] Improve two error messages with helpful hints by [@aaron-siegel](https://github.com/aaron-siegel) in [#891](https://github.com/pixeltable/pixeltable/pull/891)
-* Revert two uses of `Optional` in unit tests by [@aaron-siegel](https://github.com/aaron-siegel) in [#893](https://github.com/pixeltable/pixeltable/pull/893)
-* Dependency updates for Python 3.14 by [@aaron-siegel](https://github.com/aaron-siegel) in [#894](https://github.com/pixeltable/pixeltable/pull/894)
-* Azure support by [@aaron-siegel](https://github.com/aaron-siegel) in [#886](https://github.com/pixeltable/pixeltable/pull/886)
-* Default media destination as configuration parameter by [@aaron-siegel](https://github.com/aaron-siegel) in [#883](https://github.com/pixeltable/pixeltable/pull/883)
-
-
-**Full Changelog**: https://github.com/pixeltable/pixeltable/compare/v0.4.18...v0.4.19
-
----
-
-### v0.4.18
-
-**Released:** October 22, 2025  
-**Author:** [@aaron-siegel](https://github.com/aaron-siegel)  
-**View on GitHub:** [v0.4.18](https://github.com/pixeltable/pixeltable/releases/tag/v0.4.18)
-
-#### What's Changed
-* Updates to nightly.yml by [@aaron-siegel](https://github.com/aaron-siegel) in [#866](https://github.com/pixeltable/pixeltable/pull/866)
-* Streamline CI configs on PRs by [@aaron-siegel](https://github.com/aaron-siegel) in [#858](https://github.com/pixeltable/pixeltable/pull/858)
-* Update WhisperX to \>=3.7 and enable for Python 3.13 by [@aaron-siegel](https://github.com/aaron-siegel) in [#860](https://github.com/pixeltable/pixeltable/pull/860)
-* elements parameter for DocSplitter by [@mkornacker](https://github.com/mkornacker) in [#865](https://github.com/pixeltable/pixeltable/pull/865)
-* Fix examples docstring for add_embedding_index() by [@aaron-siegel](https://github.com/aaron-siegel) in [#871](https://github.com/pixeltable/pixeltable/pull/871)
-* Improvements to random_tbl_ops script by [@aaron-siegel](https://github.com/aaron-siegel) in [#868](https://github.com/pixeltable/pixeltable/pull/868)
-* Enforce `numpy\>=2.2` by [@aaron-siegel](https://github.com/aaron-siegel) in [#872](https://github.com/pixeltable/pixeltable/pull/872)
-* Segmentation-related improvements by [@mkornacker](https://github.com/mkornacker) in [#873](https://github.com/pixeltable/pixeltable/pull/873)
-* Randomize the behavior of `sample()` in the case `seed=None` by [@aaron-siegel](https://github.com/aaron-siegel) in [#828](https://github.com/pixeltable/pixeltable/pull/828)
-* [PXT-729] Documentation deploy scripts for Mintlify website and local development by [@goodlux](https://github.com/goodlux) in [#867](https://github.com/pixeltable/pixeltable/pull/867)
-* Properly reconstruct btree and vector indices when a replica is restored by [@aaron-siegel](https://github.com/aaron-siegel) in [#875](https://github.com/pixeltable/pixeltable/pull/875)
-* Fix various errors and typos in README and the notebooks by [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) in [#877](https://github.com/pixeltable/pixeltable/pull/877)
-* UDFs for Hugging Face Auto model integrations by [@aaron-siegel](https://github.com/aaron-siegel) in [#870](https://github.com/pixeltable/pixeltable/pull/870)
-
-#### New Contributors
-* [@sergey-mkhitaryan](https://github.com/sergey-mkhitaryan) made their first contribution in [#877](https://github.com/pixeltable/pixeltable/pull/877)
-
-**Full Changelog**: https://github.com/pixeltable/pixeltable/compare/v0.4.17...v0.4.18
-
----
-
-### v0.4.17
-
-**Released:** October 16, 2025  
-**Author:** [@aaron-siegel](https://github.com/aaron-siegel)  
-**View on GitHub:** [v0.4.17](https://github.com/pixeltable/pixeltable/releases/tag/v0.4.17)
-
-#### What's Changed
-* Update model used by Together AI tests by [@aaron-siegel](https://github.com/aaron-siegel) in [#846](https://github.com/pixeltable/pixeltable/pull/846)
-* Fix broken links at the bottom of basics notebook by [@apreshill](https://github.com/apreshill) in [#844](https://github.com/pixeltable/pixeltable/pull/844)
-* Retry failed notebook tests once in CI by [@aaron-siegel](https://github.com/aaron-siegel) in [#830](https://github.com/pixeltable/pixeltable/pull/830)
-* feat(storage): add Backblaze B2 S3-compatible integration and tests by [@jeronimodeleon](https://github.com/jeronimodeleon) in [#840](https://github.com/pixeltable/pixeltable/pull/840)
-* cockroachDB: Set null_ordered_last on session start. by [@jpeterson-pxt](https://github.com/jpeterson-pxt) in [#838](https://github.com/pixeltable/pixeltable/pull/838)
-* cockroachDB: Explicit coercions for arithmetic ops. by [@jpeterson-pxt](https://github.com/jpeterson-pxt) in [#839](https://github.com/pixeltable/pixeltable/pull/839)
-* Fix for isolated NB tests in CI by [@aaron-siegel](https://github.com/aaron-siegel) in [#847](https://github.com/pixeltable/pixeltable/pull/847)
-* Notebook updates & OpenRouter notebook by [@aaron-siegel](https://github.com/aaron-siegel) in [#851](https://github.com/pixeltable/pixeltable/pull/851)
-* ffmpeg with libx264 by [@mkornacker](https://github.com/mkornacker) in [#855](https://github.com/pixeltable/pixeltable/pull/855)
-* Fixed incorrect documentation links by [@metadaddy](https://github.com/metadaddy) in [#859](https://github.com/pixeltable/pixeltable/pull/859)
-* Update pixeltable-pgserver dependency to 0.4.0 by [@aaron-siegel](https://github.com/aaron-siegel) in [#853](https://github.com/pixeltable/pixeltable/pull/853)
-* Support packaging of tables with embedding indices for data sharing by [@aaron-siegel](https://github.com/aaron-siegel) in [#841](https://github.com/pixeltable/pixeltable/pull/841)
-* mode 'accurate' for VideoSplitter and segment_video() by [@mkornacker](https://github.com/mkornacker) in [#856](https://github.com/pixeltable/pixeltable/pull/856)
-* Added PDF-Page-Chunk-Extractor for image extraction (Issue 703) (PR 705) by [@kamir](https://github.com/kamir) in [#850](https://github.com/pixeltable/pixeltable/pull/850)
-* Formatting fixes by [@aaron-siegel](https://github.com/aaron-siegel) in [#862](https://github.com/pixeltable/pixeltable/pull/862)
-* Fix pyproject and mypy config by [@aaron-siegel](https://github.com/aaron-siegel) in [#863](https://github.com/pixeltable/pixeltable/pull/863)
-* Fixes for load_replica_md() with non-snapshot tables by [@aaron-siegel](https://github.com/aaron-siegel) in [#861](https://github.com/pixeltable/pixeltable/pull/861)
-* Correctly process cellmd in package/restore by [@aaron-siegel](https://github.com/aaron-siegel) in [#864](https://github.com/pixeltable/pixeltable/pull/864)
-
-#### New Contributors
-* [@jeronimodeleon](https://github.com/jeronimodeleon) made their first contribution in [#840](https://github.com/pixeltable/pixeltable/pull/840)
-* [@metadaddy](https://github.com/metadaddy) made their first contribution in [#859](https://github.com/pixeltable/pixeltable/pull/859)
-* [@kamir](https://github.com/kamir) made their first contribution in [#850](https://github.com/pixeltable/pixeltable/pull/850)
-
-**Full Changelog**: https://github.com/pixeltable/pixeltable/compare/v0.4.16...v0.4.17
-
----
-
-### v0.4.16
-
-**Released:** October 08, 2025  
-**Author:** [@aaron-siegel](https://github.com/aaron-siegel)  
-**View on GitHub:** [v0.4.16](https://github.com/pixeltable/pixeltable/releases/tag/v0.4.16)
-
-#### What's Changed
-* Openrouter Integration by [@aaron-siegel](https://github.com/aaron-siegel) in [#825](https://github.com/pixeltable/pixeltable/pull/825)
-* Concurrency fixes & random_tbl_ops v2 by [@aaron-siegel](https://github.com/aaron-siegel) in [#814](https://github.com/pixeltable/pixeltable/pull/814)
-* Images and arrays in json structures, plus improved storage of array columns by [@mkornacker](https://github.com/mkornacker) in [#812](https://github.com/pixeltable/pixeltable/pull/812)
-* Minimal edits to docstrings. by [@goodlux](https://github.com/goodlux) in [#813](https://github.com/pixeltable/pixeltable/pull/813)
-* Add SDK documentation for Mintlify by [@goodlux](https://github.com/goodlux) in [#835](https://github.com/pixeltable/pixeltable/pull/835)
-* Fix for performance problem when importing HF datasets by [@mkornacker](https://github.com/mkornacker) in [#833](https://github.com/pixeltable/pixeltable/pull/833)
-* cockroachDB: div, mod operations SQL changed. Timestamp propagated through client stack by [@jpeterson-pxt](https://github.com/jpeterson-pxt) in [#823](https://github.com/pixeltable/pixeltable/pull/823)
-
-
-**Full Changelog**: https://github.com/pixeltable/pixeltable/compare/v0.4.15...v0.4.16
-
----
-
-### v0.4.15
-
-**Released:** October 01, 2025  
-**Author:** [@aaron-siegel](https://github.com/aaron-siegel)  
-**View on GitHub:** [v0.4.15](https://github.com/pixeltable/pixeltable/releases/tag/v0.4.15)
-
-#### What's Changed
-* Add a spot for the cookbook in docs/ by [@apreshill](https://github.com/apreshill) in [#815](https://github.com/pixeltable/pixeltable/pull/815)
-* Fixes for notebook tests resource cleanup by [@aaron-siegel](https://github.com/aaron-siegel) in [#827](https://github.com/pixeltable/pixeltable/pull/827)
-* Adding export_lancedb() to API reference by [@mkornacker](https://github.com/mkornacker) in [#824](https://github.com/pixeltable/pixeltable/pull/824)
-* Replace `create_replica()` with separate `publish()` and `replicate()` methods by [@aaron-siegel](https://github.com/aaron-siegel) in [#816](https://github.com/pixeltable/pixeltable/pull/816)
-* PXT-638, PXT-675, PXT-682 Handle Keyboard exception by [@amithadke](https://github.com/amithadke) in [#803](https://github.com/pixeltable/pixeltable/pull/803)
-* PXT-772 Filling in missing docstrings by [@goodlux](https://github.com/goodlux) in [#822](https://github.com/pixeltable/pixeltable/pull/822)
-* with_audio() udf by [@mkornacker](https://github.com/mkornacker) in [#826](https://github.com/pixeltable/pixeltable/pull/826)
-
-#### New Contributors
-* [@apreshill](https://github.com/apreshill) made their first contribution in [#815](https://github.com/pixeltable/pixeltable/pull/815)
-
-**Full Changelog**: https://github.com/pixeltable/pixeltable/compare/v0.4.14...v0.4.15
-
----
-
-### v0.4.14
-
-**Released:** September 23, 2025  
-**Author:** [@aaron-siegel](https://github.com/aaron-siegel)  
-**View on GitHub:** [v0.4.14](https://github.com/pixeltable/pixeltable/releases/tag/v0.4.14)
-
-#### What's Changed
-* Proper implementation of package/restore for non-snapshot replicas by [@aaron-siegel](https://github.com/aaron-siegel) in [#797](https://github.com/pixeltable/pixeltable/pull/797)
-* Set up pydoclint by [@aaron-siegel](https://github.com/aaron-siegel) in [#805](https://github.com/pixeltable/pixeltable/pull/805)
-* upgrade mint.json -\> docs.json by [@goodlux](https://github.com/goodlux) in [#809](https://github.com/pixeltable/pixeltable/pull/809)
-* Enable a destination parameter on stored computed columns. by [@jpeterson-pxt](https://github.com/jpeterson-pxt) in [#766](https://github.com/pixeltable/pixeltable/pull/766)
-* Add support for running tests with cockroachdb as backend by [@amithadke](https://github.com/amithadke) in [#811](https://github.com/pixeltable/pixeltable/pull/811)
-
-
-**Full Changelog**: https://github.com/pixeltable/pixeltable/compare/v0.4.13...v0.4.14
-
----
-
-### v0.4.13
-
-**Released:** September 19, 2025  
-**Author:** [@aaron-siegel](https://github.com/aaron-siegel)  
-**View on GitHub:** [v0.4.13](https://github.com/pixeltable/pixeltable/releases/tag/v0.4.13)
-
-#### What's Changed
-* Added pxt.io.export_lancedb() by [@mkornacker](https://github.com/mkornacker) in [#795](https://github.com/pixeltable/pixeltable/pull/795)
-* Update README.md by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#801](https://github.com/pixeltable/pixeltable/pull/801)
-* Use raw.githubusercontent.com instead of raw.github.com in tests by [@aaron-siegel](https://github.com/aaron-siegel) in [#806](https://github.com/pixeltable/pixeltable/pull/806)
-* Simplify & generalize TableDataSource types by [@aaron-siegel](https://github.com/aaron-siegel) in [#804](https://github.com/pixeltable/pixeltable/pull/804)
-* Short Sample App: CLI Media Toolkit for Multimodal Data Processing by [@pierrebrunelle](https://github.com/pierrebrunelle) in [#802](https://github.com/pixeltable/pixeltable/pull/802)
-* Table.get_versions() by [@aaron-siegel](https://github.com/aaron-siegel) in [#800](https://github.com/pixeltable/pixeltable/pull/800)
-* Fixes for nightly CI by [@aaron-siegel](https://github.com/aaron-siegel) in [#807](https://github.com/pixeltable/pixeltable/pull/807)
-
-
-**Full Changelog**: https://github.com/pixeltable/pixeltable/compare/v0.4.12...v0.4.13
 
 ---
 

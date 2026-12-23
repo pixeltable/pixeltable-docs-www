@@ -636,7 +636,7 @@ import numpy as np
 
 vectors = pxt.create_table(
     'export_demo/vectors',
-    {'doc_id': pxt.Int, 'embedding': pxt.Array[(4,), pxt.Float]},
+    {'doc_id': pxt.Int, 'embedding': pxt.Array[(4,), np.float32]},
 )
 vectors.insert(
     [
@@ -672,7 +672,8 @@ Inserted&nbsp;2&nbsp;rows&nbsp;with&nbsp;0&nbsp;errors&nbsp;in&nbsp;0.00&nbsp;s&
 
 **Override column types.** Iceberg infers types from the Pixeltable
 schema. Use `schema_overrides` to pin a specific PyArrow type, for
-example to store a 32-bit `pxt.Float` as a 64-bit `double`.
+example to store a `pxt.Float` (exported as a 64-bit `double` by
+default) as a 32-bit `float`.
 
 
 ```python
@@ -684,7 +685,7 @@ pxt.io.export_iceberg(
     images.select(images.label, images.aspect_ratio),
     catalog,
     'analytics.image_ratios',
-    schema_overrides={'aspect_ratio': pa.float64()},
+    schema_overrides={'aspect_ratio': pa.float32()},
 )
 catalog.load_table('analytics.image_ratios').schema().as_arrow()
 ```
@@ -694,7 +695,7 @@ Added&nbsp;3&nbsp;column&nbsp;values&nbsp;with&nbsp;0&nbsp;errors&nbsp;in&nbsp;0
 label:&nbsp;large_string
 &nbsp;&nbsp;--&nbsp;field&nbsp;metadata&nbsp;--
 &nbsp;&nbsp;PARQUET:field_id:&nbsp;&#x27;1&#x27;
-aspect_ratio:&nbsp;double
+aspect_ratio:&nbsp;float
 &nbsp;&nbsp;--&nbsp;field&nbsp;metadata&nbsp;--
 &nbsp;&nbsp;PARQUET:field_id:&nbsp;&#x27;2&#x27;
 </pre>

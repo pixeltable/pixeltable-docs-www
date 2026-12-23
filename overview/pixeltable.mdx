@@ -1,356 +1,263 @@
 ---
-title: 'Why Pixeltable?'
-description: 'Data Infrastructure providing a declarative, incremental approach for multimodal AI'
+title: 'Overview'
 ---
 
-**The only open source Python library providing declarative data infrastructure for building multimodal AI applications, enabling incremental storage, transformation, indexing, retrieval, and orchestration of data.**
+{/* A port of README.md, except that the example walkthroughs are pages in examples/. Change both in the same PR. */}
 
-With Pixeltable, you define your entire data processing and AI workflow declaratively using computed columns on tables. Focus on your application logic, not the data plumbing.
+Pixeltable is a database and orchestration system for AI applications. Declare your tables as Python classes, and
+your model calls and media transformations as computed columns. Pixeltable computes those columns when you insert
+rows, stores the results, and serves them to your application through API endpoints.
 
-{/* <PipelineDiagram /> */}
+Pixeltable is open source, built by the co-creators of Apache Parquet and Apache Impala. It runs locally on its
+own PostgreSQL instance, and [Pixeltable Cloud](/cloud) runs the same code as a
+hosted service.
 
-## Before Pixeltable
+## Build with your coding agent
 
-AI teams are building on images, video, audio, and text, but the infrastructure is broken:
+Paste this into Claude Code, Codex, Cursor, or another coding agent:
 
-<CardGroup cols={2}>
-  <Card title="Fragmented Data" icon="layer-group" iconType="duotone">
-    Data lives across object stores, vector DBs, SQL, and ad-hoc pipelines. No single source of truth.
-  </Card>
-  <Card title="Costly Iteration" icon="screwdriver-wrench" iconType="duotone">
-    Every model change requires reprocessing. Pipelines are brittle and hard to reproduce.
-  </Card>
-</CardGroup>
+```text wrap
+Build a multimodal AI data app with Pixeltable. Follow https://www.pixeltable.com/get-started.md.
+```
 
-This creates high engineering cost, slow iteration, and production risk.
+The agent installs Pixeltable and the [Pixeltable skill](https://github.com/pixeltable/pixeltable-skill), and connects
+an MCP server if the job needs one. To install only the skill, run `npx skills add pixeltable/pixeltable-skill`.
 
-<Tip>
-**Pixeltable solves this.** One system for storage, orchestration, and retrieval. Transactions, incremental updates, and automatic dependency tracking built in.
-</Tip>
+[Skills and MCP →](/overview/building-pixeltable-with-llms)
 
-## With Pixeltable
+## What can I do with Pixeltable
 
-<CardGroup cols={2}>
-  <Card title="Persistent Storage" icon="database" iconType="duotone">
-    All data and computed results are automatically stored and versioned.
-  </Card>
-  <Card title="Incremental Updates" icon="arrows-rotate" iconType="duotone">
-    Data transformations run automatically on new data. No orchestration code needed.
-  </Card>
-  <Card title="Multimodal-Native" icon="photo-film" iconType="duotone">
-    Images, video, audio, and documents integrate seamlessly with structured data.
-  </Card>
-  <Card title="AI Integration" icon="microchip-ai" iconType="duotone">
-    Built-in support for OpenAI, Anthropic, Gemini, Hugging Face, and dozens more.
-  </Card>
-</CardGroup>
+**Build backends for AI apps** and serve an API from a single source file:
 
-## Get started
+- [Chat with your documents](/use-cases/multimodal-backend)
+- [Agents with tools and memory](/use-cases/agentic-workflows)
+- AI image and video generation
+- Complex orchestration pipelines involving media files and documents
+- Structured data from PDFs and scans
 
-<CardGroup cols={2}>
-  <Card title="Quickstart" icon="bolt" iconType="duotone" href="/overview/quick-start">
-    Install Pixeltable and run your first pipeline in 5 minutes.
-  </Card>
-  <Card title="10-Minute Tour" icon="play" iconType="duotone" href="/overview/ten-minute-tour">
-    See Pixeltable in action with a hands-on image workflow.
-  </Card>
-  <Card title="Core Concepts" icon="cubes" iconType="duotone" href="/platform/type-system">
-    Learn about tables, computed columns, views, and the type system.
-  </Card>
-  <Card title="SDK Reference" icon="code" iconType="duotone" href="/sdk/latest">
-    Complete API reference for the Pixeltable Python SDK.
-  </Card>
-</CardGroup>
+**Curate ML datasets** and export them for training and evals:
 
-<Tip>
-Many documentation pages are interactive notebooks (marked with <Icon icon="notebook" /> in the sidebar). Open them in Colab, Kaggle, or locally to follow along.
-</Tip>
+- [Model and prompt evals with LLM judges](/howto/cookbooks/agents/pattern-llm-judge)
+- Golden sets from production traces
+- Synthetic fine-tuning data
+- [Versioned training datasets for PyTorch](/howto/cookbooks/data/data-export-pytorch)
 
-## Core Primitives
+## What is Pixeltable
 
-Pixeltable provides a small set of primitives that compose into any multimodal AI workflow:
+<Tabs>
+<Tab title="Python">
 
-<AccordionGroup>
-  <Accordion title="Store" icon="database">
-    **Create tables with native multimodal types**
-    
-    ```python
-    t = pxt.create_table('myapp.media', {
-        'video': pxt.Video,
-        'image': pxt.Image,
-        'audio': pxt.Audio,
-        'document': pxt.Document,
-        'metadata': pxt.Json
-    })
-    ```
-    
-    <CardGroup cols={2}>
-      <Card title="Tables & Data" icon="table" href="/tutorials/tables-and-data-operations">
-        Create, insert, update, delete
-      </Card>
-      <Card title="Type System" icon="shapes" href="/platform/type-system">
-        All supported types
-      </Card>
-    </CardGroup>
-  </Accordion>
-  
-  <Accordion title="Orchestrate" icon="wand-magic-sparkles">
-    **Declarative computed columns: API calls, LLM inference, local models, vision**
-    
-    ```python
-    # LLM API call
-    t.add_computed_column(summary=openai.chat_completions(
-        messages=[{'role': 'user', 'content': 'Summarize: ' + t.text}]
-    ))
-    
-    # Local model inference
-    t.add_computed_column(objects=yolox(t.image, model_id='yolox_s'))
-    
-    # Vision analysis (multimodal)
-    t.add_computed_column(desc=openai.chat_completions(
-        messages=[{'role': 'user', 'content': [
-            {'type': 'text', 'text': 'Describe this image'},
-            {'type': 'image_url', 'image_url': t.image},
-        ]}],
-        model='gpt-4o-mini'
-    ))
-    ```
-    
-    <CardGroup cols={2}>
-      <Card title="Computed Columns" icon="bolt" href="/tutorials/computed-columns">
-        Incremental transforms
-      </Card>
-      <Card title="AI Integrations" icon="microchip-ai" href="/integrations/frameworks">
-        OpenAI, Anthropic, Gemini, HuggingFace...
-      </Card>
-    </CardGroup>
-  </Accordion>
-  
-  <Accordion title="Iterate" icon="scissors">
-    **Explode rows: video→frames, doc→chunks, audio→segments**
-    
-    ```python
-    # Extract frames from video at 1 fps
-    frames = pxt.create_view('myapp.frames', t, iterator=frame_iterator(t.video, fps=1))
-    
-    # Chunk documents for RAG
-    chunks = pxt.create_view('myapp.chunks', t, iterator=document_splitter(t.document))
-    ```
-    
-    <CardGroup cols={2}>
-      <Card title="Views" icon="layer-group" href="/platform/views">
-        Virtual tables
-      </Card>
-      <Card title="Iterators" icon="arrows-split-up-and-left" href="/platform/iterators">
-        Frame, Document, Audio splitters
-      </Card>
-    </CardGroup>
-  </Accordion>
-  
-  <Accordion title="Index" icon="magnifying-glass">
-    **Add embedding indexes for semantic search**
-    
-    ```python
-    t.add_embedding_index('text', embedding=openai.embeddings())
-    
-    # Search by similarity
-    results = t.order_by(t.text.similarity('find relevant docs'), asc=False).limit(10)
-    ```
-    
-    <Card title="Embedding Indexes" icon="vector-square" href="/platform/embedding-indexes">
-      Vector search with automatic maintenance
-    </Card>
-  </Accordion>
-  
-  <Accordion title="Extend" icon="puzzle-piece">
-    **Write custom functions with `@pxt.udf` and `@pxt.query`**
-    
-    ```python
-    @pxt.udf
-    def extract_entities(text: str) -> list[str]:
-        # Your custom logic
-        return entities
-    
-    @pxt.query
-    def search_by_topic(topic: str):
-        return t.where(t.category == topic).select(t.title, t.summary)
-    ```
-    
-    <Card title="UDFs & Queries" icon="code" href="/platform/udfs-in-pixeltable">
-      Custom Python functions
-    </Card>
-  </Accordion>
-  
-  <Accordion title="Agents & Tools" icon="robot">
-    **Tool calling for AI agents and MCP integration**
-    
-    ```python
-    # Load tools from MCP server, UDFs, and queries
-    mcp_tools = pxt.mcp_udfs('http://localhost:8000/mcp')
-    tools = pxt.tools(search_by_topic, extract_entities, *mcp_tools)
-    
-    # LLM decides which tool to call; Pixeltable executes it
-    t.add_computed_column(response=openai.chat_completions(
-        messages=[{'role': 'user', 'content': t.question}],
-        tools=tools
-    ))
-    t.add_computed_column(result=openai.invoke_tools(tools, t.response))
-    ```
-    
-    <CardGroup cols={2}>
-      <Card title="Tool Calling" icon="wrench" href="/howto/cookbooks/agents/llm-tool-calling">
-        Build agents with tools
-      </Card>
-      <Card title="Agentic workflows" icon="plug" href="/use-cases/agentic-workflows">
-        MCP servers, memory, Pixelbot
-      </Card>
-    </CardGroup>
-  </Accordion>
-  
-  <Accordion title="Serve" icon="globe">
-    **Expose tables and queries as HTTP endpoints**
+<img className="block dark:hidden" src="/images/what-is-pixeltable-python-light.svg" alt="What is Pixeltable: four numbered points, with the same numbers on the matching code in app.py and udfs.py. 1. Multi-user, transactional database management system: tables, transactions, atomicity and queries, just like Postgres (the Videos class in app.py). 2. Media and document column types: video, audio, images, documents and arrays; Pixeltable handles the files, locally or in object stores (the video column). 3. Complex orchestration logic via computed columns: model inference and media transformations are part of your data schema (the first_frame and summary columns). 4. Fully extensible with custom logic: add any transformation or API call as a user-defined function, aggregate or iterator (the summarize UDF in udfs.py, which app.py imports)." />
+<img className="hidden dark:block mt-0" src="/images/what-is-pixeltable-python-dark.svg" alt="What is Pixeltable: four numbered points, with the same numbers on the matching code in app.py and udfs.py. 1. Multi-user, transactional database management system: tables, transactions, atomicity and queries, just like Postgres (the Videos class in app.py). 2. Media and document column types: video, audio, images, documents and arrays; Pixeltable handles the files, locally or in object stores (the video column). 3. Complex orchestration logic via computed columns: model inference and media transformations are part of your data schema (the first_frame and summary columns). 4. Fully extensible with custom logic: add any transformation or API call as a user-defined function, aggregate or iterator (the summarize UDF in udfs.py, which app.py imports)." />
 
-    ```toml
-    # pyproject.toml
-    [[tool.pixeltable.service]]
-    name = "my-service"
-    prefix = "/api"
-    modules = ["schema"]
+</Tab>
+<Tab title="TypeScript">
 
-    [[tool.pixeltable.service.routes]]
-    type = "insert"
-    table = "myapp.docs"
-    path = "/ingest"
-    inputs = ["document"]
-    outputs = ["document", "summary"]
-    ```
+<img className="block dark:hidden" src="/images/what-is-pixeltable-typescript-light.svg" alt="What is Pixeltable: four numbered points, with the same numbers on the matching code in app.ts and udfs.py. 1. Multi-user, transactional database management system: tables, transactions, atomicity and queries, just like Postgres (the Videos class in app.ts). 2. Media and document column types: video, audio, images, documents and arrays; Pixeltable handles the files, locally or in object stores (the video column). 3. Complex orchestration logic via computed columns: model inference and media transformations are part of your data schema (the first_frame and summary columns). 4. Fully extensible with custom logic: add any transformation or API call as a user-defined function, aggregate or iterator (the summarize UDF in udfs.py, which app.ts calls through pxt.fn('udfs.summarize'))." />
+<img className="hidden dark:block mt-0" src="/images/what-is-pixeltable-typescript-dark.svg" alt="What is Pixeltable: four numbered points, with the same numbers on the matching code in app.ts and udfs.py. 1. Multi-user, transactional database management system: tables, transactions, atomicity and queries, just like Postgres (the Videos class in app.ts). 2. Media and document column types: video, audio, images, documents and arrays; Pixeltable handles the files, locally or in object stores (the video column). 3. Complex orchestration logic via computed columns: model inference and media transformations are part of your data schema (the first_frame and summary columns). 4. Fully extensible with custom logic: add any transformation or API call as a user-defined function, aggregate or iterator (the summarize UDF in udfs.py, which app.ts calls through pxt.fn('udfs.summarize'))." />
 
-    ```bash
-    pxt serve my-service
-    ```
+</Tab>
+</Tabs>
 
-    <Card title="HTTP Serving" icon="globe" href="/howto/deployment/serving">
-      TOML config, CLI, Python API, background jobs
-    </Card>
-  </Accordion>
-  
-  <Accordion title="Query & Experiment" icon="flask">
-    **SQL-like queries + test transformations before committing**
-    
-    ```python
-    # Query data with familiar syntax
-    results = t.where(t.score > 0.8).order_by(t.timestamp).limit(10).collect()
-    
-    # Test transformations on sample rows BEFORE adding to table
-    t.select(t.text, summary=summarize(t.text)).head(3)  # Nothing stored yet
-    t.add_computed_column(summary=summarize(t.text))      # Now commit to all rows
-    ```
-    
-    <CardGroup cols={2}>
-      <Card title="Queries & Expressions" icon="terminal" href="/tutorials/queries-and-expressions">
-        Select, filter, aggregate
-      </Card>
-      <Card title="Iterative Development" icon="rotate" href="/howto/deployment/operations#testing-transformations-before-deployment">
-        Test before commit
-      </Card>
-    </CardGroup>
-  </Accordion>
-  
-  <Accordion title="Version" icon="clock-rotate-left">
-    **Time travel and automatic versioning**
-    
-    ```python
-    t.history()                    # View all versions
-    t.revert(version=5)            # Rollback changes
-    old_data = pxt.get_table('myapp.media:3')  # Query past version
-    ```
-    
-    <Card title="Version Control" icon="code-branch" href="/platform/version-control">
-      History, snapshots, lineage
-    </Card>
-  </Accordion>
-  
-  <Accordion title="Import/Export" icon="arrow-right-arrow-left">
-    **Load from any source, export to ML formats**
-    
-    ```python
-    # Create a table from a file, URL, or Hugging Face dataset
-    pxt.create_table('app/data', source='data.csv')
-    pxt.create_table('app/reviews', source=hf_dataset)
-    
-    # Append rows into an existing table from a path or URL
-    t.insert('s3://my-bucket/new_rows.parquet')
-    
-    # Export to files or ML formats
-    pxt.io.export_csv(t, 'output.csv')
-    pxt.io.export_json(t, 'output.json')
-    pxt.io.export_parquet(t, 'output.parquet')
-    loader = DataLoader(t.to_pytorch_dataset(), batch_size=32)
-    ```
 
-<CardGroup cols={2}>
-      <Card title="Data Import" icon="download" href="/howto/cookbooks/data/data-import-csv">
-        CSV, JSON, Parquet, S3, HF
-      </Card>
-      <Card title="Data Export" icon="upload" href="/howto/cookbooks/data/data-export-pytorch">
-        CSV, JSON, Parquet, PyTorch, COCO, LanceDB
-  </Card>
-    </CardGroup>
-  </Accordion>
-</AccordionGroup>
+## What's included
 
-## Use Cases
+**Integrations for all popular inference providers and Hugging Face models**\
+Pixeltable comes pre-packaged with integrations for [Anthropic](/sdk/latest/anthropic),
+[OpenAI](/sdk/latest/openai),
+[Together.ai](/sdk/latest/together), [FAL](/sdk/latest/fal),
+... ([and 21 more](/integrations/frameworks)) as well as a large number of
+[Hugging Face model classes](/sdk/latest/huggingface).
 
-Pixeltable's primitives are **use-case agnostic**. They compose into any multimodal AI workflow:
+**Comprehensive functionality for images, videos, audio, and documents**\
+Pixeltable includes integrations of the most popular Python packages for media-related functionality
+([PIL](/sdk/latest/image), [ffmpeg/pyav](/sdk/latest/video),
+[pyscenedetect](/howto/cookbooks/video/video-scene-detection)).
 
-<CardGroup cols={3}>
-  <Card title="Multimodal backend" icon="microchip-ai" href="/use-cases/multimodal-backend">
-    Build pipelines that add multimodal intelligence to applications — RAG, search, and live APIs.
-  </Card>
-  <Card title="Agentic workflows" icon="robot" href="/use-cases/agentic-workflows">
-    Tool calling, persistent memory, and MCP server integration for autonomous agents.
-  </Card>
-  <Card title="Media processing" icon="flask" href="/use-cases/media-processing">
-    Process video, audio, documents, and images into training-ready datasets.
-  </Card>
-</CardGroup>
+It also comes with [built-in functions](/sdk/latest/functions) to chunk documents, audio,
+and video, and to extract frames and audio from video.
 
-<Tip>
-Start with the **[Quickstart](/overview/quick-start)** to get running in 5 minutes, or explore **[Cookbooks](/howto/cookbooks/agents/pattern-rag-pipeline)** for hands-on examples covering RAG, video analysis, audio transcription, and more.
-</Tip>
+**AI-optimal developer experience**
 
-## Choose How You Run Pixeltable
+- The [Pixeltable skill](https://github.com/pixeltable/pixeltable-skill) teaches coding agents such as Claude Code,
+Antigravity, Codex, and Cursor to write Pixeltable apps
+- Pixeltable's [type safety](/platform/type-system) provides guardrails that prevent the most common operational failures
+- Low-latency [CLI](/platform/cli) for fast [agentic iteration](/overview/building-pixeltable-with-llms)
+- All [UDFs/UDAs](/platform/udfs-in-pixeltable) are [discoverable via the CLI](/platform/cli#functions)
 
-<CardGroup cols={2}>
-  <Card title="Pixeltable OSS" icon="python" iconType="duotone" href="/overview/quick-start">
-    Open-source Python library. Install with `pip install pixeltable` and run locally. Same APIs scale to production.
-  </Card>
-  <Card title="Pixeltable Cloud" icon="cloud" iconType="duotone" href="/use-cases/services">
-    Managed endpoints and live tables coming soon.
-  </Card>
-</CardGroup>
+**Native Python SDK**\
+Similar to SQLAlchemy and Pydantic, Pixeltable's
+[class-based table declarations](/platform/cli#the-file) are compact and intuitive.
+[Queries](/tutorials/queries-and-expressions) are constructed programmatically, similar
+to SQLAlchemy.
 
-<Card title="Book a Demo" icon="calendar" iconType="duotone" href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ0BSvx8SRh7HoLdgvGeYUuhdyaifN42nhieCJESo3B1Hmy_buqteAagnSwADXG1lhKFUg3_VTZM">
-  Schedule a call to discuss your use case and see how Pixeltable can help.
+**Native TypeScript SDK (experimental)**\
+Pixeltable's TypeScript SDK offers the full functionality of the Python SDK, also with class-based schemas.
+
+
+## Building backends for AI apps
+
+Pixeltable lets you build backends for online applications that deal with media data and/or have
+complex orchestration logic:
+
+- **Create table structures, custom logic, and HTTP services** programmatically, in Python source files
+- **Use the CLI** to create tables in your database and start and stop services, from the source files
+
+Pixeltable syntax is very compact, and we can implement each of the sample applications in a single source file
+that ties together the data schema, custom logic, and services.
+
+<Card title="Index a video database" icon="video" href="/quickstarts/index-media#video-search" cta="View example">
+  Build a local backend that indexes video transcripts and frames and serves a search API for them.
 </Card>
 
-## Next steps
+<Card title="Index a PDF library" icon="file-pdf" href="/quickstarts/index-media#pdf-search" cta="View example">
+  Build a local backend that indexes PDF text and page images and serves a search API for them.
+</Card>
 
-<CardGroup cols={2}>
-  <Card
-    title="Join the Community"
-    icon="discord"
-    iconType="duotone"
-    href="https://discord.com/invite/QPyqFYx2UN"
-  >
-    Get help, share projects, and connect with other developers
-  </Card>
-  <Card
-    title="GitHub"
-    icon="github"
-    iconType="duotone"
-    href="https://github.com/pixeltable/pixeltable"
-  >
-    Star the repo, report issues, and contribute
-  </Card>
-</CardGroup>
+<Card title="Index an image collection" icon="image" href="/quickstarts/index-media#image-search" cta="View example">
+  Build a local backend that indexes images in enough detail to find small objects and serves a search API for them.
+</Card>
+
+[HTTP serving](/howto/deployment/serving) covers routes for insert, compute, update, delete
+and query, and calls from TypeScript. For larger applications, browse
+[complete apps](https://github.com/pierrebrunelle/awesome-pixeltable-apps).
+
+### Why use Pixeltable for backends
+
+**A minimal stack to own**\
+Just like Postgres hides the complexity of transactional index updates and a write-ahead log from its users,
+Pixeltable ties together all the data infrastructure needed to run application backends (and that you don't want to
+deal with anyway): transactional
+storage, structured and unstructured data, auto-scaling services, an observability and monitoring layer.
+
+The alternative is to have your coding agent generate a large amount of glue code to connect a number of disparate
+infrastructure pieces. Generating that code is easy, but making sure it actually works and maintaining it is not.
+
+
+**Minimal request latency through optimal parallelism**\
+The Pixeltable runtime understands your request's computational graph and all its dependencies, and is able to
+orchestrate all steps in an optimal manner, with maximal overlap and pipelining.
+
+
+## Curating ML datasets
+
+Pixeltable lets you build multimodal datasets and curate them for training and evals:
+
+- **Ingest samples** from CSV, Parquet, pandas, or Hugging Face datasets, with media referenced by URL or path
+- **Preprocess in computed columns** to resize and crop images, extract video frames and audio, and chunk documents
+- **Pre-label with models** such as classifiers, object detectors, segmentation and captioning models, LLMs, and VLMs
+- **Curate samples** by filtering on model scores and metadata, finding near-duplicates with embedding search, and
+  drawing stratified samples
+- **Evaluate models** by storing predictions next to the ground truth and computing per-sample and aggregate metrics
+  such as mAP
+- **Freeze a training set** as a snapshot, or export it as a PyTorch dataset or to COCO, Parquet, or FiftyOne
+- **Add new samples incrementally**, and computed columns update automatically
+
+
+<Card title="Create a PyTorch dataset" icon="dumbbell" href="/quickstarts/pytorch-dataset" cta="View example">
+  Build a curated image dataset for training PyTorch models.
+</Card>
+
+### Why use Pixeltable for datasets
+
+**Automatic data lineage and observability**\
+Computed columns in Pixeltable record the recipe for how a piece of derived data (eg, the score of a model's output
+or a particular image transformation) is created, and also where it lives.
+
+The alternative, a bunch of scripts and pile of data files with suggestive names like 'experiment_17.json', quickly gets
+out of hand.
+
+
+**Easy data sharing within a team**\
+A Pixeltable table comprises all structured/tabular data, all unstructured/media data, and, crucially, all of the
+metadata needed to make sense of a data set. It can be shared with anyone on your team by turning it into a hosted
+table in Pixeltable Cloud (available in the free tier; [sign up here](https://www.pixeltable.com/signup)).
+
+The alternative, a gzipped archive of a CSV plus a bunch of media/text files plus a script to reassemble everything
+into a working system, is messy and error-prone.
+
+
+**Automatic data and schema versioning**\
+Pixeltable automatically keeps track of all data changes - adding more derived data and also adding more data samples -
+and lets you inspect the version history and also revert your most recent changes.
+
+
+## When not to use Pixeltable
+
+**You need a drop-in replacement for Postgres.**\
+If Postgres fits your data and your application doesn't compute much of it with models, stay with Postgres or a hosted
+Postgres service.
+
+**You need an analytical database.**\
+Pixeltable runs models over large datasets, but TPC-DS-style queries that scan and aggregate billions of rows belong
+in a data warehouse.
+
+**You need to control the exact path of every byte through your system.**\
+Pixeltable gives you complete control over your application/domain logic, but comes with its own set of components for
+storing and indexing table data and creating serving endpoints.
+
+**You need custom UDFs with exactly-once semantics.**\
+An example would be a UDF that makes a deposit to a user's bank account. This is best handled by a workflow system
+such as Temporal.
+
+If you use Pinecone, Postgres, LangGraph, or Airflow today, [Migrate to Pixeltable](/howto/coming-from) shows how
+the same work looks in Pixeltable.
+
+
+## FAQ
+
+<AccordionGroup>
+<Accordion title="Do I have to replace my Postgres database?">
+
+No. Pixeltable runs next to your existing database, and the two aren't connected: you move data between them as
+between any two databases. `pxt.io` imports SQL query results, CSV, Parquet, and other formats, and `export_sql()`,
+`export_parquet()`, and `to_pytorch_dataset()` copy a table or query out.
+
+</Accordion>
+
+<Accordion title="Where is my data stored?">
+
+Locally, the first `pxt` command starts a background process with Pixeltable's own PostgreSQL. Media files go to local
+disk or to [your own S3, GCS, or Azure bucket](/integrations/cloud-storage). Media columns
+also accept URLs, such as `s3://` URLs: Pixeltable keeps the reference and downloads the file into a local cache when
+it needs it.
+[How it works](/overview/how-it-works#the-catalog)
+
+</Accordion>
+
+<Accordion title="How do I use my own Anthropic/OpenAI/... account to make inference calls?">
+
+Pixeltable calls each provider's API directly with your key, so the provider bills your account. Locally, set the
+provider's environment variable, such as `OPENAI_API_KEY` or `ANTHROPIC_API_KEY`, before the first `pxt` command. Or
+add `api_key = '...'` to the provider's section of `~/.pixeltable/config.toml`, such as `[openai]`. On Pixeltable
+Cloud, store the key as a secret: `pxt secret set pxt://myorg OPENAI_API_KEY=sk-...`.
+[Configuration](/platform/configuration) lists the variable for each provider.
+
+</Accordion>
+
+<Accordion title="How do I run it in production?">
+
+`pxt schema update app.py my_app` creates the tables in `app.py`, and `pxt service update app.py my_app` starts the
+services. You can run the same app on your own servers, inside your own FastAPI app, or on Pixeltable Cloud, which
+scales the services for you. [Self-hosting](/howto/deployment/overview)
+
+</Accordion>
+
+<Accordion title="What happens when a model call fails?">
+
+By default, the whole insert fails and stores nothing. With `insert(..., on_error='ignore')`, Pixeltable stores the
+rows and records the error in the failed cell, and `pxt recompute --errors-only` reruns just those cells. API calls
+stay within the provider's rate limits, and Pixeltable retries rate-limit errors.
+[When computed columns run](/overview/how-it-works#when-computed-columns-run)
+
+</Accordion>
+
+
+<Accordion title="What does adding a model column cost?">
+
+Adding a model column to a table with data calls the model once for every existing row. `pxt schema diff` lists the
+changes before `pxt schema update` applies them. After you change a column's definition, `pxt recompute` reruns it and
+the columns that depend on it.
+
+</Accordion>
+</AccordionGroup>

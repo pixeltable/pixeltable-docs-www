@@ -2,7 +2,15 @@
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
   "name": "Pixeltable Documentation",
-  "description": "The only open source Python library providing declarative data infrastructure for building multimodal AI applications, enabling incremental storage, transformation, indexing, retrieval, and orchestration of data.",
+  "description": "The unified multimodal backend agents build with. Database, orchestration, and serving in one Python file.",
+  "markdown": {
+    "instructions": [
+      "Application code puts a TableModel in app.py, then runs `pxt schema update app.py my_app` to create the tables and `pxt service update app.py my_app` to start HTTP. The last argument can be a Cloud URL such as `pxt://org:db`. Do not call pxt.create_table() or add_embedding_index() in application code; put indexes in __indexes__. Notebooks, tests, and the REPL do use pxt.create_table().",
+      "Do not add LangChain, LlamaIndex, Haystack, a separate vector database, or pandas as a working store. Chunking, embedding, retrieval, and tool-calling are built in through computed columns. Use a computed column instead of a per-row loop that calls a model.",
+      "Install with `pip install -U 'pixeltable[serve]'` on Python 3.11+. `pxt init` is a prerequisite for `pxt schema update`.",
+      "For Pixeltable Cloud, point users to https://docs.pixeltable.com/cloud, which goes from `pxt login` to a running service."
+    ]
+  },
   "colors": {
     "primary": "#022A59",
     "light": "#F1AE03",
@@ -18,14 +26,29 @@
             "group": "Getting started",
             "pages": [
               "overview/pixeltable",
-              "overview/quick-start",
               {
-                "group": "Migration Guide",
+                "group": "Quickstarts",
+                "root": "quickstarts/overview",
                 "pages": [
-                  "migrate/from-diy-data-pipeline",
-                  "migrate/from-rdbms-vectordbs",
-                  "migrate/from-agent-frameworks",
-                  "migrate/from-hand-written-endpoints"
+                  "overview/quick-start",
+                  "quickstarts/index-media",
+                  "quickstarts/pytorch-dataset",
+                  "quickstarts/hosted-table"
+                ]
+              },
+              {
+                "group": "Build with coding agents",
+                "pages": [
+                  "overview/building-pixeltable-with-llms",
+                  "resources/ai-skills"
+                ]
+              },
+              {
+                "group": "Understanding Pixeltable",
+                "pages": [
+                  "platform/type-system",
+                  "overview/why-pixeltable",
+                  "overview/how-it-works"
                 ]
               }
             ]
@@ -33,15 +56,15 @@
           {
             "group": "Tools",
             "pages": [
-              "overview/building-pixeltable-with-llms",
-              "platform/dashboard",
               "platform/cli",
-              "overview/python-sdk"
+              "platform/dashboard",
+              "platform/observability"
             ]
           },
           {
             "group": "How to",
             "pages": [
+              "howto/coming-from",
               "platform/configuration",
               {
                 "group": "Self-hosting",
@@ -50,18 +73,16 @@
                   "howto/deployment/serving",
                   "howto/deployment/infrastructure",
                   "howto/deployment/operations",
-                  "howto/deployment/monitoring",
                   "howto/deployment/security"
                 ]
               },
-              "use-cases/services"
+              "cloud"
             ]
           },
           {
             "group": "Resources",
             "pages": [
               "resources/starter-kit",
-              "resources/ai-skills",
               "resources/support"
             ]
           }
@@ -72,6 +93,7 @@
         "dropdowns": [
           {
             "dropdown": "latest",
+            "icon": "rocket",
             "groups": [
               {
                 "group": "SDK Reference",
@@ -82,27 +104,52 @@
                       "sdk/latest/pixeltable",
                       "sdk/latest/table",
                       "sdk/latest/query",
+                      "sdk/latest/resultset",
+                      "sdk/latest/row",
+                      "sdk/latest/rowbatch",
+                      "sdk/latest/cellerror",
+                      "sdk/latest/resultcursor",
+                      "sdk/latest/expr",
+                      "sdk/latest/columnref",
                       "sdk/latest/columnmetadata",
+                      "sdk/latest/configvar",
                       "sdk/latest/dircontents",
+                      "sdk/latest/directorynode",
+                      "sdk/latest/functionlist",
+                      "sdk/latest/functionmetadata",
                       "sdk/latest/indexmetadata",
+                      "sdk/latest/secret",
                       "sdk/latest/tablemetadata",
+                      "sdk/latest/tablenode",
+                      "sdk/latest/treenode",
                       "sdk/latest/updatestatus",
-                      "sdk/latest/versionmetadata"
+                      "sdk/latest/uri",
+                      "sdk/latest/versionmetadata",
+                      "sdk/latest/columnspec"
                     ]
                   },
                   {
                     "group": "Built-in Functions and Operators",
                     "pages": [
+                      "sdk/latest/functions",
+                      "sdk/latest/array",
                       "sdk/latest/audio",
                       "sdk/latest/date",
+                      "sdk/latest/document",
                       "sdk/latest/image",
                       "sdk/latest/json",
                       "sdk/latest/math",
+                      "sdk/latest/net",
                       "sdk/latest/string",
                       "sdk/latest/timestamp",
                       "sdk/latest/uuid",
                       "sdk/latest/video",
-                      "sdk/latest/vision"
+                      "sdk/latest/vision",
+                      "sdk/latest/codeccontextmetadata",
+                      "sdk/latest/containermetadata",
+                      "sdk/latest/streammetadata",
+                      "sdk/latest/sceneinfo",
+                      "sdk/latest/videosegment"
                     ]
                   },
                   {
@@ -121,37 +168,187 @@
                       "sdk/latest/jina",
                       "sdk/latest/llama_cpp",
                       "sdk/latest/mistralai",
+                      "sdk/latest/nebius",
                       "sdk/latest/ollama",
                       "sdk/latest/openai",
+                      "sdk/latest/openllm",
                       "sdk/latest/openrouter",
+                      "sdk/latest/parallel",
                       "sdk/latest/replicate",
-                      "sdk/latest/reve",
                       "sdk/latest/runwayml",
                       "sdk/latest/together",
                       "sdk/latest/twelvelabs",
+                      "sdk/latest/vllm",
+                      "sdk/latest/vlmrun",
+                      "sdk/latest/vlmrun_gateway",
                       "sdk/latest/voyageai",
                       "sdk/latest/whisper",
                       "sdk/latest/whisperx",
-                      "sdk/latest/yolox"
+                      "sdk/latest/yolox",
+                      "sdk/latest/embeddingresult",
+                      "sdk/latest/whispersegment",
+                      "sdk/latest/whispertranscription",
+                      "sdk/latest/whisperword"
                     ]
                   },
                   {
-                    "group": "Iterators",
+                    "group": "Serving",
                     "pages": [
-                      "sdk/latest/iterators",
-                      "sdk/latest/audiosplitter",
-                      "sdk/latest/componentiterator",
-                      "sdk/latest/documentsplitter",
-                      "sdk/latest/frameiterator",
-                      "sdk/latest/stringsplitter",
-                      "sdk/latest/tileiterator",
-                      "sdk/latest/videosplitter"
+                      "sdk/latest/serving",
+                      "sdk/latest/fastapirouter",
+                      "sdk/latest/sqlexport"
                     ]
                   },
                   {
                     "group": "Import/Export",
                     "pages": [
                       "sdk/latest/io"
+                    ]
+                  },
+                  {
+                    "group": "Observability",
+                    "pages": [
+                      "sdk/latest/telemetry",
+                      "sdk/latest/counter",
+                      "sdk/latest/histogram",
+                      "sdk/latest/pixeltable",
+                      "sdk/latest/pixeltableinstrumentor",
+                      {
+                        "group": "Application Instrumentation",
+                        "pages": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "dropdown": "v0.7.28.dev118.976c9e24d",
+            "icon": "rocket",
+            "groups": [
+              {
+                "group": "SDK Reference",
+                "pages": [
+                  {
+                    "group": "Core API",
+                    "pages": [
+                      "sdk/v0.7.28.dev118.976c9e24d/pixeltable",
+                      "sdk/v0.7.28.dev118.976c9e24d/table",
+                      "sdk/v0.7.28.dev118.976c9e24d/query",
+                      "sdk/v0.7.28.dev118.976c9e24d/resultset",
+                      "sdk/v0.7.28.dev118.976c9e24d/row",
+                      "sdk/v0.7.28.dev118.976c9e24d/rowbatch",
+                      "sdk/v0.7.28.dev118.976c9e24d/cellerror",
+                      "sdk/v0.7.28.dev118.976c9e24d/resultcursor",
+                      "sdk/v0.7.28.dev118.976c9e24d/expr",
+                      "sdk/v0.7.28.dev118.976c9e24d/columnref",
+                      "sdk/v0.7.28.dev118.976c9e24d/columnmetadata",
+                      "sdk/v0.7.28.dev118.976c9e24d/configvar",
+                      "sdk/v0.7.28.dev118.976c9e24d/dircontents",
+                      "sdk/v0.7.28.dev118.976c9e24d/directorynode",
+                      "sdk/v0.7.28.dev118.976c9e24d/functionlist",
+                      "sdk/v0.7.28.dev118.976c9e24d/functionmetadata",
+                      "sdk/v0.7.28.dev118.976c9e24d/indexmetadata",
+                      "sdk/v0.7.28.dev118.976c9e24d/secret",
+                      "sdk/v0.7.28.dev118.976c9e24d/tablemetadata",
+                      "sdk/v0.7.28.dev118.976c9e24d/tablenode",
+                      "sdk/v0.7.28.dev118.976c9e24d/treenode",
+                      "sdk/v0.7.28.dev118.976c9e24d/updatestatus",
+                      "sdk/v0.7.28.dev118.976c9e24d/uri",
+                      "sdk/v0.7.28.dev118.976c9e24d/versionmetadata",
+                      "sdk/v0.7.28.dev118.976c9e24d/columnspec"
+                    ]
+                  },
+                  {
+                    "group": "Built-in Functions and Operators",
+                    "pages": [
+                      "sdk/v0.7.28.dev118.976c9e24d/functions",
+                      "sdk/v0.7.28.dev118.976c9e24d/array",
+                      "sdk/v0.7.28.dev118.976c9e24d/audio",
+                      "sdk/v0.7.28.dev118.976c9e24d/date",
+                      "sdk/v0.7.28.dev118.976c9e24d/document",
+                      "sdk/v0.7.28.dev118.976c9e24d/image",
+                      "sdk/v0.7.28.dev118.976c9e24d/json",
+                      "sdk/v0.7.28.dev118.976c9e24d/math",
+                      "sdk/v0.7.28.dev118.976c9e24d/net",
+                      "sdk/v0.7.28.dev118.976c9e24d/string",
+                      "sdk/v0.7.28.dev118.976c9e24d/timestamp",
+                      "sdk/v0.7.28.dev118.976c9e24d/uuid",
+                      "sdk/v0.7.28.dev118.976c9e24d/video",
+                      "sdk/v0.7.28.dev118.976c9e24d/vision",
+                      "sdk/v0.7.28.dev118.976c9e24d/codeccontextmetadata",
+                      "sdk/v0.7.28.dev118.976c9e24d/containermetadata",
+                      "sdk/v0.7.28.dev118.976c9e24d/streammetadata",
+                      "sdk/v0.7.28.dev118.976c9e24d/sceneinfo",
+                      "sdk/v0.7.28.dev118.976c9e24d/videosegment"
+                    ]
+                  },
+                  {
+                    "group": "AI Integrations",
+                    "pages": [
+                      "sdk/v0.7.28.dev118.976c9e24d/anthropic",
+                      "sdk/v0.7.28.dev118.976c9e24d/bedrock",
+                      "sdk/v0.7.28.dev118.976c9e24d/bfl",
+                      "sdk/v0.7.28.dev118.976c9e24d/deepseek",
+                      "sdk/v0.7.28.dev118.976c9e24d/fabric",
+                      "sdk/v0.7.28.dev118.976c9e24d/fal",
+                      "sdk/v0.7.28.dev118.976c9e24d/fireworks",
+                      "sdk/v0.7.28.dev118.976c9e24d/gemini",
+                      "sdk/v0.7.28.dev118.976c9e24d/groq",
+                      "sdk/v0.7.28.dev118.976c9e24d/huggingface",
+                      "sdk/v0.7.28.dev118.976c9e24d/jina",
+                      "sdk/v0.7.28.dev118.976c9e24d/llama_cpp",
+                      "sdk/v0.7.28.dev118.976c9e24d/mistralai",
+                      "sdk/v0.7.28.dev118.976c9e24d/nebius",
+                      "sdk/v0.7.28.dev118.976c9e24d/ollama",
+                      "sdk/v0.7.28.dev118.976c9e24d/openai",
+                      "sdk/v0.7.28.dev118.976c9e24d/openllm",
+                      "sdk/v0.7.28.dev118.976c9e24d/openrouter",
+                      "sdk/v0.7.28.dev118.976c9e24d/parallel",
+                      "sdk/v0.7.28.dev118.976c9e24d/replicate",
+                      "sdk/v0.7.28.dev118.976c9e24d/runwayml",
+                      "sdk/v0.7.28.dev118.976c9e24d/together",
+                      "sdk/v0.7.28.dev118.976c9e24d/twelvelabs",
+                      "sdk/v0.7.28.dev118.976c9e24d/vllm",
+                      "sdk/v0.7.28.dev118.976c9e24d/vlmrun",
+                      "sdk/v0.7.28.dev118.976c9e24d/vlmrun_gateway",
+                      "sdk/v0.7.28.dev118.976c9e24d/voyageai",
+                      "sdk/v0.7.28.dev118.976c9e24d/whisper",
+                      "sdk/v0.7.28.dev118.976c9e24d/whisperx",
+                      "sdk/v0.7.28.dev118.976c9e24d/yolox",
+                      "sdk/v0.7.28.dev118.976c9e24d/embeddingresult",
+                      "sdk/v0.7.28.dev118.976c9e24d/whispersegment",
+                      "sdk/v0.7.28.dev118.976c9e24d/whispertranscription",
+                      "sdk/v0.7.28.dev118.976c9e24d/whisperword"
+                    ]
+                  },
+                  {
+                    "group": "Serving",
+                    "pages": [
+                      "sdk/v0.7.28.dev118.976c9e24d/serving",
+                      "sdk/v0.7.28.dev118.976c9e24d/fastapirouter",
+                      "sdk/v0.7.28.dev118.976c9e24d/sqlexport"
+                    ]
+                  },
+                  {
+                    "group": "Import/Export",
+                    "pages": [
+                      "sdk/v0.7.28.dev118.976c9e24d/io"
+                    ]
+                  },
+                  {
+                    "group": "Observability",
+                    "pages": [
+                      "sdk/v0.7.28.dev118.976c9e24d/telemetry",
+                      "sdk/v0.7.28.dev118.976c9e24d/counter",
+                      "sdk/v0.7.28.dev118.976c9e24d/histogram",
+                      "sdk/v0.7.28.dev118.976c9e24d/pixeltable",
+                      "sdk/v0.7.28.dev118.976c9e24d/pixeltableinstrumentor",
+                      {
+                        "group": "Application Instrumentation",
+                        "pages": []
+                      }
                     ]
                   }
                 ]
@@ -198,6 +395,7 @@
                 "pages": [
                   "howto/cookbooks/agents/agentic-patterns",
                   "howto/cookbooks/agents/pattern-rag-pipeline",
+                  "howto/cookbooks/agents/pattern-llm-judge",
                   "howto/use-cases/rag-demo",
                   "howto/use-cases/rag-operations",
                   "howto/cookbooks/agents/pattern-agent-memory",
@@ -213,6 +411,7 @@
                   "howto/cookbooks/text/text-summarize",
                   "howto/cookbooks/text/text-translate",
                   "howto/cookbooks/text/text-extract-entities",
+                  "howto/cookbooks/text/doc-ingest-website",
                   "howto/cookbooks/text/doc-chunk-for-rag",
                   "howto/cookbooks/text/doc-extract-text-from-office-files"
                 ]
@@ -221,6 +420,7 @@
                 "group": "Images",
                 "expanded": false,
                 "pages": [
+                  "howto/cookbooks/images/yolox-object-detection",
                   "howto/cookbooks/images/img-detect-objects",
                   "howto/cookbooks/images/img-detection-vs-segmentation",
                   "howto/cookbooks/images/img-visualize-detections",
@@ -241,6 +441,7 @@
                 "group": "Audio",
                 "expanded": false,
                 "pages": [
+                  "howto/cookbooks/audio/whisperx-transcription",
                   "howto/cookbooks/audio/audio-transcribe",
                   "howto/use-cases/audio-transcriptions",
                   "howto/cookbooks/audio/audio-summarize-podcast",
@@ -299,7 +500,6 @@
           {
             "group": "Core Concepts",
             "pages": [
-              "platform/type-system",
               "tutorials/tables-and-data-operations",
               "tutorials/computed-columns",
               "platform/views",
@@ -319,7 +519,19 @@
           {
             "group": "Built-in Integrations",
             "pages": [
-              "integrations/frameworks"
+              "integrations/frameworks",
+              "integrations/dspy",
+              "integrations/pydantic-ai"
+            ]
+          },
+          {
+            "group": "Observability",
+            "pages": [
+              "integrations/langfuse",
+              "integrations/phoenix",
+              "integrations/logfire",
+              "integrations/opik",
+              "integrations/signoz"
             ]
           },
           {
@@ -350,17 +562,21 @@
               "howto/providers/working-with-jina",
               "howto/providers/working-with-llama-cpp",
               "howto/providers/working-with-mistralai",
+              "howto/providers/working-with-nebius",
               "howto/providers/working-with-ollama",
               "howto/providers/working-with-openai",
+              "howto/providers/working-with-openllm",
               "howto/providers/working-with-openrouter",
+              "howto/providers/working-with-parallel",
               "howto/providers/working-with-pydantic",
               "howto/providers/working-with-replicate",
-              "howto/providers/working-with-reve",
               "howto/providers/working-with-runwayml",
               "howto/providers/working-with-tigris",
               "howto/providers/working-with-together",
               "howto/providers/working-with-twelvelabs",
               "howto/providers/working-with-vllm",
+              "howto/providers/working-with-vlmrun",
+              "howto/providers/working-with-vlmrun-gateway",
               "howto/providers/working-with-voyageai",
               "howto/working-with-fiftyone"
             ]
@@ -374,247 +590,6 @@
             "group": "Release History",
             "pages": [
               "changelog/changelog"
-            ]
-          }
-        ]
-      },
-      {
-        "tab": "Python SDK",
-        "dropdowns": [
-          {
-            "dropdown": "latest",
-            "icon": "rocket",
-            "groups": [
-              {
-                "group": "SDK Reference",
-                "pages": [
-                  {
-                    "group": "Core API",
-                    "pages": [
-                      "sdk/latest/pixeltable",
-                      "sdk/latest/table",
-                      "sdk/latest/query",
-                      "sdk/latest/resultset",
-                      "sdk/latest/row",
-                      "sdk/latest/rowbatch",
-                      "sdk/latest/cellerror",
-                      "sdk/latest/resultcursor",
-                      "sdk/latest/expr",
-                      "sdk/latest/columnref",
-                      "sdk/latest/columnmetadata",
-                      "sdk/latest/dircontents",
-                      "sdk/latest/directorynode",
-                      "sdk/latest/indexmetadata",
-                      "sdk/latest/tablemetadata",
-                      "sdk/latest/tablenode",
-                      "sdk/latest/treenode",
-                      "sdk/latest/updatestatus",
-                      "sdk/latest/versionmetadata",
-                      "sdk/latest/columnspec"
-                    ]
-                  },
-                  {
-                    "group": "Built-in Functions and Operators",
-                    "pages": [
-                      "sdk/latest/functions",
-                      "sdk/latest/array",
-                      "sdk/latest/audio",
-                      "sdk/latest/date",
-                      "sdk/latest/document",
-                      "sdk/latest/image",
-                      "sdk/latest/json",
-                      "sdk/latest/math",
-                      "sdk/latest/net",
-                      "sdk/latest/string",
-                      "sdk/latest/timestamp",
-                      "sdk/latest/uuid",
-                      "sdk/latest/video",
-                      "sdk/latest/vision",
-                      "sdk/latest/codeccontextmetadata",
-                      "sdk/latest/containermetadata",
-                      "sdk/latest/streammetadata",
-                      "sdk/latest/sceneinfo",
-                      "sdk/latest/videosegment"
-                    ]
-                  },
-                  {
-                    "group": "AI Integrations",
-                    "pages": [
-                      "sdk/latest/anthropic",
-                      "sdk/latest/bedrock",
-                      "sdk/latest/bfl",
-                      "sdk/latest/deepseek",
-                      "sdk/latest/fabric",
-                      "sdk/latest/fal",
-                      "sdk/latest/fireworks",
-                      "sdk/latest/gemini",
-                      "sdk/latest/groq",
-                      "sdk/latest/huggingface",
-                      "sdk/latest/jina",
-                      "sdk/latest/llama_cpp",
-                      "sdk/latest/mistralai",
-                      "sdk/latest/nebius",
-                      "sdk/latest/ollama",
-                      "sdk/latest/openai",
-                      "sdk/latest/openrouter",
-                      "sdk/latest/replicate",
-                      "sdk/latest/reve",
-                      "sdk/latest/runwayml",
-                      "sdk/latest/together",
-                      "sdk/latest/twelvelabs",
-                      "sdk/latest/vllm",
-                      "sdk/latest/voyageai",
-                      "sdk/latest/whisper",
-                      "sdk/latest/whisperx",
-                      "sdk/latest/yolox"
-                    ]
-                  },
-                  {
-                    "group": "Serving",
-                    "pages": [
-                      "sdk/latest/serving",
-                      "sdk/latest/fastapirouter",
-                      "sdk/latest/sqlexport"
-                    ]
-                  },
-                  {
-                    "group": "Import/Export",
-                    "pages": [
-                      "sdk/latest/io"
-                    ]
-                  },
-                  {
-                    "group": "Observability",
-                    "pages": [
-                      "sdk/latest/telemetry",
-                      "sdk/latest/pixeltable",
-                      "sdk/latest/pixeltableinstrumentor",
-                      {
-                        "group": "Application Instrumentation",
-                        "pages": []
-                      }
-                    ]
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "dropdown": "v0.6.9.dev21.54eec652",
-            "icon": "rocket",
-            "groups": [
-              {
-                "group": "SDK Reference",
-                "pages": [
-                  {
-                    "group": "Core API",
-                    "pages": [
-                      "sdk/v0.6.9.dev21.54eec652/pixeltable",
-                      "sdk/v0.6.9.dev21.54eec652/table",
-                      "sdk/v0.6.9.dev21.54eec652/query",
-                      "sdk/v0.6.9.dev21.54eec652/resultset",
-                      "sdk/v0.6.9.dev21.54eec652/row",
-                      "sdk/v0.6.9.dev21.54eec652/rowbatch",
-                      "sdk/v0.6.9.dev21.54eec652/cellerror",
-                      "sdk/v0.6.9.dev21.54eec652/resultcursor",
-                      "sdk/v0.6.9.dev21.54eec652/expr",
-                      "sdk/v0.6.9.dev21.54eec652/columnref",
-                      "sdk/v0.6.9.dev21.54eec652/columnmetadata",
-                      "sdk/v0.6.9.dev21.54eec652/dircontents",
-                      "sdk/v0.6.9.dev21.54eec652/directorynode",
-                      "sdk/v0.6.9.dev21.54eec652/indexmetadata",
-                      "sdk/v0.6.9.dev21.54eec652/tablemetadata",
-                      "sdk/v0.6.9.dev21.54eec652/tablenode",
-                      "sdk/v0.6.9.dev21.54eec652/treenode",
-                      "sdk/v0.6.9.dev21.54eec652/updatestatus",
-                      "sdk/v0.6.9.dev21.54eec652/versionmetadata",
-                      "sdk/v0.6.9.dev21.54eec652/columnspec"
-                    ]
-                  },
-                  {
-                    "group": "Built-in Functions and Operators",
-                    "pages": [
-                      "sdk/v0.6.9.dev21.54eec652/functions",
-                      "sdk/v0.6.9.dev21.54eec652/array",
-                      "sdk/v0.6.9.dev21.54eec652/audio",
-                      "sdk/v0.6.9.dev21.54eec652/date",
-                      "sdk/v0.6.9.dev21.54eec652/document",
-                      "sdk/v0.6.9.dev21.54eec652/image",
-                      "sdk/v0.6.9.dev21.54eec652/json",
-                      "sdk/v0.6.9.dev21.54eec652/math",
-                      "sdk/v0.6.9.dev21.54eec652/net",
-                      "sdk/v0.6.9.dev21.54eec652/string",
-                      "sdk/v0.6.9.dev21.54eec652/timestamp",
-                      "sdk/v0.6.9.dev21.54eec652/uuid",
-                      "sdk/v0.6.9.dev21.54eec652/video",
-                      "sdk/v0.6.9.dev21.54eec652/vision",
-                      "sdk/v0.6.9.dev21.54eec652/codeccontextmetadata",
-                      "sdk/v0.6.9.dev21.54eec652/containermetadata",
-                      "sdk/v0.6.9.dev21.54eec652/streammetadata",
-                      "sdk/v0.6.9.dev21.54eec652/sceneinfo",
-                      "sdk/v0.6.9.dev21.54eec652/videosegment"
-                    ]
-                  },
-                  {
-                    "group": "AI Integrations",
-                    "pages": [
-                      "sdk/v0.6.9.dev21.54eec652/anthropic",
-                      "sdk/v0.6.9.dev21.54eec652/bedrock",
-                      "sdk/v0.6.9.dev21.54eec652/bfl",
-                      "sdk/v0.6.9.dev21.54eec652/deepseek",
-                      "sdk/v0.6.9.dev21.54eec652/fabric",
-                      "sdk/v0.6.9.dev21.54eec652/fal",
-                      "sdk/v0.6.9.dev21.54eec652/fireworks",
-                      "sdk/v0.6.9.dev21.54eec652/gemini",
-                      "sdk/v0.6.9.dev21.54eec652/groq",
-                      "sdk/v0.6.9.dev21.54eec652/huggingface",
-                      "sdk/v0.6.9.dev21.54eec652/jina",
-                      "sdk/v0.6.9.dev21.54eec652/llama_cpp",
-                      "sdk/v0.6.9.dev21.54eec652/mistralai",
-                      "sdk/v0.6.9.dev21.54eec652/nebius",
-                      "sdk/v0.6.9.dev21.54eec652/ollama",
-                      "sdk/v0.6.9.dev21.54eec652/openai",
-                      "sdk/v0.6.9.dev21.54eec652/openrouter",
-                      "sdk/v0.6.9.dev21.54eec652/replicate",
-                      "sdk/v0.6.9.dev21.54eec652/reve",
-                      "sdk/v0.6.9.dev21.54eec652/runwayml",
-                      "sdk/v0.6.9.dev21.54eec652/together",
-                      "sdk/v0.6.9.dev21.54eec652/twelvelabs",
-                      "sdk/v0.6.9.dev21.54eec652/vllm",
-                      "sdk/v0.6.9.dev21.54eec652/voyageai",
-                      "sdk/v0.6.9.dev21.54eec652/whisper",
-                      "sdk/v0.6.9.dev21.54eec652/whisperx",
-                      "sdk/v0.6.9.dev21.54eec652/yolox"
-                    ]
-                  },
-                  {
-                    "group": "Serving",
-                    "pages": [
-                      "sdk/v0.6.9.dev21.54eec652/serving",
-                      "sdk/v0.6.9.dev21.54eec652/fastapirouter",
-                      "sdk/v0.6.9.dev21.54eec652/sqlexport"
-                    ]
-                  },
-                  {
-                    "group": "Import/Export",
-                    "pages": [
-                      "sdk/v0.6.9.dev21.54eec652/io"
-                    ]
-                  },
-                  {
-                    "group": "Observability",
-                    "pages": [
-                      "sdk/v0.6.9.dev21.54eec652/telemetry",
-                      "sdk/v0.6.9.dev21.54eec652/pixeltable",
-                      "sdk/v0.6.9.dev21.54eec652/pixeltableinstrumentor",
-                      {
-                        "group": "Application Instrumentation",
-                        "pages": []
-                      }
-                    ]
-                  }
-                ]
-              }
             ]
           }
         ]
@@ -670,8 +645,12 @@
       "weight": 600
     },
     "body": {
-      "family": "Inter",
-      "weight": 400
+      "family": "Inter"
+    }
+  },
+  "seo": {
+    "metatags": {
+      "canonical": "https://docs.pixeltable.com"
     }
   },
   "contextual": {
@@ -680,7 +659,10 @@
       "view",
       "chatgpt",
       "claude",
-      "cursor"
+      "mcp",
+      "add-mcp",
+      "cursor",
+      "vscode"
     ]
   },
   "integrations": {
@@ -696,6 +678,34 @@
     }
   },
   "redirects": [
+    {
+      "source": "/sdk/latest/pixeltable/serving/SqlExport",
+      "destination": "/sdk/latest/sqlexport"
+    },
+    {
+      "source": "/overview/from-your-stack",
+      "destination": "/howto/coming-from"
+    },
+    {
+      "source": "/migrate",
+      "destination": "/howto/coming-from"
+    },
+    {
+      "source": "/migrate/from-diy-data-pipeline",
+      "destination": "/howto/coming-from#scripts-and-airflow"
+    },
+    {
+      "source": "/migrate/from-rdbms-vectordbs",
+      "destination": "/howto/coming-from#pinecone-and-milvus"
+    },
+    {
+      "source": "/migrate/from-agent-frameworks",
+      "destination": "/howto/coming-from#langgraph"
+    },
+    {
+      "source": "/migrate/from-hand-written-endpoints",
+      "destination": "/howto/deployment/serving"
+    },
     {
       "source": "/platform/tables",
       "destination": "/tutorials/tables-and-data-operations"
@@ -723,6 +733,10 @@
     {
       "source": "/platform/deployment",
       "destination": "/howto/deployment/overview"
+    },
+    {
+      "source": "/howto/deployment/monitoring",
+      "destination": "/howto/deployment/operations#monitoring"
     },
     {
       "source": "/overview/installation",
@@ -794,7 +808,7 @@
     },
     {
       "source": "/examples/vision/yolox",
-      "destination": "/howto/cookbooks/images/img-detect-objects"
+      "destination": "/howto/cookbooks/images/yolox-object-detection"
     },
     {
       "source": "/examples/vision/object-detection",
@@ -910,7 +924,23 @@
     },
     {
       "source": "/cloud/services",
-      "destination": "/use-cases/services"
+      "destination": "/cloud"
+    },
+    {
+      "source": "/howto/deployment/cloud",
+      "destination": "/cloud"
+    },
+    {
+      "source": "/docs/cloud",
+      "destination": "/cloud"
+    },
+    {
+      "source": "/use-cases/services",
+      "destination": "/cloud"
+    },
+    {
+      "source": "/use-cases/cloud",
+      "destination": "/cloud"
     },
     {
       "source": "/notebooks/integrations/working-with-bedrock",
@@ -977,10 +1007,6 @@
       "destination": "/howto/providers/working-with-replicate"
     },
     {
-      "source": "/notebooks/integrations/working-with-reve",
-      "destination": "/howto/providers/working-with-reve"
-    },
-    {
       "source": "/notebooks/integrations/working-with-runwayml",
       "destination": "/howto/providers/working-with-runwayml"
     },
@@ -1031,6 +1057,30 @@
     {
       "source": "/overview/python-sdk",
       "destination": "/sdk/latest/pixeltable"
+    },
+    {
+      "source": "/platform/custom-functions",
+      "destination": "/platform/udfs-in-pixeltable"
+    },
+    {
+      "source": "/platform/vector-database",
+      "destination": "/platform/embedding-indexes"
+    },
+    {
+      "source": "/libraries/overview",
+      "destination": "/use-cases/agentic-workflows"
+    },
+    {
+      "source": "/libraries/mcp",
+      "destination": "/use-cases/agentic-workflows"
+    },
+    {
+      "source": "/libraries/pixelagent",
+      "destination": "/integrations/frameworks"
+    },
+    {
+      "source": "/libraries/yolox",
+      "destination": "/howto/cookbooks/images/yolox-object-detection"
     }
   ]
 }

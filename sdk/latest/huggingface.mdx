@@ -91,6 +91,7 @@ tbl.add_computed_column(
 @pxt.udf
 clip(
     text: pxt.String,
+    *,
     model_id: pxt.String
 ) -> pxt.Array[(None,), float32]
 
@@ -98,6 +99,7 @@ clip(
 @pxt.udf
 clip(
     image: pxt.Image,
+    *,
     model_id: pxt.String
 ) -> pxt.Array[(None,), float32]
 ```
@@ -564,7 +566,7 @@ matches the concept.
 
 __Requirements:__
 
-- `pip install torch transformers`
+- `pip install torch torchvision transformers`
 - `facebook/sam3` is a gated repository. Request access on its
     [model page](https://huggingface.co/facebook/sam3), then authenticate with
     `huggingface-cli login` (or set the `HF_TOKEN` environment variable) before calling this UDF.
@@ -869,7 +871,7 @@ __Requirements:__
 
 - **`text`** (`pxt.String`): The text to classify.
 - **`model_id`** (`pxt.String`): The pretrained model to use for classification.
-- **`top_k`** (`pxt.Int`): The number of top predictions to return.
+- **`top_k`** (`pxt.Int`): The number of top predictions to return; if it exceeds the number of labels, all labels are returned.
 
 **Returns:**
 
@@ -1154,7 +1156,7 @@ __Requirements:__
 
 - **`image`** (`pxt.Image`): The image to classify.
 - **`model_id`** (`pxt.String`): The pretrained model to use for the classification.
-- **`top_k`** (`pxt.Int`): The number of classes to return.
+- **`top_k`** (`pxt.Int`): The number of classes to return; if it exceeds the number of classes, all classes are returned.
 
 **Returns:**
 

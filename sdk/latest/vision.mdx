@@ -219,6 +219,7 @@ Pad a list of bounding boxes.
 bboxes_resize(
     bboxes: pxt.Json[(Json, ...)],
     format: pxt.String,
+    *,
     width: pxt.Int | None,
     height: pxt.Int | None,
     aspect: pxt.String | None,
@@ -230,6 +231,7 @@ bboxes_resize(
 bboxes_resize(
     bboxes: pxt.Json[(Json, ...)],
     format: pxt.String,
+    *,
     width: pxt.Float | None,
     height: pxt.Float | None,
     aspect: pxt.Float | None,
@@ -370,7 +372,7 @@ Evaluates the performance of a set of predicted bounding boxes against a set of 
   - `category` (`int`): the label class
   - `tp` (`list[int]`): 1 or 0 for each predicted bounding box of this class, indicating a true positive
   - `fp` (`list[int]`): 1 or 0 for each predicted bounding box of this class; `fp[n] == 1 - tp[n]`
-  - `scores` (`list[float]`): the predicted scores for each bounding box of this class
+  - `scores` (`list[float]`): the predicted scores for each bounding box of this class, in prediction order
   - `num_gts` (`int`): the number of ground truth bounding boxes of this class
 
 
@@ -382,6 +384,7 @@ Evaluates the performance of a set of predicted bounding boxes against a set of 
 overlay_segmentation(
     img: pxt.Image,
     segmentation: pxt.Array[(None, None), int32],
+    *,
     alpha: pxt.Float,
     background: pxt.Int,
     segment_colors: pxt.Json[(String, ...)] | None,
@@ -394,6 +397,7 @@ overlay_segmentation(
 overlay_segmentation(
     img: pxt.Image,
     segmentation: pxt.Array[(None, None, None), bool],
+    *,
     ids: pxt.Array[(None,), int64] | None,
     alpha: pxt.Float,
     segment_colors: pxt.Json[(String, ...)] | None,

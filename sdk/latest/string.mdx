@@ -642,7 +642,7 @@ Equivalent to [`str.replace()`](https://docs.python.org/3/library/stdtypes.html#
 
 **Parameters:**
 
-- **`substr`** (`pxt.String`): string literal
+- **`substr`** (`pxt.String`): substring to replace
 - **`repl`** (`pxt.String`): replacement string
 - **`n`** (`pxt.Int | None`): number of replacements to make (if `None`, replace all occurrences)
 
@@ -758,6 +758,7 @@ rpartition(
 
 This method splits string at the last occurrence of `sep`, and returns a list containing the part before the
 separator, the separator itself, and the part after the separator.
+If the separator is not found, return 3 elements containing two empty strings, followed by the string itself.
 
 
 ## <span style={{ 'color': 'gray' }}>udf</span>&nbsp; rstrip()
@@ -827,7 +828,7 @@ Replace a positional slice with another value.
 
 ```python Signature
 @pxt.udf
-startswith(self: pxt.String, substr: pxt.String) -> pxt.Int
+startswith(self: pxt.String, substr: pxt.String) -> pxt.Bool
 ```
 
 Return `True` if string starts with `substr`, otherwise return `False`.

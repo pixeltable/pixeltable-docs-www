@@ -18,6 +18,41 @@ t.select(t.timestamp_col.year, t.timestamp_col.weekday()).collect()
 ```
 
 
+## <span style={{ 'color': 'gray' }}>udf</span>&nbsp; add_seconds()
+
+```python Signature
+@pxt.udf
+add_seconds(self: pxt.Timestamp, seconds: pxt.Float) -> pxt.Timestamp
+```
+
+Add `seconds` to the timestamp.
+
+The offset is elapsed time: 86400 seconds across a daylight saving time change move the wall-clock time by 23 or
+25 hours. A timestamp without a time zone is in the default time zone. `t.ts + timedelta(...)` and
+`t.ts - timedelta(...)` are shorthand for `add_seconds()`.
+[`seconds_since()`](./timestamp#func-seconds_since) returns the offset between two timestamps.
+
+**Parameters:**
+
+- **`seconds`** (`pxt.Float`): The number of seconds to add. A negative number subtracts.
+
+**Examples:**
+
+The time one hour after `created_at`:
+
+```python
+t.select(t.created_at.add_seconds(3600)).collect()
+```
+
+The tickets created during the last 7 days:
+
+```python
+t.where(
+    t.created_at > pxtf.timestamp.now() - datetime.timedelta(days=7)
+).collect()
+```
+
+
 ## <span style={{ 'color': 'gray' }}>udf</span>&nbsp; astimezone()
 
 ```python Signature
@@ -162,6 +197,36 @@ Between 1 and 12 inclusive.
 Equivalent to [`datetime.month`](https://docs.python.org/3/library/datetime.html#datetime.datetime.month).
 
 
+## <span style={{ 'color': 'gray' }}>udf</span>&nbsp; now()
+
+```python Signature
+@pxt.udf
+now() -> pxt.Timestamp
+```
+
+Return the current time in the default time zone.
+
+A query, or a computed column with `stored=False`, evaluates it when the query runs. A stored computed column
+records the time of the insert, and a recompute replaces it with the time of the recompute.
+
+Equivalent to [`datetime.now()`](https://docs.python.org/3/library/datetime.html#datetime.datetime.now), with
+the default time zone as `tz`.
+
+**Examples:**
+
+The tickets that are past due:
+
+```python
+t.where(t.due_at < pxtf.timestamp.now()).collect()
+```
+
+A column that stays current, in a table model:
+
+```python
+overdue = pxt.Column(value=due_at < pxtf.timestamp.now(), stored=False)
+```
+
+
 ## <span style={{ 'color': 'gray' }}>udf</span>&nbsp; posix_timestamp()
 
 ```python Signature
@@ -208,6 +273,32 @@ Between 0 and 59 inclusive.
 Equivalent to [`datetime.second`](https://docs.python.org/3/library/datetime.html#datetime.datetime.second).
 
 
+## <span style={{ 'color': 'gray' }}>udf</span>&nbsp; seconds_since()
+
+```python Signature
+@pxt.udf
+seconds_since(self: pxt.Timestamp, start: pxt.Timestamp) -> pxt.Float
+```
+
+Return the number of seconds from `start` to the timestamp.
+
+The result is elapsed time, and it is negative if the timestamp is earlier than `start`. A timestamp without a
+time zone is in the default time zone.
+[`add_seconds()`](./timestamp#func-add_seconds) adds such an offset to a timestamp.
+
+**Parameters:**
+
+- **`start`** (`pxt.Timestamp`): The start of the measured interval.
+
+**Examples:**
+
+The time each ticket took to resolve, in hours:
+
+```python
+t.select(hours=t.resolved_at.seconds_since(t.created_at) / 3600).collect()
+```
+
+
 ## <span style={{ 'color': 'gray' }}>udf</span>&nbsp; strftime()
 
 ```python Signature
@@ -235,6 +326,37 @@ strip_timezone(self: pxt.Timestamp) -> pxt.Timestamp
 Return a naive datetime with the same wall-clock as `self` and no `tzinfo`.
 
 Equivalent to [`datetime.replace(tzinfo=None)`](https://docs.python.org/3/library/datetime.html#datetime.datetime.replace).
+
+
+## <span style={{ 'color': 'gray' }}>udf</span>&nbsp; strptime()
+
+```python Signature
+@pxt.udf
+strptime(
+    date_string: pxt.String,
+    format: pxt.String
+) -> pxt.Timestamp
+```
+
+Parse a timestamp from date_string according to format. A timestamp without a time zone is in the default time
+zone.
+
+Equivalent to [`datetime.strptime()`](https://docs.python.org/3/library/datetime.html#datetime.datetime.strptime).
+For an ISO 8601 string, `astype(pxt.Timestamp)` is enough.
+
+**Parameters:**
+
+- **`date_string`** (`pxt.String`): The string to parse.
+- **`format`** (`pxt.String`): The format of date_string. For a complete list of formatting directives, see
+    [`strftime()` and `strptime()` Behavior](https://docs.python.org/3/library/datetime.html#strftime-and-strptime-behavior).
+
+**Examples:**
+
+```python
+t.add_computed_column(
+    received_at=pxtf.timestamp.strptime(t.received, '%d/%m/%Y %H:%M')
+)
+```
 
 
 ## <span style={{ 'color': 'gray' }}>udf</span>&nbsp; toordinal()

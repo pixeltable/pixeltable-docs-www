@@ -46,7 +46,7 @@ export const quartoRawHtml =
 <tr>
 <td style="vertical-align: middle;">HTTP endpoints</td>
 <td style="vertical-align: middle;">Hand-written FastAPI + Pydantic</td>
-<td style="vertical-align: middle;"><code>FastAPIRouter</code> or <code>pxt serve</code></td>
+<td style="vertical-align: middle;"><code>FastAPIRouter</code> or <code>pxt service</code></td>
 </tr>
 <tr>
 <td style="vertical-align: middle;">Versioning &amp; rollback</td>
@@ -610,7 +610,7 @@ expressions</td>
 </tr>
 <tr>
 <td style="vertical-align: middle;"><strong>Serve</strong></td>
-<td style="vertical-align: middle;"><code>FastAPIRouter</code> or <code>pxt serve</code></td>
+<td style="vertical-align: middle;"><code>FastAPIRouter</code> or <code>pxt service</code></td>
 </tr>
 <tr>
 <td style="vertical-align: middle;"><strong>Version</strong></td>
@@ -625,6 +625,10 @@ expressions</td>
 `];
 
 ### Why Pixeltable
+
+This notebook uses `pxt.create_table()` so you can run cells without a
+project. An app puts the same columns on a `TableModel` in `app.py` and
+creates the tables with `pxt schema update`.
 
 Every multimodal AI app needs the same five things: store media, run
 models, index embeddings, serve endpoints, version everything. Most
@@ -694,7 +698,7 @@ BASE_URL = 'https://raw.githubusercontent.com/pixeltable/pixeltable/release/docs
 ## 1. Store: Multimodal Tables {#store-multimodal-tables}
 
 Video, audio, images, and documents are first-class column types.
-`pip install pixeltable` is all you need.
+`pip install -U pixeltable` is all you need.
 
 
 ```python
@@ -859,7 +863,8 @@ videos.describe()
 ## 6. Serve: Queries Become API Endpoints {#serve-queries-become-api-endpoints}
 
 `@pxt.query` becomes an HTTP endpoint via `FastAPIRouter`. In
-production, use `pxt serve service.toml`. See [HTTP
+production, declare the service in an application file and run
+`pxt service update`. See [HTTP
 Serving](/howto/deployment/serving).
 
 
@@ -1008,15 +1013,15 @@ Added&nbsp;0&nbsp;column&nbsp;values&nbsp;with&nbsp;0&nbsp;errors&nbsp;in&nbsp;0
 ## Bonus: Cloud Storage (Optional)
 
 Free managed bucket with Pixeltable Cloud. Set two config values;
-computed media flows to cloud. See [Cloud
-Services](/use-cases/services).
+computed media flows to cloud. See [Deploy to Pixeltable
+Cloud](/howto/deployment/cloud).
 
 
 ```toml
 # ~/.pixeltable/config.toml
 [pixeltable]
 api_key = "your-pixeltable-cloud-api-key"
-output_media_dest = "pxtfs://yourorg:yourdb/home"
+output_media_dest = "pxt://yourorg:yourdb/buckets/home"
 ```
 
 ## Summary
@@ -1029,7 +1034,7 @@ output_media_dest = "pxtfs://yourorg:yourdb/home"
     Tour](/overview/ten-minute-tour)
 -   [Starter Kit](https://github.com/pixeltable/pixeltable-starter-kit)
     (FastAPI + React reference app)
--   [Cookbooks](/howto/cookbooks) (50+
-    recipes)
+-   [Cookbooks](/use-cases/multimodal-backend)
+    (50+ recipes)
 -   [Docs](/)
 -   [GitHub](https://github.com/pixeltable/pixeltable) (Apache 2.0)

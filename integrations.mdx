@@ -1,0 +1,80 @@
+---
+title: "Integrations"
+description: "See what Pixeltable connects to and how to set each one up."
+---
+
+Call a model by adding a computed column. The [model catalog](/integrations/frameworks) groups these providers by task.
+
+```python
+import pixeltable as pxt
+from pixeltable.functions import openai
+
+t = pxt.create_table('qa', {'prompt': pxt.String})
+t.add_computed_column(
+    answer=openai.chat_completions(
+        messages=[{'role': 'user', 'content': t.prompt}],
+        model='gpt-4o',
+    )
+)
+```
+
+## Hosted providers
+
+`built in` means no extra package. [Configuration](/platform/configuration) says where to store each key.
+
+| Provider | What you can do with it | Install | Credential |
+| :--- | :--- | :--- | :--- |
+| [Anthropic](/howto/providers/working-with-anthropic) | Chat, tool calling | `anthropic` | `ANTHROPIC_API_KEY` |
+| [AWS Bedrock](/howto/providers/working-with-bedrock) | Chat, embeddings, tool calling | `boto3` | `BEDROCK_API_KEY` |
+| [BFL (FLUX)](/howto/providers/working-with-bfl) | Image generation and editing | built in | `BFL_API_KEY` |
+| [DeepSeek](/howto/providers/working-with-deepseek) | Chat, code | built in | `DEEPSEEK_API_KEY` |
+| [Microsoft Fabric](/howto/providers/working-with-fabric) | Chat, embeddings | built in | Fabric workspace auth |
+| [fal.ai](/howto/providers/working-with-fal) | Any model it hosts, through `run()` | `fal-client` | `FAL_API_KEY` |
+| [Fireworks AI](/howto/providers/working-with-fireworks) | Chat | `fireworks-ai` | `FIREWORKS_API_KEY` |
+| [Google Gemini](/howto/providers/working-with-gemini) | Chat, embeddings, image, video, speech, transcription, tool calling | `google-genai` | `GEMINI_API_KEY` |
+| [Groq](/howto/providers/working-with-groq) | Chat, tool calling | `groq` | `GROQ_API_KEY` |
+| [Jina AI](/howto/providers/working-with-jina) | Embeddings, reranking | built in | `JINA_API_KEY` |
+| [Mistral AI](/howto/providers/working-with-mistralai) | Chat, embeddings | `mistralai` | `MISTRAL_API_KEY` |
+| [Nebius](/howto/providers/working-with-nebius) | Chat, embeddings | built in | `NEBIUS_API_KEY` |
+| [OpenAI](/howto/providers/working-with-openai) | Chat, embeddings, image, speech, transcription, tool calling | `openai` | `OPENAI_API_KEY` |
+| [OpenRouter](/howto/providers/working-with-openrouter) | Chat | `openai` | `OPENROUTER_API_KEY` |
+| [Replicate](/howto/providers/working-with-replicate) | Any model it hosts, through `run()` | `replicate` | `REPLICATE_API_TOKEN` |
+| [RunwayML](/howto/providers/working-with-runwayml) | Image and video generation | `runwayml` | `RUNWAYML_API_SECRET` |
+| [Together AI](/howto/providers/working-with-together) | Chat, embeddings, image generation | `together` | `TOGETHER_API_KEY` |
+| [Twelve Labs](/howto/providers/working-with-twelvelabs) | Embeddings for text, image, video, and audio | `twelvelabs` | `TWELVELABS_API_KEY` |
+| [Voyage AI](/howto/providers/working-with-voyageai) | Embeddings, reranking | `voyageai` | `VOYAGE_API_KEY` |
+
+## Local runtimes
+
+These runtimes need no API key. Set `OLLAMA_HOST` when the Ollama server is not on the default host. Named models such as SAM 3 and CLIP are on [Open models](/integrations/open-models).
+
+| Runtime | What you can do with it | Install |
+| :--- | :--- | :--- |
+| [Hugging Face](/howto/providers/working-with-hugging-face) | Chat, embeddings, vision, audio, segmentation | `transformers` |
+| [llama.cpp](/howto/providers/working-with-llama-cpp) | Chat with GGUF models on CPU or GPU | `llama-cpp-python` |
+| [Ollama](/howto/providers/working-with-ollama) | Chat, embeddings | `ollama` |
+| [vLLM](/howto/providers/working-with-vllm) | Chat on a GPU | `vllm` |
+
+## Embedding indexes
+
+[Embeddings](/integrations/embedding-model) lists each function. Pass one to `add_embedding_index()`.
+
+## Serving
+
+| Integration | What it does | Install |
+| :--- | :--- | :--- |
+| [HTTP serving](/howto/deployment/serving) | Expose tables and queries as HTTP endpoints via `FastAPIRouter`, configured in Python or a TOML service file | `pixeltable[serve]` |
+| [MCP](/use-cases/agentic-workflows) | Turn remote MCP tools into udfs with `pxt.mcp_udfs()`, and serve Pixeltable over MCP | `mcp` |
+| [Observability](/platform/observability) | Export internal spans to any OpenTelemetry backend | `pixeltable[otel]` |
+
+## Data
+
+Pixeltable reads a cloud file when a computation needs it, caches that file locally, and writes generated media back to the configured store.
+
+| Integration | What it does |
+| :--- | :--- |
+| [Cloud storage](/integrations/cloud-storage) | Read and write media in S3, GCS, Azure Blob, Cloudflare R2, Backblaze B2, and Tigris |
+| [Tigris](/howto/providers/working-with-tigris) | Object store also covered on the cloud storage page |
+| [Import & export](/integrations/import-export) | Move tables in and out as CSV, JSON, Parquet, pandas, Excel, SQL, Hugging Face datasets, Iceberg, and LanceDB |
+| [Voxel51](/howto/working-with-fiftyone) | Export images and labels to FiftyOne |
+| [Pydantic](/howto/providers/working-with-pydantic) | Declare a schema and insert validated rows |

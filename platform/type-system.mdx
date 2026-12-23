@@ -5,6 +5,10 @@ description: 'Understanding Pixeltable types for structured data, media, and ML 
 
 Pixeltable provides a rich type system designed for multimodal AI applications. Every column and expression has an associated type that determines what data it can hold and what operations are available.
 
+<Note>
+This page leads with a `TableModel` in `app.py`. Create those tables with `pxt schema update`. Notebooks and tests can still call `pxt.create_table()`, `add_computed_column()`, and `add_embedding_index()`.
+</Note>
+
 ## Type overview
 
 | Pixeltable Type | Python Type | Description |
@@ -23,6 +27,10 @@ Pixeltable provides a rich type system designed for multimodal AI applications. 
 | `pxt.Audio` | `str` (file path) | Audio files |
 | `pxt.Document` | `str` (file path) | Documents (PDFs, markdown, html, etc.) |
 
+A bare type is required. `title: pxt.String` rejects a missing value. Use `pxt.String | None` when the column may be empty. A column added to a table that already has rows must be nullable, so existing rows can stay empty.
+
+Table, column, and database names match without regard to case.
+
 <Info>
 `pxt.Audio`, `pxt.Video`, and `pxt.Document` return file paths when queried. Pixeltable automatically downloads and caches remote media locally. Use `.fileurl` to get the original URL.
 </Info>
@@ -32,12 +40,26 @@ Pixeltable provides a rich type system designed for multimodal AI applications. 
 ```python
 import pixeltable as pxt
 
+TableModel = pxt.model_base()
+
+
+class Example(TableModel, name='basic_types'):
+    text: pxt.String
+    count: pxt.Int
+    score: pxt.Float
+    active: pxt.Bool
+    created: pxt.Timestamp
+```
+
+In a notebook:
+
+```python
 table = pxt.create_table('example/basic_types', {
-    'text': pxt.String,        # Text data
-    'count': pxt.Int,          # Integer numbers
-    'score': pxt.Float,        # Decimal numbers
-    'active': pxt.Bool,        # Boolean values
-    'created': pxt.Timestamp   # Date/time values
+    'text': pxt.String,
+    'count': pxt.Int,
+    'score': pxt.Float,
+    'active': pxt.Bool,
+    'created': pxt.Timestamp
 })
 ```
 
@@ -79,11 +101,26 @@ See the [UUID cookbook](/howto/cookbooks/core/workflow-uuid-identity) for more e
 Pixeltable natively supports images, video, audio, and documents as first-class column types.
 
 ```python
+import pixeltable as pxt
+
+TableModel = pxt.model_base()
+
+
+class Media(TableModel, name='media'):
+    image: pxt.Image
+    video: pxt.Video
+    audio: pxt.Audio
+    document: pxt.Document
+```
+
+In a notebook:
+
+```python
 media = pxt.create_table('example/media', {
-    'image': pxt.Image,      # Any image
-    'video': pxt.Video,      # Video reference
-    'audio': pxt.Audio,      # Audio file
-    'document': pxt.Document # PDF/text document
+    'image': pxt.Image,
+    'video': pxt.Video,
+    'audio': pxt.Audio,
+    'document': pxt.Document
 })
 ```
 
@@ -114,18 +151,22 @@ See the [PIL Documentation](https://pillow.readthedocs.io/en/stable/handbook/con
 
 ## Array types (embeddings & tensors)
 
-Arrays are used for embeddings, feature vectors, and tensor data. They must always specify a shape and dtype.
+Arrays are used for embeddings, feature vectors, and tensor data. Use `pxt.Array` for unconstrained arrays,
+`pxt.Array[np.float32]` to constrain only the dtype, or `pxt.Array[(768,), np.float32]` to constrain both
+shape and dtype. Specifying a shape requires a dtype.
 
 ```python
+import numpy as np
+
 ml_data = pxt.create_table('example/ml_features', {
     # Fixed-size embedding (e.g., from CLIP or OpenAI)
-    'embedding': pxt.Array[(768,), pxt.Float],
+    'embedding': pxt.Array[(768,), np.float32],
 
     # Variable first dimension (batch of 512-dim vectors)
-    'features': pxt.Array[(None, 512), pxt.Float],
+    'features': pxt.Array[(None, 512), np.float32],
 
     # 3D tensor with flexible dimensions
-    'tensor': pxt.Array[(None, None, 3), pxt.Float]
+    'tensor': pxt.Array[(None, None, 3), np.float32]
 })
 ```
 
@@ -245,7 +286,7 @@ media.select(img=media.path.astype(pxt.Image)).collect()
 **Primary use case:** Converting string columns containing file paths or URLs to media types (`Image`, `Video`, `Audio`, `Document`).
 
 <Tip>
-For other type conversions, use built-in functions from the [`string`](/sdk/latest/string), [`json`](/sdk/latest/json), or [`math`](/sdk/latest/math) modules. For example, use `string.len()` to get string length as an integer, or access JSON fields directly.
+For other type conversions, use built-in functions from the [`string`](/sdk/latest/string), [`json`](/sdk/latest/json), or [`math`](/sdk/latest/math) modules. For example, use `string.len()` to get string length as an integer, `math.to_int()` to convert a Float to an Int, or access JSON fields directly. `math.to_int()` truncates toward zero; to round down, up or to the nearest integer, apply `floor()`, `ceil()` or `round()` first, as in `t.x.floor().to_int()`. `astype(pxt.Int)` raises an error for a Float.
 </Tip>
 
 ## Column properties
@@ -293,7 +334,7 @@ t.where(t.result == None).select(
   </Card>
 
   <Card title="Specify Array Shapes" icon="vector-square">
-    Always specify array shapes and dtypes. Use `None` for variable dimensions: `pxt.Array[(None, 768), pxt.Float]`.
+    Embedding indexes require a fixed 1-D shape and a dtype: `pxt.Array[(768,), np.float32]`. Elsewhere, use `None` for variable dimensions: `pxt.Array[(None, 768), np.float32]`.
   </Card>
 
   <Card title="Handle Errors Gracefully" icon="triangle-exclamation">
@@ -301,16 +342,38 @@ t.where(t.result == None).select(
   </Card>
 </CardGroup>
 
-## See also
+## Core concepts
 
-<CardGroup cols={2}>
-  <Card title="Tables & Data Operations" icon="table" href="/tutorials/tables-and-data-operations">
-    Creating and managing tables
+These tutorials show how to use the types on this page in tables, columns and queries:
+
+<CardGroup cols={3}>
+  <Card title="Tables and data operations" icon="table" href="/tutorials/tables-and-data-operations">
+    Create tables, then insert, update and delete rows.
   </Card>
-  <Card title="Computed Columns" icon="calculator" href="/tutorials/computed-columns">
-    Transform data with computed columns
+  <Card title="Computed columns" icon="calculator" href="/tutorials/computed-columns">
+    Save the result of a function or model call for every row.
   </Card>
-  <Card title="SDK Reference" icon="book" href="/sdk/latest">
-    Complete type reference
+  <Card title="Views" icon="layer-group" href="/platform/views">
+    Define a table from the rows of another table.
+  </Card>
+  <Card title="Queries and expressions" icon="magnifying-glass" href="/tutorials/queries-and-expressions">
+    Select, filter and transform data in a table.
+  </Card>
+  <Card title="UDFs" icon="code" href="/platform/udfs-in-pixeltable">
+    Use your own Python functions in columns and queries.
+  </Card>
+  <Card title="Iterators" icon="scissors" href="/platform/iterators">
+    Split documents, videos, audio and images into rows.
+  </Card>
+  <Card title="Embedding indexes" icon="compass" href="/platform/embedding-indexes">
+    Search text and media by similarity.
+  </Card>
+  <Card title="Version control and lineage" icon="clock-rotate-left" href="/platform/version-control">
+    Query earlier versions of a table and trace where its data came from.
+  </Card>
+  <Card title="External files" icon="folder-open" href="/platform/external-files">
+    Work with media files stored locally or in the cloud.
   </Card>
 </CardGroup>
+
+For every type and its options, see the [SDK reference](/sdk/latest).

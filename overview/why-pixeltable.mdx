@@ -1,0 +1,74 @@
+---
+title: 'Why Pixeltable?'
+description: 'Multimodal database, orchestration, and serving in one file, by the co-creators of Apache Parquet and Impala.'
+---
+
+Pixeltable puts your tables, model calls and HTTP routes in one file, `app.py`, so there are no scripts to keep files, results and embeddings in sync. The [Overview](/overview/pixeltable) shows what that looks like.
+
+## The stack it replaces
+
+Take a video search app: users upload videos, each one gets transcribed and summarized, and you search the summaries.
+
+| Job | Usually | In `app.py` |
+|---|---|---|
+| Store the videos and their metadata | An S3 bucket and a Postgres table | A table with a `video: pxt.Video` column |
+| Run the model steps | A queue or an Airflow DAG that extracts the audio, then calls Whisper and an LLM | Computed columns `audio`, `transcript` and `summary`, each reading the one before |
+| Search the summaries | A job that embeds them into a vector database | `pxt.EmbeddingIndex(summary, ...)` in the table's `__indexes__` |
+| Serve uploads and search | A FastAPI app over Postgres and the vector database | A `FastAPIRouter` with an insert route and a search route |
+| Keep it all consistent | Scripts in between | Nothing to write: inserting a row runs everything that depends on it |
+
+Each piece is fine on its own. The trouble is the joints. A video gets deleted from the bucket and its row stays behind. The DAG reruns every video because it can't tell which ones changed, unless you write that bookkeeping yourself. The vector database keeps serving embeddings of last week's summaries. And the first time you want to try a better prompt, you write a backfill script and hope it touches the right rows.
+
+In most of these projects, the plumbing is most of the code, and it's where most of the bugs are.
+
+[Index videos, PDFs and images](/quickstarts/index-media#video-search) is a working app like this one. It indexes the transcript and the video frames instead of a summary.
+
+## What a change costs
+
+Every computed column refers to the columns it reads, so Pixeltable knows what to run and, after a change, what to rerun. That's the part you'd otherwise build by hand.
+
+<CardGroup cols={3}>
+  <Card title="New rows only" icon="plus" href="/overview/how-it-works#when-computed-columns-run">
+    Upload 100 more videos and only those 100 get processed.
+  </Card>
+  <Card title="A better prompt" icon="pen" href="/overview/how-it-works#when-computed-columns-run">
+    `pxt recompute` redoes the summaries and their index. The transcripts you already paid for stay.
+  </Card>
+  <Card title="Failures and versions" icon="rotate-left" href="/overview/how-it-works#when-computed-columns-run">
+    With `on_error='ignore'`, a failed model call stays on its row for a targeted rerun. `pxt revert` undoes the last change to a table.
+  </Card>
+</CardGroup>
+
+## Why we built it
+
+We're database people. When we looked at multimodal AI projects, we kept finding the same thing. The models were the interesting part, and the team spent most of its time on data plumbing.
+
+Lovable and Bolt made web apps something one person can build, by putting a small surface over a hard problem. We wanted that for developers working with video, images, audio and documents, so we moved the work into the database. The engine tracks what depends on what, so it works out which rows to recompute. The first version of an app and its tenth revision are the same kind of work: edit `app.py`, run `pxt schema update`, then `pxt service update`.
+
+One file also helps when a coding agent writes the code. The agent writes the whole backend in `app.py`, and you review one diff instead of a change in every system. [Skills and MCP](/overview/building-pixeltable-with-llms) covers both.
+
+The longer version is in [Making Multimodal More Lovable](https://www.pixeltable.com/blog/making-multimodal-more-lovable).
+
+## When it's the wrong tool
+
+If you don't want a schema, Pixeltable is the wrong tool. Every column has a type, and the shape of every table lives in `app.py`.
+
+It isn't a no-code builder either. You write Python, and Pixeltable is the data layer under your app. The frontend is up to you, whether that's Lovable or your own React code calling the routes from its server.
+
+It won't pick your model or tell you whether the answers are any good. Video files are still big and model APIs still fail. What Pixeltable does is keep track of what ran and what needs to run again.
+
+The Overview has [more cases where another tool fits better](/overview/pixeltable#when-not-to-use-pixeltable), such as analytics over billions of rows.
+
+## Next
+
+<CardGroup cols={3}>
+  <Card title="Create an image processing API" icon="plug" href="/overview/quick-start">
+    From an empty folder to a POST that returns computed columns, on your machine.
+  </Card>
+  <Card title="Pixeltable Cloud" icon="cloud" href="/cloud">
+    `pxt db update` puts the same `app.py` on a hosted database. The guide goes from `pxt login` to a running service.
+  </Card>
+  <Card title="10-minute tour" icon="book-open" href="/overview/ten-minute-tour">
+    The same tables from a notebook, with no CLI and no HTTP server.
+  </Card>
+</CardGroup>

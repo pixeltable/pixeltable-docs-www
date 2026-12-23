@@ -1,258 +1,355 @@
 ---
-title: 'Quickstart'
-description: 'The fastest way to get started using Pixeltable'
+title: 'Create an image processing API'
+description: "Build an API that transforms every image you send it and stores the results, so you can retrieve them from Python or over HTTP."
 ---
 
-## System requirements
+{/* The code matches quickstarts/hosted-table.mdx and the quickstart in the Cloud dashboard (pixeltable-cloud, dashboard-quick-start.ts). Keep them the same. */}
 
-Before installing, ensure your system meets these requirements:
+This quickstart builds an API for an app that transforms images. The API you build and serve with Pixeltable has two endpoints:
 
-- Python 3.10 or higher
-- Linux, MacOS, or Windows
+- `/insert` transforms an image and stores the result, so your app can show it to users as soon as they add an image.
+- `/list` retrieves all the transformed images with their titles, so your app can display a gallery.
 
-## Installation
+This is the database table you'll build, in the [Pixeltable dashboard](/platform/dashboard), a local web UI where you can check your progress as you go. The schema is at the top, with the code that computes `quantized` and `width`, and the data is below:
 
-It is recommended that you install Pixeltable in a virtual environment.
+<Frame>
+  <img src="/images/quickstart.png" alt="The finished photos table in the dashboard: three rows, each with a title, the original photo, the quantized photo and the width" />
+</Frame>
+
+Two of the columns are computed, using [built-in UDFs](/sdk/latest/image) (user-defined functions):
+
+- **`quantized`** uses [`quantize()`](https://pillow.readthedocs.io/en/stable/reference/Image.html#PIL.Image.Image.quantize), a [Pillow](https://pillow.readthedocs.io/en/stable/) function that transforms an image into a limited number of colors, 8 in this example.
+- **`width`** uses `width()`, which returns the width of the original photo in pixels.
+
+<Note>
+  This app uses only built-in UDFs to minimize setup and run time, but in Pixeltable, any UDF can be used and chained in the same workflow, including UDFs that call an LLM.
+</Note>
+
+## Project structure
+
+By the end of the steps in this quickstart, you'll have this project:
+
+```text wrap
+my-pxt-quickstart/
+├── app.py            <- You create: transformation and endpoints
+├── insert_photos.py  <- You create: adds the first two photos
+├── pixeltable.toml   <- `pxt init` creates if using pip
+└── pyproject.toml    <- alt toml: `pxt init` updates if using uv
+```
+
+## Prerequisites
+
+You need Python 3.11 or later, on Linux, macOS or Windows. The example calls no AI model, so you don't need a model provider's API key. You don't need a Pixeltable Cloud account either.
+
+<Warning>
+  Run `python3 --version` first (`python --version` on Windows).
+
+  - **With pip**, you need Python 3.11 or later. On an older Python, `pip` installs an older Pixeltable without an error, and the commands below fail.
+  - **With uv**, any Python works. If you don't have Python 3.12, uv downloads a copy that only uv projects use, and your installed Python doesn't change.
+</Warning>
+
+Make the `my-pxt-quickstart` folder and install Pixeltable:
 
 <Tabs>
-  <Tab title="venv">
-    <Steps>
-      <Step title="Create virtual environment">
-        ```bash
-        python -m venv .venv
-        ```
-      </Step>
-      <Step title="Activate environment">
-        <CodeGroup>
-          ```bash Linux/MacOS
-          source .venv/bin/activate
-          ```
-          ```bash Windows
-          .venv\Scripts\activate
-          ```
-        </CodeGroup>
-      </Step>
-      <Step title="Install Pixeltable">
-        ```bash
-        pip install pixeltable
-        ```
-      </Step>
-    </Steps>
+  <Tab title="macOS/Linux">
+    ```bash
+    mkdir my-pxt-quickstart
+    cd my-pxt-quickstart
+    python3 -m venv .venv
+    source .venv/bin/activate
+    pip install -U 'pixeltable[serve]'
+    ```
+  </Tab>
+  <Tab title="Windows">
+    ```bash
+    mkdir my-pxt-quickstart
+    cd my-pxt-quickstart
+    python -m venv .venv
+    .venv\Scripts\activate
+    pip install -U "pixeltable[serve]"
+    ```
   </Tab>
   <Tab title="uv">
-    <Steps>
-      <Step title="Install uv">
-        Install uv from the [Installing uv](https://docs.astral.sh/uv/getting-started/installation/) guide.
-      </Step>
-      <Step title="Create environment">
-        ```bash
-        uv venv --python 3.12
-        ```
-      </Step>
-      <Step title="Activate environment">
-        <CodeGroup>
-          ```bash Linux/MacOS
-          source .venv/bin/activate
-          ```
-          ```bash Windows
-          .venv\Scripts\activate
-          ```
-        </CodeGroup>
-      </Step>
-      <Step title="Install Pixeltable">
-        ```bash
-        uv pip install pixeltable
-        ```
-      </Step>
-    </Steps>
-  </Tab>
-  <Tab title="conda">
-    <Steps>
-      <Step title="Install Miniconda">
-        Download and install from the [Miniconda Installation](https://www.anaconda.com/docs/getting-started/miniconda/main) guide.
-      </Step>
-      <Step title="Create and activate environment">
-        ```bash
-        conda create --name pxt python=3.12
-        conda activate pxt
-        ```
-      </Step>
-      <Step title="Install Pixeltable">
-        ```bash
-        pip install pixeltable
-        ```
-      </Step>
-    </Steps>
+    ```bash
+    uv init --bare --pin-python --python 3.12 my-pxt-quickstart
+    cd my-pxt-quickstart
+    uv add 'pixeltable[serve]'
+    source .venv/bin/activate   # Windows: .venv\Scripts\activate
+    ```
+
+    If you already have a uv project, run only the last two commands in it. Activating the environment lets you run `pxt` and `python` without `uv run`.
   </Tab>
 </Tabs>
 
-## Getting help
+## Starter code
 
-- Join our [Discord Community](https://discord.com/invite/QPyqFYx2UN)
-- Report issues on [GitHub](https://github.com/pixeltable/pixeltable/issues)
-- Contact [support@pixeltable.com](mailto:support@pixeltable.com)
+In `my-pxt-quickstart`, create a file named `app.py`:
 
-## Build an image analysis app
+<CodeGroup>
+```bash macOS/Linux
+touch app.py
+```
 
-<Tip>
-This guide will help you spin up a functioning AI workload in 5 minutes.
-</Tip>
+```powershell Windows (PowerShell)
+New-Item app.py
+```
+</CodeGroup>
+
+This is the whole app. Copy it into `app.py`:
+
+```python app.py
+import pixeltable as pxt
+import pixeltable.functions as pxtf
+from pixeltable.serving import FastAPIRouter
+
+TableModel = pxt.model_base()
+
+class Photos(TableModel, name='photos'):
+    title: pxt.String
+    photo: pxt.Image
+    quantized = pxtf.image.convert(
+        pxtf.image.quantize(photo, colors=8), mode='RGB'
+    )
+    width = pxtf.image.width(photo)
+
+@pxt.query
+def all_photos() -> pxt.Query:
+    return Photos.select(Photos.title, Photos.quantized)
+
+api = FastAPIRouter(name='photos')
+api.add_insert_route(
+    Photos,
+    path='/insert',
+    inputs=[Photos.title, Photos.photo],
+    outputs=[Photos.quantized, Photos.width],
+)
+api.add_query_route(path='/list', query=all_photos)
+```
+
+Like `quantize()`, `convert()` and `width()` are built-in UDFs that wrap Pillow. A [computed column](/tutorials/computed-columns) can use any [UDF](/platform/udfs-in-pixeltable), such as:
+
+- **A built-in [integration](/integrations/frameworks)** with an AI provider.
+- **Your own Python function**, decorated with `@pxt.udf`.
+
+Computed columns can build on other computed columns. You can create an arbitrarily complex DAG, and Pixeltable will automatically parallelize the execution based on the dependencies implicit in the DAG.
+
+## Run it
+
+Installing Pixeltable also installed its [CLI](/platform/cli), `pxt`. Run the commands below in your terminal, from the `my-pxt-quickstart` folder.
 
 <Steps>
-  <Step title="Install Required Packages">
-    Pixeltable requires only a minimal set of Python packages by default. To use AI models, you'll need to install
-    additional dependencies.
-    ```bash
-    pip install torch transformers openai
-    ```
-  </Step>
+  <Step title="Create the table">
+    `app.py` defines the schema. These two commands set up the project and create an empty `photos` table with that schema:
 
-  <Step title="Create a Table">
-    ```python
+    - **`pxt init`** saves the project settings.
+    - **`pxt schema update`** creates the table in a local database.
+
+    ```bash
+    pxt init
+    pxt schema update app.py my_app
+    ```
+
+    You'll see a message that the `photos` table was created:
+
+    ```text Output
+    created   my_app/photos
+    ```
+
+    `my_app` is a directory in Pixeltable's local database, not a folder on disk.
+  </Step>
+  <Step title="Check the table">
+    List what's in `my_app` to confirm that the table is there:
+
+    ```bash
+    pxt ls my_app
+    ```
+
+    ```text Output
+    path            kind
+    /my_app/photos  table
+    ```
+
+    Then print the table's schema to confirm that it matches the `Photos` class in `app.py`:
+
+    ```bash
+    pxt describe my_app/photos
+    ```
+
+    ```text Output (trimmed to fit) wrap
+    table 'my_app/photos'
+
+    Column Name  Type          Computed With
+    -----------------------------------------------------
+    title        String
+    photo        Image
+    quantized    Image['RGB']  convert(quantize(photo, colors=8),
+                               mode='RGB')
+    width        Int           width(photo)
+    ```
+
+    The dashboard shows the same table, and you can leave it open in your browser to view the table's schema and data as you work:
+
+    ```bash
+    pxt dashboard
+    ```
+
+    In the sidebar, open `my_app`, then `photos`:
+
+    <Frame>
+      <img src="/images/quickstart-empty.png" alt="The empty photos table in the dashboard: its four columns, title, photo, quantized and width, and no rows" />
+    </Frame>
+  </Step>
+  <Step title="Insert photos">
+    The `photos` table is empty. You can add rows through the API or directly from Python. Here, we'll use a Python script to insert two rows.
+
+    Create a file named `insert_photos.py`:
+
+    <CodeGroup>
+    ```bash macOS/Linux
+    touch insert_photos.py
+    ```
+
+    ```powershell Windows (PowerShell)
+    New-Item insert_photos.py
+    ```
+    </CodeGroup>
+
+    Copy this code into `insert_photos.py`:
+
+    ```python insert_photos.py wrap
     import pixeltable as pxt
 
-    # Create a namespace and table
-    pxt.create_dir('quickstart', if_exists='replace_force')
-    t = pxt.create_table('quickstart/images', {'image': pxt.Image})
-    ```
-
-    <Note>
-    Tables are persistent: your data survives restarts and can be queried anytime.
-    </Note>
-  </Step>
-
-  <Step title="Add AI Object Detection">
-    ```python
-    from pixeltable.functions import huggingface
-
-    # Add DETR object detection as a computed column
-    t.add_computed_column(
-        detections=huggingface.detr_for_object_detection(
-            t.image,
-            model_id='facebook/detr-resnet-50'
-        )
-    )
-
-    # Extract labels from detections
-    t.add_computed_column(labels=t.detections.label_text)
-    ```
-
-    <Note>
-    Computed columns run automatically whenever new data is inserted.
-    </Note>
-  </Step>
-
-  <Step title="Insert Data">
-    ```python
-    # Insert a few images
-    t.insert([
-      {'image': 'https://raw.githubusercontent.com/pixeltable/pixeltable/release/docs/resources/images/000000000001.jpg'},
-      {'image': 'https://raw.githubusercontent.com/pixeltable/pixeltable/release/docs/resources/images/000000000025.jpg'}
+    photos = pxt.get_table('my_app.photos')
+    photos.insert([
+        {'title': 'Clover', 'photo': 'https://open-images-dataset.s3.amazonaws.com/validation/3c02ca9ec9b2b77b.jpg'},
+        {'title': 'Starfish', 'photo': 'https://open-images-dataset.s3.amazonaws.com/validation/3afeb4b34f90c0cf.jpg'},
     ])
+    print(photos.select(photos.title, photos.width).collect())
     ```
 
-    <Note>
-    You can insert images from URLs and/or local paths in any combination.
-    </Note>
+    Then run it:
+
+    ```bash
+    python insert_photos.py
+    ```
+
+    The output shows the computed `width` of each photo:
+
+    ```text Output
+    Inserted 2 rows with 0 errors in 1.80 s (1.11 rows/s)
+          title  width
+    0    Clover   1024
+    1  Starfish    962
+    ```
+
+    Every insert is [type-checked](/platform/type-system).
+
+    Refresh the dashboard to see both rows, with the computed `quantized` image and `width`. Click an image to enlarge it:
+
+    <Frame>
+      <img src="/images/quickstart-two-photos.png" alt="The photos table in the dashboard: two rows, each with a title, the original photo, the quantized photo and the width" />
+    </Frame>
+
+    In a notebook, `pxt.get_table('my_app.photos').collect()` shows the same images in the table.
   </Step>
+  <Step title="Start the service">
+    So far, you have a table with two rows that you inserted from Python. Next, you'll serve the two routes you defined in `app.py`:
 
-  <Step title="Query Results">
-    ```python
-    # Query results
-    t.select(t.image, t.labels).collect()
+    - **`/insert`** adds a photo.
+    - **`/list`** returns all the transformed photos.
+
+    `pxt service update` starts a local server for them:
+
+    ```bash
+    pxt service update app.py my_app --port 8000
     ```
 
-    **Expected output:**
+    It prints the URL and endpoints. If port 8000 is already in use, pick another one and use it in the requests below too:
 
-    | image      | labels              |
-    |------------|---------------------|
-    | [Image]    | [car, parking meter, truck, car, car, truck]   |
-    | [Image]    | [giraffe, giraffe] |
-
+    ```text Output wrap
+    + photos                   applied  http://127.0.0.1:8000
+        route 'POST /insert' will be added  [additive]
+        route 'POST /list' will be added  [additive]
+    ```
   </Step>
+  <Step title="Call the API">
+    This request adds a third photo through `/insert`, the way an app would:
 
-  <Step title="(Optional) Add LLM Vision">
-    <Tip>
-    You'll need an OpenAI API key to use this step. If you don't have one, you can
-    safely skip this step.
-    </Tip>
-
-    ```python
-    import os
-    from pixeltable.functions import openai
-
-    # Set your API key
-    os.environ['OPENAI_API_KEY'] = 'your-key-here'
-
-    messages = [
-        {
-            'role': 'user',
-            'content': [
-                {'type': 'text', 'text': 'Describe this image in one sentence.'},
-                {'type': 'image_url', 'image_url': t.image},
-            ],
-        }
-    ]
-    t.add_computed_column(
-        response=openai.chat_completions(messages, model='gpt-4o-mini')
-    )
-
-    t.select(t.image, t.labels, t.response.choices[0].message.content).collect()
+    ```bash wrap
+    curl -X POST http://127.0.0.1:8000/insert \
+      -H 'Content-Type: application/json' \
+      -d '{"title": "Leaves", "photo": "https://open-images-dataset.s3.amazonaws.com/validation/3b07a2c0d5c0c789.jpg"}'
     ```
 
-    ```python
-    # See the full text of the response in row 0
-    t.select(t.response.choices[0].message.content).collect()[0]
+    The response has the computed values for the new row, with `quantized` as an image URL:
+
+    ```json Response wrap
+    {"quantized": "http://127.0.0.1:8000/_pxt/media/...", "width": 1024}
     ```
 
-    <Note>
-    Pixeltable orchestrates LLM calls for optimized throughput, handling
-    rate limiting, retries, and caching automatically.
-    </Note>
+    Refresh the dashboard to see the new row:
+
+    <Frame>
+      <img src="/images/quickstart.png" alt="The photos table in the dashboard: three rows, each with a title, the original photo, the quantized photo and the width" />
+    </Frame>
   </Step>
+  <Step title="Retrieve all the results">
+    To display a gallery, an app calls `/list`. It returns all three transformed photos, the two you inserted from Python and the one you added over HTTP:
 
-  <Step title="Insert More Data">
-    ```python
-    t.insert([
-      {'image': 'https://raw.githubusercontent.com/pixeltable/pixeltable/release/docs/resources/images/000000000034.jpg'},
-      {'image': 'https://raw.githubusercontent.com/pixeltable/pixeltable/release/docs/resources/images/000000000057.jpg'}
-    ])
-
-    t.select(t.image, t.labels).collect()
+    ```bash
+    curl -X POST http://127.0.0.1:8000/list
     ```
 
-    <Note>
-    When new data is inserted into tables, Pixeltable incrementally runs all
-    computed columns against the new data, ensuring the table is up to date.
-    If you completed the optional LLM Vision step, the descriptions will also
-    be generated automatically for these new images.
-    </Note>
+    ```json Response wrap
+    {"rows": [
+      {"title": "Clover", "quantized": "http://127.0.0.1:8000/_pxt/media/..."},
+      {"title": "Starfish", "quantized": "http://127.0.0.1:8000/_pxt/media/..."},
+      {"title": "Leaves", "quantized": "http://127.0.0.1:8000/_pxt/media/..."}
+    ]}
+    ```
   </Step>
 </Steps>
 
-<Accordion title="What happened behind the scenes?">
-Pixeltable automatically:
+## Wrap up
 
-1. Created a persistent multimodal table
-2. Downloaded and cached the DETR model
-3. Ran inference on your image
-4. Stored all results (including computed columns) for instant retrieval
-5. Will incrementally process any new images you insert
-</Accordion>
+You now have an API running on your machine and a table that stores each photo with its transformed version. You can:
 
-## Next Steps
+- Call `/insert` and `/list` from your own app's backend, as long as it runs on the same machine.
+- Insert your own photos by changing the titles and URLs in `insert_photos.py`. In place of a URL, you can use the path to a file on your machine.
+- Use the images in your own Python code. `pxt.get_table('my_app.photos').collect()` returns them as Pillow images.
+- Change the transformation in `app.py`, such as the number of colors. Run the same `pxt schema update` and `pxt service update` commands again, then `pxt recompute my_app/photos quantized` to transform the photos already in the table.
+
+### Stopping the service
+
+The API keeps running in the background, even after you close the terminal, so leave it on for as long as an app is using it. When you're done, run two commands:
+
+- **`pxt service stop`** stops the API.
+- **`pxt daemon stop`** stops the dashboard.
+
+```bash
+pxt service stop my_app/photos
+pxt daemon stop
+```
+
+```text Output
+stopped: 1 service(s)
+```
+
+Stopping the service doesn't delete anything. Your table and its photos are still saved on your machine. To start again, run the same `pxt service update` and `pxt dashboard` commands.
+
+### Next up
 
 <CardGroup cols={2}>
-  <Card title="10-Minute Tour" icon="play" href="/overview/ten-minute-tour">
-    A deeper walkthrough with video, embeddings, and similarity search.
+  <Card title="Describe the images with an LLM" icon="comments" href="/howto/cookbooks/images/vision-batch-analysis">
+    Add a column that sends every photo to a vision model with your prompt.
   </Card>
-  <Card title="Deployment Overview" icon="rocket" href="/howto/deployment/overview">
-    Three production patterns: Full Backend (FastAPI + React), Batch Processing (export to your DB), and Declarative Serving (API from TOML).
+  <Card title="Search the images" icon="magnifying-glass" href="/quickstarts/index-media#image-search">
+    Find photos with a text query, including small objects inside them.
   </Card>
-  <Card title="HTTP Serving" icon="globe" href="/howto/deployment/serving">
-    Expose tables and queries as HTTP endpoints with `pxt serve` or `FastAPIRouter`.
+  <Card title="Call the API from a web app" icon="code" href="/howto/deployment/serving#call-from-a-typescript-app-server">
+    Connect a TypeScript app to your endpoints with a typed client.
   </Card>
-  <Card title="Create a Project" icon="wand-magic-sparkles" href="https://github.com/pixeltable/pixeltable-new">
-    `uvx pixeltable-new myapp` — scaffold a full project (serving, backend, or batch) in one command.
+  <Card title="Put the API online" icon="cloud" href="/quickstarts/hosted-table">
+    Run the same app in Pixeltable Cloud, where your API gets a public URL.
   </Card>
 </CardGroup>

@@ -475,9 +475,9 @@ First, create an MCP server with tools you want to expose. Save this as
 
 
 ```python
-from mcp.server.fastmcp import FastMCP
+from mcp.server.mcpserver import MCPServer
 
-mcp = FastMCP('PixeltableDemo', stateless_http=True)
+mcp = MCPServer('PixeltableDemo')
 
 @mcp.tool()
 def calculate_discount(price: float, discount_percent: float) -> float:
@@ -496,7 +496,7 @@ def check_inventory(product_id: str) -> str:
     return inventory.get(product_id, f'Unknown product: {product_id}')
 
 if __name__ == '__main__':
-    mcp.run(transport='streamable-http')
+    mcp.run(transport='streamable-http', stateless_http=True)
 ```
 
 Run the server: `python mcp_server.py` (it will listen on
@@ -508,7 +508,7 @@ Run the server: `python mcp_server.py` (it will listen on
 ```python
 # Connect to the MCP server using pxt.mcp_udfs()
 # This creates a Pixeltable UDF for each tool exposed by the server
-# See: https://docs.pixeltable.com/platform/custom-functions#5-mcp-udfs
+# See: https://docs.pixeltable.com/platform/udfs-in-pixeltable
 mcp_tools = pxt.mcp_udfs('https://docs.pixeltable.com/mcp')
 
 # View available tools - each is now a callable Pixeltable function
@@ -625,8 +625,8 @@ callable UDFs that can be bundled with `pxt.tools()` for LLM use.
     LLMs](/howto/providers/working-with-ollama) -
     Local model inference
 -   [Multimodal MCP
-    Servers](/libraries/mcp) - Pixeltable’s
-    MCP server collection
+    Servers](/use-cases/agentic-workflows) -
+    Pixeltable’s MCP server collection
 -   [Custom
-    Functions](/platform/custom-functions) -
+    Functions](/platform/udfs-in-pixeltable) -
     More about UDFs and MCP integration

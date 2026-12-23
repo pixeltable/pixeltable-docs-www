@@ -181,7 +181,14 @@ referred to as the Crystal period.</td>
 </table>
 `];
 
-Main takeaways:
+This notebook is about vector (embedding) indexes. B-tree indexes are
+separate and opt-in: `pxt.BtreeIndex(col)` on a `TableModel`, or
+`t.add_btree_index('col')` in a notebook.
+
+This notebook uses `pxt.create_table()` and `add_embedding_index()` so
+you can run cells without a project. In an app, list embedding indexes
+on the model in `__indexes__` and create the tables with
+`pxt schema update`.
 
 -   Indexing in Pixeltable is declarative
     -   you create an index on a column and supply the embedding
@@ -556,7 +563,7 @@ pxt.drop_table('indices_demo.precomputed', force=True)
 # Table with a precomputed embedding column
 precomputed = pxt.create_table(
     'indices_demo.precomputed',
-    {'text': pxt.String, 'embedding': pxt.Array[(384,), pxt.Float]},
+    {'text': pxt.String, 'embedding': pxt.Array[(384,), np.float32]},
 )
 
 # Insert rows with precomputed vectors
@@ -640,7 +647,7 @@ model built on TensorFlow. First we install the necessary dependencies.
 
 
 ```python
-%pip install -qU tensorflow tensorflow-hub tensorflow-text
+%pip install -qU tensorflow tensorflow-hub tensorflow-text 'setuptools<82'
 ```
 
 Text embedding UDFs must always take a string as input, and return a
@@ -660,7 +667,7 @@ import tensorflow_text  # Necessary to ensure BERT dependencies are loaded
 
 
 @pxt.udf
-def bert(input: str) -> pxt.Array[(512,), pxt.Float]:
+def bert(input: str) -> pxt.Array[(512,), np.float32]:
     """Computes text embeddings using the small_bert model."""
     preprocessor = hub.load(
         'https://tfhub.dev/tensorflow/bert_en_uncased_preprocess/3'
@@ -722,4 +729,29 @@ to drop:
 
 ```python
 txts.drop_embedding_index(idx_name='e5_idx')
+```
+
+## Ship it as an app
+
+This notebook used `add_embedding_index`. On a `TableModel`, indexes
+live in `__indexes__`:
+
+
+```python
+import pixeltable as pxt
+from pixeltable.functions.huggingface import clip
+
+TableModel = pxt.model_base()
+
+
+class ImgTbl(TableModel, name='img_tbl'):
+    img: pxt.Image
+    __indexes__ = [
+        pxt.EmbeddingIndex(img, embedding=clip.using(model_id='openai/clip-vit-base-patch32'), name='img_idx'),
+    ]
+```
+
+
+```bash
+pxt schema update app.py indices_demo
 ```

@@ -1517,6 +1517,10 @@ data-quarto-table-cell-role="th">Computed With</th>
 </table>
 `];
 
+This notebook uses `pxt.create_table()` so you can run cells without a
+project. An app puts the same columns on a `TableModel` in `app.py` and
+creates the tables with `pxt schema update`.
+
 This guide shows you how to:
 
 -   Create and manage tables: Understand Pixeltable’s table structure,
@@ -1878,7 +1882,7 @@ with the <code>source</code> parameter can import data from various
 formats including CSV, Excel, and Hugging Face datasets. You can also
 use <code>source</code> to import from a Pandas dataframe. For more
 details, see the
-<a href="https://docs.pixeltable.com/sdk/latest/io/">pixeltable.io
+<a href="https://docs.pixeltable.com/sdk/latest/io">pixeltable.io
 package reference</a>. 
 </Note>
 
@@ -2128,7 +2132,7 @@ can do this with the `add_column()` method:
 
 
 ```python
-eq_t.add_column(note=pxt.String)
+eq_t.add_column(note=(pxt.String | None))
 ```
 
 <pre style={{ 'margin': '-20px 20px 0px 20px', 'padding': '0px', 'background-color': 'transparent', 'color': 'black' }}>
@@ -2136,12 +2140,14 @@ Added&nbsp;1823&nbsp;column&nbsp;values&nbsp;with&nbsp;0&nbsp;errors.
 1823&nbsp;rows&nbsp;updated,&nbsp;1823&nbsp;values&nbsp;computed.
 </pre>
 
-Here, `note` is the column name, and `pxt.String` specifies the type of
-the new column.
+Here, `note` is the column name, and `pxt.String | None` specifies the
+type of the new column. Note that the new column *must* be nullable
+(`| None`) so that Pixeltable can fill in empty values for existing
+rows.
 
 
 ```python
-eq_t.add_column(contact_email=pxt.String)
+eq_t.add_column(contact_email=(pxt.String | None))
 ```
 
 <pre style={{ 'margin': '-20px 20px 0px 20px', 'padding': '0px', 'background-color': 'transparent', 'color': 'black' }}>
@@ -2384,7 +2390,7 @@ lives side-by-side with structured data in Pixeltable.
 
 ```python
 # Add a new column of type `Image`
-eq_t.add_column(map_image=pxt.Image)
+eq_t.add_column(map_image=(pxt.Image | None))
 eq_t.describe()
 ```
 
@@ -2514,3 +2520,27 @@ Learn more about working with Pixeltable:
     Columns](/tutorials/computed-columns)
 -   [Queries and
     Expressions](/tutorials/queries-and-expressions)
+
+## Ship it as an app
+
+This notebook used `create_table` so you can run cells without a
+project. Columns you added later with `add_column` belong on the class
+only after you write those fields. Starting schema in `app.py`:
+
+
+```python
+import pixeltable as pxt
+
+TableModel = pxt.model_base()
+
+
+class Films(TableModel, name='films'):
+    film_name: pxt.String
+    year: pxt.Int
+    revenue: pxt.Float
+```
+
+
+```bash
+pxt schema update app.py fundamentals
+```

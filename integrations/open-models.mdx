@@ -1,0 +1,65 @@
+---
+title: "Open models"
+description: "Call open models like SAM 3 and CLIP as computed columns, with no API key."
+---
+
+You can call these models directly. They do not need an API key or a vendor account. Most of them
+download from Hugging Face, which distributes them but did not build them.
+
+| Model | Origin | udf | Package |
+| :--- | :--- | :--- | :--- |
+| SAM 3 | Meta | `huggingface.sam3_for_segmentation`<br />`huggingface.sam_automatic_mask_generation`<br />`huggingface.sam3_for_video_segmentation` | `transformers` |
+| CLIP | OpenAI | `huggingface.clip` | `transformers` |
+| Sentence transformers | UKP Lab | `huggingface.sentence_transformer` | `sentence-transformers` |
+| Cross-encoders | UKP Lab | `huggingface.cross_encoder` | `sentence-transformers` |
+| DETR | Meta | `huggingface.detr_for_object_detection`<br />`huggingface.detr_for_segmentation` | `transformers` |
+| ViT | Google | `huggingface.vit_for_image_classification` | `transformers` |
+| Speech2Text | Meta | `huggingface.speech2text_for_conditional_generation` | `transformers` |
+| Whisper | OpenAI | `whisper.transcribe` | `openai-whisper` |
+| WhisperX | Max Bain | `whisperx.transcribe` | `whisperx` |
+| [YOLOX](/howto/use-cases/object-detection-in-videos) | Megvii | `yolox.yolox`<br />`yolox.yolo_to_coco` | `pixeltable-yolox` |
+
+SAM 3 is the only model with a default id, which is `facebook/sam3`. For every other model you
+pass `model_id` yourself.
+
+## SAM 3
+
+SAM 3 segments an image from a prompt. You pass either a text prompt or bounding boxes, and it
+returns masks.
+
+```python
+import pixeltable as pxt
+from pixeltable.functions.huggingface import sam3_for_segmentation
+
+tbl = pxt.create_table('images', {'image': pxt.Image})
+tbl.add_computed_column(seg=sam3_for_segmentation(tbl.image, text='cat'))
+```
+
+`sam3_for_video_segmentation` is an iterator, not a udf. You use it to build a view, and it
+produces one row for each tracked frame.
+
+<Note>
+`facebook/sam3` is a gated repository. Request access on its
+[model page](https://huggingface.co/facebook/sam3), then authenticate with a Hugging Face token
+before the first call.
+</Note>
+
+Examples:
+
+- [Promptable segmentation](/howto/cookbooks/images/img-promptable-segmentation)
+- [Detection vs. segmentation](/howto/cookbooks/images/img-detection-vs-segmentation)
+
+## Embedding models
+
+- `huggingface.sentence_transformer` embeds text.
+- `huggingface.clip` embeds text and images into the same space, so you can search photos by a description.
+- `huggingface.cross_encoder` reorders results after a search.
+
+[Embeddings](/integrations/embedding-model) shows how to build an index.
+
+## Related resources
+
+* [Embeddings](/integrations/embedding-model): build a search index over your data
+* [Hugging Face](/howto/providers/working-with-hugging-face): the runtime these models load through
+* [YOLOX](/howto/use-cases/object-detection-in-videos): object detection with its own package
+* [Integrations](/integrations): every provider, runtime, and data system in one table

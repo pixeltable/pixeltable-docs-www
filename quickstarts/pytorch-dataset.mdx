@@ -1,0 +1,397 @@
+---
+title: 'Create a PyTorch dataset'
+description: "Build a curated image dataset for training PyTorch models."
+---
+
+{/* This is a complete version of the README example (docs/readme-examples/photos.py): it downloads its own photos and uses a pretrained model instead of the reader's. */}
+
+This quickstart builds a curated image dataset for training a [PyTorch](https://pytorch.org/) classifier. It has 200 labeled photos, each with a quality score, so you can train on only the best ones. This is the database table you'll build, in the [Pixeltable dashboard](/platform/dashboard), a local web UI where you can check your progress as you go. The schema is at the top, with the code that computes `quality`, and the data is below:
+
+<Frame>
+  <img src="/images/examples/pytorch-dataset.png" alt="The finished photos table in the dashboard: each row has a photo, its label and its quality score" />
+</Frame>
+
+You can use the same four steps to build a training set from your own images:
+
+- **Score** each image with a [Python function](/platform/udfs-in-pixeltable), such as a model, an LLM call or your own metric.
+- **Save** the score as a [column](/tutorials/computed-columns), next to the image and its label.
+- **Select** the images to train on with a query.
+- **Train** on the query's results, as a PyTorch [`IterableDataset`](https://docs.pytorch.org/docs/stable/data.html#torch.utils.data.IterableDataset).
+
+Here, the score is a pretrained [ResNet-18](https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.resnet18.html)'s confidence in its classification, from 0 to 1, and the query selects photos that score above 0.8.
+
+## Project structure
+
+By the end of the steps in this quickstart, you'll have this project:
+
+```text wrap
+my-pxt-photo-dataset/
+├── photos.py            <- You create: table and scoring
+├── get_photos.py        <- You create: downloads photos
+├── load_photos.py       <- You create: loads and scores
+├── train_classifier.py  <- You create: trains classifier
+├── data/                <- from `get_photos.py`: photos
+├── photos.csv           <- from `get_photos.py`: labels
+├── classifier.pt        <- from `train_classifier.py`
+├── pixeltable.toml      <- `pxt init` creates if using pip
+└── pyproject.toml       <- alt toml: `pxt init` updates if using uv
+```
+
+## Prerequisites
+
+You need:
+
+- **Python 3.11 or later**, on Linux, macOS or Windows.
+- **Space for two downloads**, the photos (99 MB) and ResNet-18 (45 MB). Both download when you run the code.
+
+The model runs on your machine's CPU, so you don't need a GPU, a model provider's API key or a Pixeltable Cloud account.
+
+<Warning>
+  Run `python3 --version` first (`python --version` on Windows).
+
+  - **With pip**, you need Python 3.11 or later. On an older Python, `pip` installs an older Pixeltable without an error, and the commands below fail.
+  - **With uv**, any Python works. If you don't have Python 3.12, uv downloads a copy that only uv projects use, and your installed Python doesn't change.
+</Warning>
+
+Make the `my-pxt-photo-dataset` folder and install Pixeltable and PyTorch:
+
+<Tabs>
+  <Tab title="macOS/Linux">
+    ```bash
+    mkdir my-pxt-photo-dataset
+    cd my-pxt-photo-dataset
+    python3 -m venv .venv
+    source .venv/bin/activate
+    pip install -U pixeltable torch torchvision
+    ```
+  </Tab>
+  <Tab title="Windows">
+    ```bash
+    mkdir my-pxt-photo-dataset
+    cd my-pxt-photo-dataset
+    python -m venv .venv
+    .venv\Scripts\activate
+    pip install -U pixeltable torch torchvision
+    ```
+  </Tab>
+  <Tab title="uv">
+    ```bash
+    uv init --bare --pin-python --python 3.12 my-pxt-photo-dataset
+    cd my-pxt-photo-dataset
+    uv add pixeltable torch torchvision
+    source .venv/bin/activate   # Windows: .venv\Scripts\activate
+    ```
+
+    If you already have a uv project, run only the last two commands in it. Activating the environment lets you run `pxt` and `python` without `uv run`.
+  </Tab>
+</Tabs>
+
+## Starter code
+
+In `my-pxt-photo-dataset`, create a file named `photos.py`:
+
+<CodeGroup>
+```bash macOS/Linux
+touch photos.py
+```
+
+```powershell Windows (PowerShell)
+New-Item photos.py
+```
+</CodeGroup>
+
+This is the table's schema and the scoring model. Copy it into `photos.py`:
+
+```python photos.py wrap
+import PIL.Image
+import pixeltable as pxt
+import pixeltable.functions as pxtf
+import torch
+from pixeltable.func import Batch
+from torchvision.models import ResNet18_Weights, resnet18
+
+weights = ResNet18_Weights.DEFAULT
+model = resnet18(weights=weights).eval()
+preprocess = weights.transforms()
+
+@pxt.udf(batch_size=32)
+def rate_quality(images: Batch[PIL.Image.Image]) -> Batch[float]:
+    batch = torch.stack([preprocess(img) for img in images])
+    with torch.no_grad():
+        return model(batch).softmax(dim=1).max(dim=1).values.tolist()
+
+TableModel = pxt.model_base()
+
+class Photos(TableModel, name='photos'):
+    image: pxt.Image
+    label: pxt.Int  # class index
+    quality = rate_quality(pxtf.image.convert(image, mode='RGB'))
+```
+
+## Run it
+
+Installing Pixeltable also installed its [CLI](/platform/cli), `pxt`. Run the commands below in your terminal, from the `my-pxt-photo-dataset` folder.
+
+<Steps>
+  <Step title="Create the table">
+    `photos.py` defines the schema. These two commands set up the project and create an empty `photos` table with that schema:
+
+    - **`pxt init`** saves the project settings.
+    - **`pxt schema update`** creates the table in a local database.
+
+    ```bash
+    pxt init
+    pxt schema update photos.py my_dataset
+    ```
+
+    You'll see a message that the `photos` table was created:
+
+    ```text Output
+    created   my_dataset/photos
+    ```
+
+    `my_dataset` is a directory in Pixeltable's local database, not a folder on disk.
+  </Step>
+  <Step title="Check the table">
+    List what's in `my_dataset` to confirm that the table is there:
+
+    ```bash
+    pxt ls my_dataset
+    ```
+
+    ```text Output
+    path                kind
+    /my_dataset/photos  table
+    ```
+
+    Then print the table's schema to confirm that it matches the `Photos` class in `photos.py`:
+
+    ```bash
+    pxt describe my_dataset/photos
+    ```
+
+    ```text Output (trimmed to fit) wrap
+    table 'my_dataset/photos'
+
+    Column Name  Type   Computed With
+    ------------------------------------------------
+    image        Image
+    label        Int
+    quality      Float  rate_quality(convert(image,
+                        mode='RGB'))
+    ```
+
+    The dashboard shows the same table, and you can leave it open in your browser to view the table's schema and data as you work:
+
+    ```bash
+    pxt dashboard
+    ```
+
+    In the sidebar, open `my_dataset`, then `photos`:
+
+    <Frame>
+      <img src="/images/examples/pytorch-dataset-empty.png" alt="The empty photos table in the dashboard: its three columns, image, label and quality, and no rows" />
+    </Frame>
+  </Step>
+  <Step title="Download the photos">
+    The `photos` table is empty. The photos come from [Imagenette](https://github.com/fastai/imagenette), a public set of photos in 10 classes. Here, we'll use a Python script to download it and list 20 photos from each class, with their labels, in `photos.csv`.
+
+    Create a file named `get_photos.py`:
+
+    <CodeGroup>
+    ```bash macOS/Linux
+    touch get_photos.py
+    ```
+
+    ```powershell Windows (PowerShell)
+    New-Item get_photos.py
+    ```
+    </CodeGroup>
+
+    Copy this code into `get_photos.py`:
+
+    ```python get_photos.py wrap
+    import csv
+    from pathlib import Path
+
+    from torchvision.datasets import Imagenette
+
+    Imagenette('data', split='val', size='160px', download=True)
+
+    classes = sorted(Path('data/imagenette2-160/val').iterdir())
+    with open('photos.csv', 'w', newline='') as f:
+        writer = csv.writer(f)
+        writer.writerow(['image', 'label'])
+        for label, folder in enumerate(classes):
+            for photo in sorted(folder.glob('*.JPEG'))[:20]:
+                writer.writerow([photo.resolve(), label])
+    ```
+
+    Then run it:
+
+    ```bash
+    python get_photos.py
+    ```
+  </Step>
+  <Step title="Load and score the photos">
+    You now have a list of 200 photos in `photos.csv` and an empty table with the same `image` and `label` columns. Next, you'll insert the photos into the table, which also scores each one.
+
+    Create a file named `load_photos.py`:
+
+    <CodeGroup>
+    ```bash macOS/Linux
+    touch load_photos.py
+    ```
+
+    ```powershell Windows (PowerShell)
+    New-Item load_photos.py
+    ```
+    </CodeGroup>
+
+    `bind_all()` connects the `Photos` class to the table you created, so you can insert and query through the class.
+
+    Copy this code into `load_photos.py`:
+
+    ```python load_photos.py wrap
+    from photos import Photos, TableModel
+
+    TableModel.bind_all('my_dataset')
+    Photos.insert('photos.csv', source_format='csv')
+    best = Photos.where(Photos.quality > 0.8)
+    print(Photos.count(), 'photos,', best.count(), 'scored above 0.8')
+    ```
+
+    Then run it, only once, because each run adds the photos again:
+
+    ```bash
+    python load_photos.py
+    ```
+
+    ```text Output wrap
+    Inserted 200 rows with 0 errors in 1.05 s (189.92 rows/s)
+    200 photos, 82 scored above 0.8
+    ```
+
+    Every photo is [type-checked](/platform/type-system) on insert.
+
+    Refresh the dashboard to see the photos, each with its label and its score in `quality`:
+
+    <Frame>
+      <img src="/images/examples/pytorch-dataset.png" alt="The photos table in the dashboard: each row has a photo, its label and its quality score" />
+    </Frame>
+  </Step>
+  <Step title="Train the classifier">
+    The table now has a score for every photo. This script selects the photos that scored above 0.8, resizes them, and fine-tunes a ResNet-18 on them to recognize the 10 classes.
+
+    Create a file named `train_classifier.py`:
+
+    <CodeGroup>
+    ```bash macOS/Linux
+    touch train_classifier.py
+    ```
+
+    ```powershell Windows (PowerShell)
+    New-Item train_classifier.py
+    ```
+    </CodeGroup>
+
+    `to_pytorch_dataset()` turns the query into an `IterableDataset`. The rest is a simplified PyTorch training loop.
+
+    Copy this code into `train_classifier.py`:
+
+    ```python train_classifier.py wrap
+    import pixeltable.functions as pxtf
+    import torch
+    import torchvision
+    from torch.utils.data import DataLoader
+
+    from photos import Photos, TableModel
+
+    NUM_CLASSES = 10
+
+    TableModel.bind_all('my_dataset')
+    rgb = pxtf.image.convert(Photos.image, mode='RGB')
+    best = Photos.where(Photos.quality > 0.8).select(
+        Photos.label,
+        image=pxtf.image.resize(rgb, size=(224, 224)),
+    )
+    dataset = best.to_pytorch_dataset()
+    loader = DataLoader(dataset, batch_size=64)
+
+    net = torchvision.models.resnet18(weights='DEFAULT')
+    net.fc = torch.nn.Linear(net.fc.in_features, NUM_CLASSES)
+    optimizer = torch.optim.AdamW(net.parameters(), lr=1e-4)
+    for epoch in range(10):
+        for batch in loader:
+            # shapes (N, 3, 224, 224) and (N,), N <= 64
+            images, labels = batch['image'], batch['label']
+            loss = torch.nn.functional.cross_entropy(
+                net(images), labels
+            )
+            optimizer.zero_grad()
+            loss.backward()
+            optimizer.step()
+        print(f'epoch {epoch + 1}: loss {loss.item():.3f}')
+    torch.save(net.state_dict(), 'classifier.pt')
+    ```
+
+    Then run it:
+
+    ```bash
+    python train_classifier.py
+    ```
+
+    The loss goes down as it trains, and the script saves the classifier as `classifier.pt`. Your numbers will differ:
+
+    ```text Output
+    epoch 1: loss 2.220
+    epoch 2: loss 1.222
+    ...
+    epoch 10: loss 0.047
+    ```
+
+    To train on a different selection, change `0.8` in this script and run it again. The scores are already in the table, so the scoring model doesn't run again.
+  </Step>
+</Steps>
+
+## Wrap up
+
+You now have a labeled dataset with a quality score for every photo, and a classifier trained on the best ones. You can:
+
+- Classify new photos with `classifier.pt`. Load it into the same `net` that `train_classifier.py` builds, and prepare your photos the way that script does.
+- Select different photos for another training run or a notebook. For example, `Photos.where((Photos.quality > 0.8) & (Photos.label == 0))` keeps only the best photos of one class.
+- Score the photos with your own metric:
+  1. Change `rate_quality()` in `photos.py`.
+  2. To score the photos already in the table again, run `Photos.recompute_columns('quality')` from Python, after the same `bind_all()` call as in `load_photos.py`.
+- Build a dataset from your own images:
+  1. List them in a CSV file with `image` and `label` columns.
+  2. Create a second table with `pxt schema update photos.py my_images`.
+  3. In `load_photos.py`, use `my_images` and your CSV file. If a file can't be read, the insert stops and stores nothing. To store the rows anyway, add `on_error='ignore'` to `insert()`. A photo that can't be read gets an empty `quality`, so your query leaves it out of the training set.
+  4. In `train_classifier.py`, use `my_images` and your number of classes.
+
+### Stopping the dashboard
+
+The dashboard keeps running in the background, even after you close the terminal, so leave it on for as long as you want to look at your data. Your Python scripts don't need it. When you're done, `pxt daemon stop` stops it:
+
+```bash
+pxt daemon stop
+```
+
+Stopping the dashboard doesn't delete anything. Your table and its photos are still saved on your machine. To open the dashboard again, run `pxt dashboard`.
+
+### Next up
+
+<CardGroup cols={2}>
+  <Card title="Split into training and test sets" icon="shuffle" href="/howto/cookbooks/data/data-sampling">
+    Sample your images at random, or by label to keep the classes balanced.
+  </Card>
+  <Card title="Label images with a model" icon="tags" href="/howto/cookbooks/images/img-detect-objects">
+    Run object detection on every image and save what it finds as a column.
+  </Card>
+  <Card title="Look through the images" icon="images" href="/howto/working-with-fiftyone">
+    Open your dataset in FiftyOne, an interactive viewer that shows labels on the images.
+  </Card>
+  <Card title="Use a Hugging Face dataset" icon="download" href="/howto/cookbooks/data/data-import-huggingface">
+    Load training data from the Hugging Face Hub straight into a table.
+  </Card>
+</CardGroup>
