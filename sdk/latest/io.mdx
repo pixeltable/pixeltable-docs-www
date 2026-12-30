@@ -251,7 +251,7 @@ Pixeltable column types are mapped to Parquet types as follows:
 
 - String: string
 - Int: int64
-- Float: float32
+- Float: float64
 - Bool: bool
 - Timestamp: timestamp[us, tz=UTC]
 - Date: date32
@@ -260,7 +260,7 @@ Pixeltable column types are mapped to Parquet types as follows:
 - Image: binary (when `inline_images=True`)
 - Audio, Video, Document: string (file paths)
 - Array (requires shape to be known):
-    - fixed_shape_tensor for fixed-shape arrays
+    - fixed_shape_tensor for fixed-shape arrays (null elements require PyArrow 26 or later)
     - list for ragged arrays (one or more dimensions are None)
 - Json: struct
 
@@ -333,6 +333,8 @@ Creates a new base table from a csv file. This is a convenience method and is eq
 to calling `import_pandas(table_path, pd.read_csv(filepath_or_buffer, **kwargs), schema=schema)`.
 See the Pandas documentation for [`read_csv`](https://pandas.pydata.org/docs/reference/api/pandas.read_csv.html)
 for more details.
+
+The file is always read as CSV, regardless of its filename suffix (or lack thereof).
 
 **Returns:**
 
@@ -506,6 +508,7 @@ import_parquet(
 
 Creates a new base table from a Parquet file or set of files. Requires pyarrow to be installed.
 
+Reading fixed-shape tensor columns that contain null values requires PyArrow 26 or later.
 
 **Parameters:**
 
